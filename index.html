@@ -374,6 +374,10 @@ footer b{color:#fff}
 .land b{font:800 21px/1.1 Archivo,sans-serif;font-stretch:78%}
 .land .ld{font-size:14px}
 .land .ls{font-size:12px;color:var(--mute)}
+.land .lcr{font-size:11px;color:var(--mute)}
+.land .lcr a{color:inherit}
+.lph{position:relative}
+
 @media(max-width:520px){.lnav{display:none}}
 @media(min-width:900px){.figs{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:900px){.cls{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -1131,7 +1135,7 @@ $('tmap').addEventListener('pointerleave', () => ttip.style.opacity = 0);
 /* ---------- landscapes gallery (own illustrations; photo + credit slots for the GitHub version) ---------- */
 const LX = {
 es:{landH:'Paisajes de Albania',landLede:'Cada paisaje con un dato del trabajo. Desliza para ver más.',prev:'Anterior',next:'Siguiente',
- landNote:'Ilustraciones propias. En la versión final pueden sustituirse por fotos con licencia libre (por ejemplo, de Wikimedia Commons) o propias, citando autor y licencia.',
+ landNote:'Fotos de Wikimedia Commons con licencia libre; cada una indica su autor y licencia.',
  l:[['La costa','Riviera albanesa','El 60 % de las llegadas turísticas se concentra en el litoral.','BERD, 2024'],
   ['La montaña','Alpes albaneses','Kukës, en el noreste, tiene el PIB per cápita más bajo del país: 56 sobre una media de 100.','INSTAT, 2023'],
   ['La capital','Tirana','La prefectura de Tirana genera el 43,9 % del PIB y gana unas 9.090 personas al año por migración interna.','INSTAT, 2023; Futurity Proceedings, 2026'],
@@ -1139,7 +1143,7 @@ es:{landH:'Paisajes de Albania',landLede:'Cada paisaje con un dato del trabajo. 
   ['La historia','Butrint','Yacimiento arqueológico junto a la costa sur, Patrimonio Mundial de la UNESCO desde 1992.','UNESCO'],
   ['El agua','Embalses del Drin','Cerca del 98 % de la electricidad albanesa es de origen hidráulico, muy dependiente de las lluvias.','Enerdata; Springer, 2026']]},
 en:{landH:'Landscapes of Albania',landLede:'Each landscape comes with a fact from the project. Swipe to see more.',prev:'Previous',next:'Next',
- landNote:'Own illustrations. In the final version they can be replaced by freely licensed photos (for example, from Wikimedia Commons) or our own, crediting author and licence.',
+ landNote:'Freely licensed photos from Wikimedia Commons; each shows its author and licence.',
  l:[['The coast','Albanian Riviera','60% of tourist arrivals are concentrated on the coast.','EBRD, 2024'],
   ['The mountains','Albanian Alps','Kukës, in the north-east, has the lowest GDP per capita in the country: 56 against an average of 100.','INSTAT, 2023'],
   ['The capital','Tirana','Tirana prefecture produces 43.9% of GDP and gains around 9,090 people a year through internal migration.','INSTAT, 2023; Futurity Proceedings, 2026'],
@@ -1147,7 +1151,7 @@ en:{landH:'Landscapes of Albania',landLede:'Each landscape comes with a fact fro
   ['History','Butrint','Archaeological site on the southern coast, a UNESCO World Heritage Site since 1992.','UNESCO'],
   ['Water','Drin reservoirs','Around 98% of Albania’s electricity comes from hydropower, which depends heavily on rainfall.','Enerdata; Springer, 2026']]},
 fr:{landH:'Paysages d’Albanie',landLede:'Chaque paysage avec une donnée du travail. Faites défiler pour en voir plus.',prev:'Précédent',next:'Suivant',
- landNote:'Illustrations originales. Dans la version finale, elles pourront être remplacées par des photos sous licence libre (par exemple de Wikimedia Commons) ou personnelles, en citant l’auteur et la licence.',
+ landNote:'Photos sous licence libre de Wikimedia Commons ; chacune indique son auteur et sa licence.',
  l:[['La côte','Riviera albanaise','60 % des arrivées touristiques se concentrent sur le littoral.','BERD, 2024'],
   ['La montagne','Alpes albanaises','Kukës, au nord-est, a le PIB par habitant le plus bas du pays : 56 pour une moyenne de 100.','INSTAT, 2023'],
   ['La capitale','Tirana','La préfecture de Tirana produit 43,9 % du PIB et gagne environ 9 090 habitants par an grâce aux migrations internes.','INSTAT, 2023 ; Futurity Proceedings, 2026'],
@@ -1155,7 +1159,7 @@ fr:{landH:'Paysages d’Albanie',landLede:'Chaque paysage avec une donnée du tr
   ['L’histoire','Butrint','Site archéologique sur la côte sud, inscrit au patrimoine mondial de l’UNESCO depuis 1992.','UNESCO'],
   ['L’eau','Barrages du Drin','Près de 98 % de l’électricité albanaise est d’origine hydraulique, très dépendante des pluies.','Enerdata ; Springer, 2026']]},
 ro:{landH:'Peisaje din Albania',landLede:'Fiecare peisaj vine cu o informație din lucrare. Glisează pentru a vedea mai multe.',prev:'Anterior',next:'Următorul',
- landNote:'Ilustrații proprii. În versiunea finală pot fi înlocuite cu fotografii cu licență liberă (de exemplu, de pe Wikimedia Commons) sau proprii, menționând autorul și licența.',
+ landNote:'Fotografii cu licență liberă de pe Wikimedia Commons; fiecare indică autorul și licența.',
  l:[['Coasta','Riviera albaneză','60 % din sosirile turistice se concentrează pe litoral.','BERD, 2024'],
   ['Muntele','Alpii albanezi','Kukës, în nord-est, are cel mai mic PIB pe locuitor din țară: 56, față de o medie de 100.','INSTAT, 2023'],
   ['Capitala','Tirana','Prefectura Tirana produce 43,9 % din PIB și câștigă circa 9.090 de persoane pe an prin migrația internă.','INSTAT, 2023; Futurity Proceedings, 2026'],
@@ -1164,8 +1168,16 @@ ro:{landH:'Peisaje din Albania',landLede:'Fiecare peisaj vine cu o informație d
   ['Apa','Barajele de pe Drin','Aproape 98 % din electricitatea Albaniei provine din hidrocentrale, foarte dependente de precipitații.','Enerdata; Springer, 2026']]}
 };
 Object.keys(LX).forEach(l => Object.assign(I[l], LX[l]));
+Object.assign(I.es,{photo:'Foto:'});Object.assign(I.en,{photo:'Photo:'});Object.assign(I.fr,{photo:'Photo :'});Object.assign(I.ro,{photo:'Foto:'});
 /* fill in the GitHub version, e.g. {photo:'img/riviera.jpg', credit:'Foto: …, CC BY-SA 4.0, Wikimedia Commons'} */
-const LANDS = [{ill:'coast'},{ill:'alps'},{ill:'tirana'},{ill:'berat'},{ill:'butrint'},{ill:'dam'}];
+const LANDS = [
+ {ill:'coast',photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Ksamil%2C_Albania_%28by_Pudelek%29.JPG/1280px-Ksamil%2C_Albania_%28by_Pudelek%29.JPG',place:'Ksamil',credit:'<a href="https://commons.wikimedia.org/wiki/File:Ksamil,_Albania_(by_Pudelek).JPG" target="_blank" rel="noopener">Pudelek</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons'},
+ {ill:'alps',photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Kisha_e_Thethit_-_2018_%287%29.jpg/1280px-Kisha_e_Thethit_-_2018_%287%29.jpg',place:'Theth',credit:'<a href="https://commons.wikimedia.org/wiki/File:Kisha_e_Thethit_-_2018_(7).jpg" target="_blank" rel="noopener">Liridon</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons'},
+ {ill:'tirana',photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Tirana_-_Skanderbeg_Square_%28Sheshi_Sk%C3%ABnderbej%29_-_by_Pudelek.jpg/1280px-Tirana_-_Skanderbeg_Square_%28Sheshi_Sk%C3%ABnderbej%29_-_by_Pudelek.jpg',place:'Sheshi Skënderbej',credit:'<a href="https://commons.wikimedia.org/wiki/File:Tirana_-_Skanderbeg_Square_(Sheshi_Sk%C3%ABnderbej)_-_by_Pudelek.jpg" target="_blank" rel="noopener">Pudelek</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons'},
+ {ill:'berat',photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Berat_%28by_Pudelek%29.jpg/1280px-Berat_%28by_Pudelek%29.jpg',place:'Berat',credit:'<a href="https://commons.wikimedia.org/wiki/File:Berat_(by_Pudelek).jpg" target="_blank" rel="noopener">Pudelek</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons'},
+ {ill:'butrint',photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Butrint_-_Ancient_amphitheatre_%28by_Pudelek%29.JPG/1280px-Butrint_-_Ancient_amphitheatre_%28by_Pudelek%29.JPG',place:'Butrint',credit:'<a href="https://commons.wikimedia.org/wiki/File:Butrint_-_Ancient_amphitheatre_(by_Pudelek).JPG" target="_blank" rel="noopener">Pudelek</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons'},
+ {ill:'dam',photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/2013-10-03_Fierza_Hydroelectric_Power_Station%2C_Albania_0632.jpg/1280px-2013-10-03_Fierza_Hydroelectric_Power_Station%2C_Albania_0632.jpg',place:'Fierza',credit:'<a href="https://commons.wikimedia.org/wiki/File:2013-10-03_Fierza_Hydroelectric_Power_Station,_Albania_0632.jpg" target="_blank" rel="noopener">Tobias Klenze</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons'}
+];
 const LILL = {
  coast:`<defs><linearGradient id="lsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2bb3c9"/><stop offset="1" stop-color="#0b6f96"/></linearGradient></defs>
   <rect width="320" height="200" fill="#ffe9c9"/><circle cx="258" cy="46" r="24" fill="#FFCC00"/>
@@ -1200,10 +1212,12 @@ function renderLands(){
   $('landH').textContent = T.landH; $('landLede').textContent = T.landLede; $('landNote').textContent = T.landNote;
   $('lprev').setAttribute('aria-label', T.prev); $('lnext').setAttribute('aria-label', T.next);
   $('lands').innerHTML = LANDS.map((x,i) => { const [k,h,d,s] = T.l[i];
-    const fig = x.photo ? `<img src="${x.photo}" alt="${h}" loading="lazy">` : `<svg viewBox="0 0 320 200" role="img" aria-label="${h}">${LILL[x.ill]}</svg>`;
-    return `<figure class="land">${fig}<figcaption><span class="lk">${k}</span><b>${h}</b><span class="ld">${d}</span><span class="ls">${s}${x.credit ? ' · '+x.credit : ''}</span></figcaption></figure>`; }).join('');
+    const svg = `<svg viewBox="0 0 320 200" role="img" aria-label="${h}">${LILL[x.ill]}</svg>`;
+    const fig = x.photo ? `<div class="lph"><img src="${x.photo}" alt="${h}${x.place&&!h.includes(x.place)?' · '+x.place:''}" loading="lazy" referrerpolicy="no-referrer" data-i="${i}"></div>` : svg;
+    return `<figure class="land">${fig}<figcaption><span class="lk">${k}</span><b>${h}</b><span class="ld">${d}</span><span class="ls">${s}</span>${x.credit ? `<span class="lcr">${T.photo} ${x.credit}</span>` : ''}</figcaption></figure>`; }).join('');
 }
 const lands = $('lands');
+lands.addEventListener('error', e => { const im = e.target; if (im.tagName==='IMG' && im.dataset.i) im.parentNode.outerHTML = `<svg viewBox="0 0 320 200" role="img" aria-label="${im.alt}">${LILL[LANDS[+im.dataset.i].ill]}</svg>`; }, true);
 const lstep = d => { const c = lands.querySelector('.land'); lands.scrollBy({left: d*(c ? c.getBoundingClientRect().width + 14 : 300), behavior: reduce ? 'auto' : 'smooth'}); };
 $('lprev').addEventListener('click', () => lstep(-1)); $('lnext').addEventListener('click', () => lstep(1));
 lands.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); lstep(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); lstep(-1); } });
