@@ -278,6 +278,27 @@ footer b{color:#fff}
 .wxpop .bt a.alt{background:#003399}
 .wxpin{width:22px;height:22px;border-radius:50% 50% 50% 0;background:#E41E20;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 @media(max-width:860px){.wxgrid{grid-template-columns:minmax(0,1fr)}.wxmap{height:420px}.wxlist{flex-direction:row;overflow-x:auto;max-height:none;scroll-snap-type:x mandatory}.wxi{flex:0 0 220px;scroll-snap-align:start}}
+
+/* comparator */
+.cmp{background:light-dark(#eef2fb,#0f1626)}
+.cmpchips button{display:inline-flex;align-items:center;gap:8px}
+.cmpchips button i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.cmpkey{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:13px;color:var(--mute)}
+.cmpkey span{display:inline-flex;align-items:center;gap:6px}
+.cmpkey i{width:14px;height:10px;border-radius:3px;display:inline-block}
+.cmpgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.cmpc{background:var(--bg);border-radius:16px;padding:14px 16px;min-width:0}
+.cmpc h3{font:700 17px/1.15 Archivo,sans-serif;font-stretch:80%;margin:0}
+.cmpc .u{font-size:12px;color:var(--mute);margin:2px 0 10px}
+.cmpr{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.6em;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.cmpr .bar{height:16px;border-radius:99px;background:color-mix(in srgb,var(--ink) 7%,transparent);overflow:hidden}
+.cmpr .bar i{display:block;height:100%;border-radius:99px;width:0;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.cmpr b{font-variant-numeric:tabular-nums;text-align:right}
+.cmpr.na{color:var(--mute)}
+.cmpc .rd{font-size:12px;color:var(--mute);margin-top:8px}
+@media(min-width:1000px){.cmpgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.cmpgrid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.cmpr .bar i{transition:none}}
 /* gallery */
 .gal{background:light-dark(#fff6e0,#1a160d)}
 .gal h2{color:var(--ink)}
@@ -523,6 +544,15 @@ footer b{color:#fff}
   <h2 data-t="indH"></h2>
   <p class="lede" data-t="indLede"></p>
   <div class="figs" id="figs"></div>
+</div></section>
+
+<section class="band cmp" id="comp"><div class="in">
+  <h2 id="cmpH"></h2>
+  <p class="lede" id="cmpLede"></p>
+  <div class="chips cmpchips" id="cmpchips"></div>
+  <div class="cmpkey" id="cmpkey"></div>
+  <div class="cmpgrid" id="cmpgrid"></div>
+  <p class="src" id="cmpNote"></p>
 </div></section>
 
 <section class="band gal" id="gal" hidden><div class="in">
@@ -1002,11 +1032,11 @@ it:{galH:'Galleria di mappe e grafici',galLede:'Tocca una scheda per vederla in 
 };
 Object.keys(GX).forEach(l => Object.assign(I[l], GX[l]));
 Object.assign(I.es,{rankOn:'Ver como ranking',rankOff:'Volver al mapa'});Object.assign(I.en,{rankOn:'Show as ranking',rankOff:'Back to the map'});Object.assign(I.fr,{rankOn:'Voir le classement',rankOff:'Revenir à la carte'});Object.assign(I.ro,{rankOn:'Vezi ca clasament',rankOff:'Înapoi la hartă'});Object.assign(I.it,{rankOn:'Vedi la classifica',rankOff:'Torna alla mappa'});
-I.es.nav = [['#mapa','Mapa'],['#tresd','3D'],['#ind','Indicadores'],['#obra','Galería'],['#adh','Adhesión'],['#ruta','Cronología']];
-I.en.nav = [['#mapa','Map'],['#tresd','3D'],['#ind','Indicators'],['#obra','Gallery'],['#adh','Accession'],['#ruta','Timeline']];
-I.fr.nav = [['#mapa','Carte'],['#tresd','3D'],['#ind','Indicateurs'],['#obra','Galerie'],['#adh','Adhésion'],['#ruta','Chronologie']];
-I.ro.nav = [['#mapa','Hartă'],['#tresd','3D'],['#ind','Indicatori'],['#obra','Galerie'],['#adh','Aderare'],['#ruta','Cronologie']];
-I.it.nav = [['#mapa','Mappa'],['#tresd','3D'],['#ind','Indicatori'],['#obra','Galleria'],['#adh','Adesione'],['#ruta','Cronologia']];
+I.es.nav = [['#mapa','Mapa'],['#tresd','3D'],['#ind','Indicadores'],['#comp','Comparar'],['#obra','Galería'],['#adh','Adhesión'],['#ruta','Cronología']];
+I.en.nav = [['#mapa','Map'],['#tresd','3D'],['#ind','Indicators'],['#comp','Compare'],['#obra','Gallery'],['#adh','Accession'],['#ruta','Timeline']];
+I.fr.nav = [['#mapa','Carte'],['#tresd','3D'],['#ind','Indicateurs'],['#comp','Comparer'],['#obra','Galerie'],['#adh','Adhésion'],['#ruta','Chronologie']];
+I.ro.nav = [['#mapa','Hartă'],['#tresd','3D'],['#ind','Indicatori'],['#comp','Compară'],['#obra','Galerie'],['#adh','Aderare'],['#ruta','Cronologie']];
+I.it.nav = [['#mapa','Mappa'],['#tresd','3D'],['#ind','Indicatori'],['#comp','Confronta'],['#obra','Galleria'],['#adh','Adesione'],['#ruta','Cronologia']];
 
 /* photo + credit slots: fill in the GitHub version, e.g. {photo:'img/2022-igc.jpg', credit:'© European Union, 2022. Photo: …'} */
 const MS = [
@@ -1100,6 +1130,56 @@ function openLB(id){
 function closeLB(){ if (!lbOpen) return; lbOpen.remove(); lbOpen = null; document.documentElement.style.overflow = ''; }
 addEventListener('keydown', e => { if (e.key === 'Escape') closeLB(); });
 $('gcards').addEventListener('click', e => { const b = e.target.closest('.gcard'); if (b && !b.disabled) openLB(b.dataset.g); });
+
+/* ---------- comparator: Albania vs a Western Balkan country vs EU-27 (values from our own charts) ---------- */
+const CC = {al:'#E41E20',me:'#2A7AB0',rs:'#E0A040',mk:'#5F9A4A',ba:'#8456C8',xk:'#7a7f88',eu:'#003399'};
+const CI = [
+ {k:'pps',d:0,v:{al:43,me:54,rs:52,mk:43,ba:36,eu:100},src:'Eurostat, tec00114 · 2025'},
+ {k:'gdp',d:0,v:{al:142,me:139,rs:136,mk:133,ba:137,xk:156,eu:120},src:'Eurostat, tec00115 · 2013 = 100 → 2024'},
+ {k:'hdi',d:3,v:{al:.810,me:.862,rs:.833,mk:.815,ba:.804,eu:.915},src:'PNUD, IDH 2025 · 2023'},
+ {k:'une',d:1,v:{al:10.7,me:13.2,rs:7.2,mk:12.3,ba:10.7,eu:5.9},src:'Banco Mundial (OIT) · 2024'},
+ {k:'yun',d:1,v:{al:25.6,me:23.9,rs:21.4,mk:28.7,ba:27.3,eu:16.2},src:'Banco Mundial (OIT) · 2024'},
+ {k:'rem',d:1,v:{al:8.4,me:9.7,rs:6.6,mk:2.4,ba:10.7,xk:17.3,eu:0.8},src:'Banco Mundial (WDI) · 2025'},
+ {k:'ren',d:1,v:{al:43.1,me:39.8,rs:25.9,mk:21.8,ba:38.5,xk:18.0,eu:26.2},src:'Eurostat, nrg_ind_ren · 2024 (ME y UE: 2025)'},
+ {k:'ghg',d:1,v:{al:3.0,mk:5.4,ba:8.7,eu:7.0},src:'Banco Mundial (EDGAR) · 2024'}
+];
+const CX = {
+ es:{cmpH:'Albania frente a sus vecinos',cmpLede:'Elige un país de los Balcanes Occidentales y compáralo con Albania y la media de la UE-27.',cmpNote:'Datos de nuestros gráficos (véase la Galería); cada indicador indica su fuente y año. «Sin dato»: la fuente no publica ese país.',na:'Sin dato',eu:'UE-27',
+  c:{al:'Albania',me:'Montenegro',rs:'Serbia',mk:'Macedonia del Norte',ba:'Bosnia y Herzegovina',xk:'Kosovo'},
+  i:{pps:['PIB per cápita en PPA','Índice, UE-27 = 100'],gdp:['Crecimiento acumulado del PIB real','Índice, 2013 = 100'],hdi:['Índice de Desarrollo Humano','De 0 a 1'],une:['Tasa de desempleo','% de la población activa'],yun:['Desempleo juvenil (15-24)','% de la población activa'],rem:['Remesas recibidas','% del PIB'],ren:['Energía renovable','% del consumo final bruto'],ghg:['Emisiones de GEI per cápita','t CO₂e por habitante']},
+  hi:'más es mejor',lo:'menos es mejor',neu:'estructura'},
+ en:{cmpH:'Albania and its neighbours',cmpLede:'Pick a Western Balkan country and compare it with Albania and the EU-27 average.',cmpNote:'Data from our charts (see the Gallery); each indicator shows its source and year. “No data”: the source does not publish that country.',na:'No data',eu:'EU-27',
+  c:{al:'Albania',me:'Montenegro',rs:'Serbia',mk:'North Macedonia',ba:'Bosnia and Herzegovina',xk:'Kosovo'},
+  i:{pps:['GDP per capita in PPS','Index, EU-27 = 100'],gdp:['Cumulative real GDP growth','Index, 2013 = 100'],hdi:['Human Development Index','0 to 1'],une:['Unemployment rate','% of labour force'],yun:['Youth unemployment (15-24)','% of labour force'],rem:['Remittances received','% of GDP'],ren:['Renewable energy','% of gross final consumption'],ghg:['GHG emissions per capita','t CO₂e per person']},
+  hi:'higher is better',lo:'lower is better',neu:'structure'},
+ fr:{cmpH:'L’Albanie face à ses voisins',cmpLede:'Choisissez un pays des Balkans occidentaux et comparez-le à l’Albanie et à la moyenne de l’UE-27.',cmpNote:'Données de nos graphiques (voir la Galerie) ; chaque indicateur précise sa source et son année. « Pas de donnée » : la source ne publie pas ce pays.',na:'Pas de donnée',eu:'UE-27',
+  c:{al:'Albanie',me:'Monténégro',rs:'Serbie',mk:'Macédoine du Nord',ba:'Bosnie-Herzégovine',xk:'Kosovo'},
+  i:{pps:['PIB par habitant en SPA','Indice, UE-27 = 100'],gdp:['Croissance cumulée du PIB réel','Indice, 2013 = 100'],hdi:['Indice de développement humain','De 0 à 1'],une:['Taux de chômage','% de la population active'],yun:['Chômage des jeunes (15-24)','% de la population active'],rem:['Envois de fonds reçus','% du PIB'],ren:['Énergie renouvelable','% de la consommation finale brute'],ghg:['Émissions de GES par habitant','t CO₂e par habitant']},
+  hi:'plus haut = mieux',lo:'plus bas = mieux',neu:'structure'},
+ ro:{cmpH:'Albania față de vecinii săi',cmpLede:'Alege o țară din Balcanii de Vest și compar-o cu Albania și media UE-27.',cmpNote:'Date din graficele noastre (vezi Galeria); fiecare indicator își arată sursa și anul. „Fără date”: sursa nu publică țara respectivă.',na:'Fără date',eu:'UE-27',
+  c:{al:'Albania',me:'Muntenegru',rs:'Serbia',mk:'Macedonia de Nord',ba:'Bosnia și Herțegovina',xk:'Kosovo'},
+  i:{pps:['PIB pe locuitor în SPC','Indice, UE-27 = 100'],gdp:['Creșterea cumulată a PIB real','Indice, 2013 = 100'],hdi:['Indicele dezvoltării umane','De la 0 la 1'],une:['Rata șomajului','% din forța de muncă'],yun:['Șomajul tinerilor (15-24)','% din forța de muncă'],rem:['Remitențe primite','% din PIB'],ren:['Energie regenerabilă','% din consumul final brut'],ghg:['Emisii de GES pe locuitor','t CO₂e pe locuitor']},
+  hi:'mai mare = mai bine',lo:'mai mic = mai bine',neu:'structură'},
+ it:{cmpH:'L’Albania a confronto con i vicini',cmpLede:'Scegli un paese dei Balcani occidentali e confrontalo con l’Albania e la media dell’UE-27.',cmpNote:'Dati dai nostri grafici (vedi la Galleria); ogni indicatore riporta fonte e anno. «Nessun dato»: la fonte non pubblica quel paese.',na:'Nessun dato',eu:'UE-27',
+  c:{al:'Albania',me:'Montenegro',rs:'Serbia',mk:'Macedonia del Nord',ba:'Bosnia ed Erzegovina',xk:'Kosovo'},
+  i:{pps:['PIL pro capite in SPA','Indice, UE-27 = 100'],gdp:['Crescita cumulata del PIL reale','Indice, 2013 = 100'],hdi:['Indice di sviluppo umano','Da 0 a 1'],une:['Tasso di disoccupazione','% della forza lavoro'],yun:['Disoccupazione giovanile (15-24)','% della forza lavoro'],rem:['Rimesse ricevute','% del PIL'],ren:['Energia rinnovabile','% dei consumi finali lordi'],ghg:['Emissioni di gas serra pro capite','t CO₂e per abitante']},
+  hi:'più alto = meglio',lo:'più basso = meglio',neu:'struttura'}
+};
+Object.keys(CX).forEach(l => Object.assign(I[l], CX[l]));
+const CDIR = {pps:'hi',gdp:'hi',hdi:'hi',une:'lo',yun:'lo',rem:'neu',ren:'hi',ghg:'lo'};
+let CSEL = 'me';
+function renderCmp(){
+  const T = I[L];
+  $('cmpH').textContent = T.cmpH; $('cmpLede').textContent = T.cmpLede; $('cmpNote').textContent = T.cmpNote;
+  $('cmpchips').innerHTML = ['me','rs','mk','ba','xk'].map(c => `<button type="button" data-c="${c}" class="${c===CSEL?'on':''}"><i style="background:${CC[c]}"></i>${T.c[c]}</button>`).join('');
+  $('cmpkey').innerHTML = [['al',T.c.al],[CSEL,T.c[CSEL]],['eu',T.eu]].map(([c,n]) => `<span><i style="background:${CC[c]}"></i>${n}</span>`).join('');
+  $('cmpgrid').innerHTML = CI.map(ix => { const [h,u] = T.i[ix.k], max = Math.max(...Object.values(ix.v));
+    const row = (c,n) => { const v = ix.v[c]; return v==null ? `<div class="cmpr na"><span>${n}</span><div class="bar"></div><b>—</b></div>`
+      : `<div class="cmpr"><span>${n}</span><div class="bar"><i data-w="${(v/max*100).toFixed(1)}" style="background:${CC[c]}"></i></div><b>${num(v,ix.d)}</b></div>`; };
+    return `<div class="cmpc"><h3>${h}</h3><div class="u">${u} · ${T[CDIR[ix.k]]}</div>${row('al',T.c.al)}${row(CSEL,T.c[CSEL])}${row('eu',T.eu)}<div class="rd">${ix.src}${ix.v[CSEL]==null?' · '+T.c[CSEL]+': '+T.na.toLowerCase():''}</div></div>`; }).join('');
+  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('#cmpgrid .bar i').forEach(i => i.style.width = i.dataset.w+'%')));
+}
+$('cmpchips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { CSEL = b.dataset.c; renderCmp(); } });
 
 /* ---------- our own maps & charts (img/, from the project's GRÁFICOS folder) ---------- */
 const OB = [
@@ -1398,7 +1478,7 @@ function render(){
   $('nav').innerHTML = t.nav.map(([h,n]) => `<a href="${h}">${n}</a>`).join('');
   document.querySelectorAll('#langs button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
   const sk = $('iSkip'); if (sk) sk.textContent = t.skip;
-  renderTerr(); renderLands(); renderWX(); renderFigs(); renderAdh(); renderGal(); observeGal(); renderObra(); renderRoute(); paint();
+  renderTerr(); renderLands(); renderWX(); renderFigs(); renderCmp(); renderAdh(); renderGal(); observeGal(); renderObra(); renderRoute(); paint();
 }
 function setLang(l){
   L = I[l] ? l : 'es'; document.documentElement.lang = L;
