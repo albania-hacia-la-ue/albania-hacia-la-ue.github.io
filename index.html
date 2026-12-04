@@ -230,6 +230,28 @@ button:active{transform:scale(.95)}
 .note li{margin-bottom:6px}
 footer{background:var(--alk);color:#bdbdbd;font-size:14px;padding-block:24px}
 footer b{color:#fff}
+
+/* own maps & charts (img/) */
+.obra{background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips button{all:unset;cursor:pointer;font:600 14px Inter,sans-serif;padding:8px 14px;border-radius:999px;border:2px solid var(--rule);min-height:20px}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,calc(50% - 8px)),1fr));gap:14px;margin-top:18px}
+.ocard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:var(--panel);border:2px solid transparent;transition:transform .2s ease,border-color .2s ease;min-width:0}
+.ocard:hover,.ocard:focus-visible{transform:translateY(-3px) rotate(-.4deg);border-color:var(--alr)}
+.ocard .ph{aspect-ratio:4/3;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ocard img{width:100%;height:100%;object-fit:contain;display:block}
+.ocard .ot{padding:8px 12px 2px;font:700 clamp(14px,3.6vw,16px)/1.2 Archivo,sans-serif;font-stretch:80%}
+.ocard .os{padding:0 12px 12px;font-size:12px;color:var(--mute)}
+.ocard .tg{display:inline-block;margin:10px 12px 0;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--alr)}
+.onote{font-size:13px;color:var(--mute);margin-top:14px}
+.lbimg{display:block;width:100%;height:auto;background:#fff;border-radius:10px;margin-top:10px}
+.lbnav{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+.lbnav button,.lbnav a{all:unset;cursor:pointer;font:600 14px Inter,sans-serif;padding:8px 14px;border-radius:999px;border:2px solid var(--rule)}
+.lbin.wide{width:min(1200px,100%)}
+.om{cursor:pointer;border-style:solid;transition:border-color .2s}
+.om:hover,.om:focus-visible{border-color:var(--alr)}
+.om img{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none;background:#fff}
 /* gallery */
 .gal{background:light-dark(#fff6e0,#1a160d)}
 .gal h2{color:var(--ink)}
@@ -468,6 +490,14 @@ footer b{color:#fff}
   <div class="gcards" id="gcards"></div>
 </div></section>
 
+<section class="band obra" id="obra"><div class="in">
+  <h2 data-t="obraH"></h2>
+  <p class="lede" data-t="obraLede"></p>
+  <div class="chips" id="ochips"></div>
+  <div class="ogrid" id="ogrid"></div>
+  <p class="onote" data-t="obraNote"></p>
+</div></section>
+
 <section class="band eu" id="adh"><div class="in">
   <h2 data-t="adhH"></h2>
   <p class="lede" data-t="adhLede"></p>
@@ -534,7 +564,7 @@ es:{brand:'ALBANIA <b>·</b> UE',nav:[['#mapa','Mapa'],['#tresd','3D'],['#ind','
  d3Gate:'Usa la tarjeta gráfica del dispositivo. En móviles antiguos puede ir lento.',
  d3Src:'Datos: INSTAT, Gross Domestic Product by Statistical Regions 2023 (pendientes de cotejar). El relieve es un modelo esquemático con exageración vertical, no un modelo digital del terreno. Límites: Highcharts Map Collection y Natural Earth. Uso ilustrativo, no cartografía oficial.',
  indH:'Indicadores nacionales clave',indLede:'Cifras verificadas en la base documental del trabajo, con su fuente.',
- figs:[['8,4 %','Remesas sobre el PIB (2024)','2.300 M$ recibidos','Banco Mundial'],['11,7 M','Llegadas de turistas (2024)','Eran 4,1 millones en 2015','INSTAT (vía BERD)'],['60 %','Llegadas turísticas en la costa','Concentración litoral, 2024','BERD, Albania diagnostic 2024'],['0,81','Índice de Desarrollo Humano (2023)','0,644 en 1990 · 0,791 en 2018','PNUD'],['29,8','Coeficiente de Gini (2024)','Riesgo de pobreza o exclusión (AROPE): 42,1 % en 2023','INSTAT, EU-SILC'],['≈ 98 %','Electricidad de origen hidráulico','Emisiones de CO₂ ≈ 1,8 t por habitante (2024)','Enerdata; Banco Mundial'],['7.166 M€','Comercio de bienes UE–Albania (2025)','4.669 M€ y 2.497 M€ según sentido; dirección por verificar','DG Comercio'],['922,1 M€','Reform and Growth Facility 2024-2027','212,8 M€ desembolsados a mayo de 2026','Comisión Europea']],
+ figs:[['8,4 %','Remesas sobre el PIB (2024)','2.300 M$ recibidos','Banco Mundial'],['11,7 M','Llegadas de turistas (2024)','Eran 4,1 millones en 2015','INSTAT (vía BERD)'],['60 %','Llegadas turísticas en la costa','Concentración litoral, 2024','BERD, Albania diagnostic 2024'],['0,81','Índice de Desarrollo Humano (2023)','0,644 en 1990 · 0,791 en 2018','PNUD'],['29,8','Coeficiente de Gini (2024)','Riesgo de pobreza o exclusión (AROPE): 42,1 % en 2023','INSTAT, EU-SILC'],['≈ 98 %','Electricidad de origen hidráulico','Emisiones de CO₂ ≈ 1,8 t por habitante (2024)','Enerdata; Banco Mundial'],['7.166 M€','Comercio de bienes UE–Albania (2025)','La UE vende a Albania 4.669 M€ y le compra 2.497 M€','DG Comercio'],['922,1 M€','Reform and Growth Facility 2024-2027','212,8 M€ desembolsados a mayo de 2026','Comisión Europea']],
  adhH:'Proceso de adhesión: los seis clusters, abiertos en 13 meses',adhLede:'Del Acuerdo de Estabilización y Asociación a los primeros cierres provisionales de capítulos.',
  cl:['Fundamentos','Relaciones exteriores','Mercado interior','Competitividad y crecimiento inclusivo','Agenda verde y conectividad sostenible','Recursos, agricultura y cohesión'],opened:'Abierto el',
  tl:['Cumbre de Tesalónica: perspectiva europea de los Balcanes Occidentales.','Firma del Acuerdo de Estabilización y Asociación.','Entrada en vigor del Acuerdo de Estabilización y Asociación y solicitud de adhesión.','Albania obtiene el estatuto de país candidato.','El Consejo da luz verde a la apertura de negociaciones.','Primera Conferencia Intergubernamental: apertura formal de las negociaciones.','Concluye el examen analítico del acervo (screening).','Conferencia Intergubernamental: apertura del Cluster 1 (Fundamentos).','Apertura del último cluster: los 33 capítulos quedan abiertos.','Cumple los puntos de referencia interinos del Cluster 1.','Cierre provisional de los capítulos 25, 26 y 30.','Cierre provisional del capítulo 20 (empresa y política industrial): 4 capítulos cerrados de 33.','Gobierno albanés: cerrar negociaciones en 2027 y adherirse en 2030.'],target:'Objetivo',
@@ -559,7 +589,7 @@ en:{brand:'ALBANIA <b>·</b> EU',nav:[['#mapa','Map'],['#tresd','3D'],['#ind','I
  d3Gate:'Uses the device’s graphics card. It may be slow on older phones.',
  d3Src:'Data: INSTAT, Gross Domestic Product by Statistical Regions 2023 (still to be checked). The relief is a schematic model with vertical exaggeration, not a digital elevation model. Boundaries: Highcharts Map Collection and Natural Earth. For illustration only, not official mapping.',
  indH:'Key national indicators',indLede:'Figures checked in the project’s source base, each with its source.',
- figs:[['8.4%','Remittances, share of GDP (2024)','US$2.3 bn received','World Bank'],['11.7 M','Tourist arrivals (2024)','Up from 4.1 million in 2015','INSTAT (via EBRD)'],['60%','Tourist arrivals on the coast','Coastal concentration, 2024','EBRD, Albania diagnostic 2024'],['0.81','Human Development Index (2023)','0.644 in 1990 · 0.791 in 2018','UNDP'],['29.8','Gini coefficient (2024)','At risk of poverty or social exclusion (AROPE): 42.1% in 2023','INSTAT, EU-SILC'],['≈ 98%','Electricity from hydropower','CO₂ emissions ≈ 1.8 t per person (2024)','Enerdata; World Bank'],['€7,166 m','EU–Albania trade in goods (2025)','€4,669 m and €2,497 m by direction; direction to be checked','DG Trade'],['€922.1 m','Reform and Growth Facility 2024-2027','€212.8 m disbursed by May 2026','European Commission']],
+ figs:[['8.4%','Remittances, share of GDP (2024)','US$2.3 bn received','World Bank'],['11.7 M','Tourist arrivals (2024)','Up from 4.1 million in 2015','INSTAT (via EBRD)'],['60%','Tourist arrivals on the coast','Coastal concentration, 2024','EBRD, Albania diagnostic 2024'],['0.81','Human Development Index (2023)','0.644 in 1990 · 0.791 in 2018','UNDP'],['29.8','Gini coefficient (2024)','At risk of poverty or social exclusion (AROPE): 42.1% in 2023','INSTAT, EU-SILC'],['≈ 98%','Electricity from hydropower','CO₂ emissions ≈ 1.8 t per person (2024)','Enerdata; World Bank'],['€7,166 m','EU–Albania trade in goods (2025)','EU exports to Albania €4,669 m; imports from it €2,497 m','DG Trade'],['€922.1 m','Reform and Growth Facility 2024-2027','€212.8 m disbursed by May 2026','European Commission']],
  adhH:'Accession: all six clusters opened in 13 months',adhLede:'From the Stabilisation and Association Agreement to the first provisionally closed chapters.',
  cl:['Fundamentals','External relations','Internal market','Competitiveness and inclusive growth','Green agenda and sustainable connectivity','Resources, agriculture and cohesion'],opened:'Opened',
  tl:['Thessaloniki Summit: European perspective for the Western Balkans.','Stabilisation and Association Agreement signed.','Stabilisation and Association Agreement enters into force; Albania applies for membership.','Albania is granted candidate status.','The Council gives the green light to open negotiations.','First intergovernmental conference: negotiations formally opened.','Screening of the EU acquis completed.','Intergovernmental conference: Cluster 1 (Fundamentals) opened.','Last cluster opened: all 33 chapters are now open.','Interim benchmarks for Cluster 1 met.','Chapters 25, 26 and 30 provisionally closed.','Chapter 20 (enterprise and industrial policy) provisionally closed: 4 of 33 chapters closed.','Albanian government: close negotiations in 2027 and join in 2030.'],target:'Target',
@@ -584,7 +614,7 @@ fr:{brand:'ALBANIE <b>·</b> UE',nav:[['#mapa','Carte'],['#tresd','3D'],['#ind',
  d3Gate:'Utilise la carte graphique de l’appareil. Peut être lent sur les téléphones anciens.',
  d3Src:'Données : INSTAT, Gross Domestic Product by Statistical Regions 2023 (à vérifier). Le relief est un modèle schématique à exagération verticale, pas un modèle numérique de terrain. Limites : Highcharts Map Collection et Natural Earth. Usage illustratif, pas une cartographie officielle.',
  indH:'Indicateurs nationaux clés',indLede:'Chiffres vérifiés dans la base documentaire du travail, avec leur source.',
- figs:[['8,4 %','Transferts de fonds, % du PIB (2024)','2,3 Md$ reçus','Banque mondiale'],['11,7 M','Arrivées de touristes (2024)','Contre 4,1 millions en 2015','INSTAT (via BERD)'],['60 %','Arrivées touristiques sur la côte','Concentration littorale, 2024','BERD, Albania diagnostic 2024'],['0,81','Indice de développement humain (2023)','0,644 en 1990 · 0,791 en 2018','PNUD'],['29,8','Coefficient de Gini (2024)','Risque de pauvreté ou d’exclusion (AROPE) : 42,1 % en 2023','INSTAT, EU-SILC'],['≈ 98 %','Électricité d’origine hydraulique','Émissions de CO₂ ≈ 1,8 t par habitant (2024)','Enerdata ; Banque mondiale'],['7 166 M€','Commerce de biens UE–Albanie (2025)','4 669 M€ et 2 497 M€ selon le sens ; sens à vérifier','DG Commerce'],['922,1 M€','Reform and Growth Facility 2024-2027','212,8 M€ versés à mai 2026','Commission européenne']],
+ figs:[['8,4 %','Transferts de fonds, % du PIB (2024)','2,3 Md$ reçus','Banque mondiale'],['11,7 M','Arrivées de touristes (2024)','Contre 4,1 millions en 2015','INSTAT (via BERD)'],['60 %','Arrivées touristiques sur la côte','Concentration littorale, 2024','BERD, Albania diagnostic 2024'],['0,81','Indice de développement humain (2023)','0,644 en 1990 · 0,791 en 2018','PNUD'],['29,8','Coefficient de Gini (2024)','Risque de pauvreté ou d’exclusion (AROPE) : 42,1 % en 2023','INSTAT, EU-SILC'],['≈ 98 %','Électricité d’origine hydraulique','Émissions de CO₂ ≈ 1,8 t par habitant (2024)','Enerdata ; Banque mondiale'],['7 166 M€','Commerce de biens UE–Albanie (2025)','L’UE vend à l’Albanie 4 669 M€ et lui achète 2 497 M€','DG Commerce'],['922,1 M€','Reform and Growth Facility 2024-2027','212,8 M€ versés à mai 2026','Commission européenne']],
  adhH:'Adhésion : les six groupes de chapitres ouverts en 13 mois',adhLede:'De l’accord de stabilisation et d’association aux premiers chapitres provisoirement clôturés.',
  cl:['Fondamentaux','Relations extérieures','Marché intérieur','Compétitivité et croissance inclusive','Programme vert et connectivité durable','Ressources, agriculture et cohésion'],opened:'Ouvert le',
  tl:['Sommet de Thessalonique : perspective européenne pour les Balkans occidentaux.','Signature de l’accord de stabilisation et d’association.','Entrée en vigueur de l’accord de stabilisation et d’association et demande d’adhésion.','L’Albanie obtient le statut de pays candidat.','Le Conseil donne son feu vert à l’ouverture des négociations.','Première conférence intergouvernementale : ouverture officielle des négociations.','Fin de l’examen analytique de l’acquis (screening).','Conférence intergouvernementale : ouverture du groupe 1 (Fondamentaux).','Ouverture du dernier groupe : les 33 chapitres sont ouverts.','Critères de référence intermédiaires du groupe 1 remplis.','Clôture provisoire des chapitres 25, 26 et 30.','Clôture provisoire du chapitre 20 (entreprises et politique industrielle) : 4 chapitres clôturés sur 33.','Gouvernement albanais : conclure les négociations en 2027 et adhérer en 2030.'],target:'Objectif',
@@ -609,7 +639,7 @@ ro:{brand:'ALBANIA <b>·</b> UE',nav:[['#mapa','Hartă'],['#tresd','3D'],['#ind'
  d3Gate:'Folosește placa grafică a dispozitivului. Poate funcționa lent pe telefoanele mai vechi.',
  d3Src:'Date: INSTAT, Gross Domestic Product by Statistical Regions 2023 (de verificat). Relieful este un model schematic cu exagerare verticală, nu un model digital al terenului. Limite: Highcharts Map Collection și Natural Earth. Utilizare ilustrativă, nu cartografie oficială.',
  indH:'Indicatori naționali-cheie',indLede:'Cifre verificate în baza documentară a lucrării, cu sursa lor.',
- figs:[['8,4 %','Remitențe, % din PIB (2024)','2,3 mld. USD primite','Banca Mondială'],['11,7 mil.','Sosiri de turiști (2024)','Față de 4,1 milioane în 2015','INSTAT (prin BERD)'],['60 %','Sosiri turistice pe litoral','Concentrare pe litoral, 2024','BERD, Albania diagnostic 2024'],['0,81','Indicele dezvoltării umane (2023)','0,644 în 1990 · 0,791 în 2018','PNUD'],['29,8','Coeficientul Gini (2024)','Risc de sărăcie sau excluziune socială (AROPE): 42,1 % în 2023','INSTAT, EU-SILC'],['≈ 98 %','Electricitate din hidrocentrale','Emisii de CO₂ ≈ 1,8 t pe locuitor (2024)','Enerdata; Banca Mondială'],['7.166 mil. €','Comerțul cu bunuri UE–Albania (2025)','4.669 mil. € și 2.497 mil. € în funcție de sens; sensul trebuie verificat','DG Comerț'],['922,1 mil. €','Reform and Growth Facility 2024-2027','212,8 mil. € plătite până în mai 2026','Comisia Europeană']],
+ figs:[['8,4 %','Remitențe, % din PIB (2024)','2,3 mld. USD primite','Banca Mondială'],['11,7 mil.','Sosiri de turiști (2024)','Față de 4,1 milioane în 2015','INSTAT (prin BERD)'],['60 %','Sosiri turistice pe litoral','Concentrare pe litoral, 2024','BERD, Albania diagnostic 2024'],['0,81','Indicele dezvoltării umane (2023)','0,644 în 1990 · 0,791 în 2018','PNUD'],['29,8','Coeficientul Gini (2024)','Risc de sărăcie sau excluziune socială (AROPE): 42,1 % în 2023','INSTAT, EU-SILC'],['≈ 98 %','Electricitate din hidrocentrale','Emisii de CO₂ ≈ 1,8 t pe locuitor (2024)','Enerdata; Banca Mondială'],['7.166 mil. €','Comerțul cu bunuri UE–Albania (2025)','UE vinde Albaniei 4.669 mil. € și cumpără de la ea 2.497 mil. €','DG Comerț'],['922,1 mil. €','Reform and Growth Facility 2024-2027','212,8 mil. € plătite până în mai 2026','Comisia Europeană']],
  adhH:'Aderarea: toate cele șase clustere, deschise în 13 luni',adhLede:'De la Acordul de stabilizare și de asociere la primele capitole închise provizoriu.',
  cl:['Elemente fundamentale','Relații externe','Piața internă','Competitivitate și creștere favorabilă incluziunii','Agenda verde și conectivitate durabilă','Resurse, agricultură și coeziune'],opened:'Deschis la',
  tl:['Summitul de la Salonic: perspectiva europeană pentru Balcanii de Vest.','Semnarea Acordului de stabilizare și de asociere.','Intrarea în vigoare a Acordului de stabilizare și de asociere și cererea de aderare.','Albania obține statutul de țară candidată.','Consiliul dă undă verde deschiderii negocierilor.','Prima conferință interguvernamentală: deschiderea oficială a negocierilor.','Se încheie examinarea analitică a acquis-ului (screening).','Conferință interguvernamentală: deschiderea clusterului 1 (Elemente fundamentale).','Deschiderea ultimului cluster: toate cele 33 de capitole sunt deschise.','Sunt îndeplinite criteriile intermediare ale clusterului 1.','Închiderea provizorie a capitolelor 25, 26 și 30.','Închiderea provizorie a capitolului 20 (politica în domeniul întreprinderilor și politica industrială): 4 capitole închise din 33.','Guvernul albanez: încheierea negocierilor în 2027 și aderarea în 2030.'],target:'Obiectiv',
@@ -879,10 +909,10 @@ ro:{galH:'Galerie de hărți și grafice',galLede:'Atinge un card pentru a-l ved
 };
 Object.keys(GX).forEach(l => Object.assign(I[l], GX[l]));
 Object.assign(I.es,{rankOn:'Ver como ranking',rankOff:'Volver al mapa'});Object.assign(I.en,{rankOn:'Show as ranking',rankOff:'Back to the map'});Object.assign(I.fr,{rankOn:'Voir le classement',rankOff:'Revenir à la carte'});Object.assign(I.ro,{rankOn:'Vezi ca clasament',rankOff:'Înapoi la hartă'});
-I.es.nav = [['#mapa','Mapa'],['#tresd','3D'],['#ind','Indicadores'],['#gal','Galería'],['#adh','Adhesión'],['#ruta','Cronología']];
-I.en.nav = [['#mapa','Map'],['#tresd','3D'],['#ind','Indicators'],['#gal','Gallery'],['#adh','Accession'],['#ruta','Timeline']];
-I.fr.nav = [['#mapa','Carte'],['#tresd','3D'],['#ind','Indicateurs'],['#gal','Galerie'],['#adh','Adhésion'],['#ruta','Chronologie']];
-I.ro.nav = [['#mapa','Hartă'],['#tresd','3D'],['#ind','Indicatori'],['#gal','Galerie'],['#adh','Aderare'],['#ruta','Cronologie']];
+I.es.nav = [['#mapa','Mapa'],['#tresd','3D'],['#ind','Indicadores'],['#gal','Galería'],['#obra','Nuestros gráficos'],['#adh','Adhesión'],['#ruta','Cronología']];
+I.en.nav = [['#mapa','Map'],['#tresd','3D'],['#ind','Indicators'],['#gal','Gallery'],['#obra','Our charts'],['#adh','Accession'],['#ruta','Timeline']];
+I.fr.nav = [['#mapa','Carte'],['#tresd','3D'],['#ind','Indicateurs'],['#gal','Galerie'],['#obra','Nos graphiques'],['#adh','Adhésion'],['#ruta','Chronologie']];
+I.ro.nav = [['#mapa','Hartă'],['#tresd','3D'],['#ind','Indicatori'],['#gal','Galerie'],['#obra','Graficele noastre'],['#adh','Aderare'],['#ruta','Cronologie']];
 
 /* photo + credit slots: fill in the GitHub version, e.g. {photo:'img/2022-igc.jpg', credit:'© European Union, 2022. Photo: …'} */
 const MS = [
@@ -932,7 +962,7 @@ function miniMap(colorOf){ return `<svg class="m" viewBox="-10 -10 507 1106" ari
 function legendRamp(key){ const b = VARS[key].b, u = key==='pc'?'':(L==='en'?'%':' %');
   const labs = ['< '+num(b[0],0)+u, num(b[0],0)+'–'+num(b[1],0), num(b[1],0)+'–'+num(b[2],0), num(b[2],0)+'–'+num(b[3],0), '≥ '+num(b[3],0)+u];
   return `<div class="lgnd">${VARS[key].c.map((c,i)=>`<span><i style="background:${c}"></i>${labs[i]}</span>`).join('')}</div>`; }
-const GAL = ['pc','share','agr','prof','conc','tour','hdi','gdp','ch','ppa'];
+const GAL = ['pc','share','agr','prof','conc','tour','hdi','gdp','ch'];
 function viz(id){
   const T = I[L];
   if (id==='pc'||id==='share'||id==='agr') return miniMap(p => cls(val(p,id),id)) + legendRamp(id);
@@ -968,6 +998,65 @@ function closeLB(){ if (!lbOpen) return; lbOpen.remove(); lbOpen = null; documen
 addEventListener('keydown', e => { if (e.key === 'Escape') closeLB(); });
 $('gcards').addEventListener('click', e => { const b = e.target.closest('.gcard'); if (b && !b.disabled) openLB(b.dataset.g); });
 
+/* ---------- our own maps & charts (img/, from the project's GRÁFICOS folder) ---------- */
+const OB = [
+ ['situacion_UE_NUTS','ter','Eurostat · elab. propia',{es:'Albania en los Balcanes y regiones NUTS 2',en:'Albania in the Balkans and NUTS 2 regions',fr:'L’Albanie dans les Balkans et régions NUTS 2',ro:'Albania în Balcani și regiunile NUTS 2'}],
+ ['relieve','ter','Esri, USGS, CGIAR',{es:'Relieve de Albania',en:'Relief of Albania',fr:'Relief de l’Albanie',ro:'Relieful Albaniei'}],
+ ['red_viaria','ter','OpenStreetMap',{es:'Red viaria y núcleos de población',en:'Road network and settlements',fr:'Réseau routier et localités',ro:'Rețeaua rutieră și localitățile'}],
+ ['usos_suelo_CLC2018','ter','CORINE Land Cover 2018 (Copernicus)',{es:'Usos y coberturas del suelo',en:'Land use and land cover',fr:'Occupation et usage du sol',ro:'Utilizarea și acoperirea terenului'}],
+ ['densidad_municipios_2023','ter','INSTAT, Censo 2023',{es:'Densidad de población por municipio',en:'Population density by municipality',fr:'Densité de population par municipalité',ro:'Densitatea populației pe municipii'}],
+ ['demografia_prefecturas','ter','Eurostat (demo_r_pjanaggr3)',{es:'Dinámica demográfica por prefectura',en:'Population change by prefecture',fr:'Dynamique démographique par préfecture',ro:'Dinamica demografică pe prefecturi'}],
+ ['mapa_relieve_PIBpc_prefecturas','ter','INSTAT 2023',{es:'Relieve y PIB per cápita por prefectura',en:'Relief and GDP per capita by prefecture',fr:'Relief et PIB par habitant par préfecture',ro:'Relief și PIB pe locuitor pe prefecturi'}],
+ ['mapa_PIB_pc_prefecturas_2023','eco','INSTAT 2023',{es:'PIB per cápita por prefectura',en:'GDP per capita by prefecture',fr:'PIB par habitant par préfecture',ro:'PIB pe locuitor pe prefecturi'}],
+ ['mapa_agricultura_VAB_prefecturas_2023','eco','INSTAT 2023',{es:'Peso del sector primario por prefectura',en:'Weight of the primary sector by prefecture',fr:'Poids du secteur primaire par préfecture',ro:'Ponderea sectorului primar pe prefecturi'}],
+ ['pib_pc_pps_UE27','eco','Eurostat (tec00114)',{es:'PIB per cápita en PPA frente a la UE-27',en:'GDP per capita in PPS vs the EU-27',fr:'PIB par habitant en SPA face à l’UE-27',ro:'PIB pe locuitor în SPC față de UE-27'}],
+ ['crecimiento_real_PIB','eco','Eurostat (tec00115)',{es:'Crecimiento económico real',en:'Real economic growth',fr:'Croissance économique réelle',ro:'Creșterea economică reală'}],
+ ['etapas_crecimiento_1990_2025','eco','Banco Mundial · Banco de Albania',{es:'Etapas del crecimiento, 1990–2025',en:'Stages of growth, 1990–2025',fr:'Étapes de la croissance, 1990–2025',ro:'Etapele creșterii, 1990–2025'}],
+ ['distancia_media_UE','eco','Eurostat · Banco Mundial',{es:'Distancia a la media de la UE',en:'Distance from the EU average',fr:'Écart à la moyenne de l’UE',ro:'Distanța față de media UE'}],
+ ['estructura_VAB_empleo_2024','emp','Eurostat (nama_10_a10)',{es:'Estructura productiva y del empleo',en:'Output and employment structure',fr:'Structure de la production et de l’emploi',ro:'Structura producției și a ocupării'}],
+ ['empleo_sectorial_2014_2024','emp','Eurostat (nama_10_a10_e)',{es:'Composición sectorial del empleo',en:'Employment by sector',fr:'Emploi par secteur',ro:'Ocuparea pe sectoare'}],
+ ['desempleo_UE_balcanes','emp','Banco Mundial (OIT)',{es:'Desempleo frente a la UE y los Balcanes',en:'Unemployment vs the EU and the Balkans',fr:'Chômage face à l’UE et aux Balkans',ro:'Șomajul față de UE și Balcani'}],
+ ['desempleo_prefecturas_2024_2025','emp','INSTAT (LFS)',{es:'Desempleo por prefectura',en:'Unemployment by prefecture',fr:'Chômage par préfecture',ro:'Șomajul pe prefecturi'}],
+ ['mercado_trabajo_sexo_2025','emp','INSTAT (LFS) 2025',{es:'Mercado de trabajo por sexo',en:'Labour market by sex',fr:'Marché du travail par sexe',ro:'Piața muncii pe sexe'}],
+ ['poblacion_migracion','soc','Eurostat (demo_gind)',{es:'Población y saldo migratorio',en:'Population and net migration',fr:'Population et solde migratoire',ro:'Populația și soldul migratoriu'}],
+ ['remesas','soc','Banco Mundial (WDI)',{es:'Remesas de emigrantes',en:'Migrant remittances',fr:'Envois de fonds des émigrés',ro:'Remitențele emigranților'}],
+ ['pobreza_AROPE_Gini','soc','Eurostat (EU-SILC)',{es:'Pobreza y desigualdad',en:'Poverty and inequality',fr:'Pauvreté et inégalités',ro:'Sărăcie și inegalitate'}],
+ ['IDH_1990_2023','soc','PNUD, IDH 2025',{es:'Índice de Desarrollo Humano',en:'Human Development Index',fr:'Indice de développement humain',ro:'Indicele dezvoltării umane'}],
+ ['comercio_UE','com','Eurostat · INSTAT',{es:'Comercio exterior con la UE',en:'Foreign trade with the EU',fr:'Commerce extérieur avec l’UE',ro:'Comerțul exterior cu UE'}],
+ ['renovables','com','Eurostat (nrg_ind_ren)',{es:'Energías renovables',en:'Renewable energy',fr:'Énergies renouvelables',ro:'Energie regenerabilă'}],
+ ['GEI_per_capita','com','Banco Mundial (EDGAR)',{es:'Emisiones de GEI per cápita',en:'GHG emissions per capita',fr:'Émissions de GES par habitant',ro:'Emisii de GES pe locuitor'}]
+];
+const OX = {
+ es:{obraH:'Nuestro trabajo: mapas y gráficos',obraLede:'Elaborados por nosotros para el trabajo con datos de Eurostat, INSTAT, el Banco Mundial y el PNUD. Toca uno para verlo entero, con su nota de fuentes.',obraNote:'Los mapas y gráficos están en español, como el trabajo escrito. Elaboración propia: Ernesto Delgado Jordán y Sasha Sanchez.',
+   th:{all:'Todos',ter:'Territorio',eco:'Economía',emp:'Empleo',soc:'Sociedad',com:'Comercio y energía'},prev:'← Anterior',next:'Siguiente →',orig:'Abrir a tamaño completo'},
+ en:{obraH:'Our work: maps and charts',obraLede:'Made by us for the paper with data from Eurostat, INSTAT, the World Bank and UNDP. Tap one to see it whole, with its source notes.',obraNote:'The maps and charts are in Spanish, like the written paper. Own work: Ernesto Delgado Jordán and Sasha Sanchez.',
+   th:{all:'All',ter:'Territory',eco:'Economy',emp:'Jobs',soc:'Society',com:'Trade and energy'},prev:'← Previous',next:'Next →',orig:'Open full size'},
+ fr:{obraH:'Notre travail : cartes et graphiques',obraLede:'Réalisés par nous pour le travail avec des données d’Eurostat, de l’INSTAT, de la Banque mondiale et du PNUD. Touchez-en un pour le voir en entier, avec ses sources.',obraNote:'Les cartes et graphiques sont en espagnol, comme le travail écrit. Réalisation : Ernesto Delgado Jordán et Sasha Sanchez.',
+   th:{all:'Tous',ter:'Territoire',eco:'Économie',emp:'Emploi',soc:'Société',com:'Commerce et énergie'},prev:'← Précédent',next:'Suivant →',orig:'Ouvrir en taille réelle'},
+ ro:{obraH:'Munca noastră: hărți și grafice',obraLede:'Realizate de noi pentru lucrare, cu date de la Eurostat, INSTAT, Banca Mondială și PNUD. Atinge una pentru a o vedea întreagă, cu notele despre surse.',obraNote:'Hărțile și graficele sunt în spaniolă, ca lucrarea scrisă. Realizare proprie: Ernesto Delgado Jordán și Sasha Sanchez.',
+   th:{all:'Toate',ter:'Teritoriu',eco:'Economie',emp:'Ocupare',soc:'Societate',com:'Comerț și energie'},prev:'← Înapoi',next:'Înainte →',orig:'Deschide la dimensiune completă'}
+};
+Object.keys(OX).forEach(l => Object.assign(I[l], OX[l]));
+let OTH = 'all';
+const oList = () => OB.filter(o => OTH==='all' || o[1]===OTH);
+function renderObra(){
+  const T = I[L];
+  $('ochips').innerHTML = ['all','ter','eco','emp','soc','com'].map(k => `<button type="button" data-th="${k}" class="${k===OTH?'on':''}">${T.th[k]}</button>`).join('');
+  $('ogrid').innerHTML = oList().map(o => `<button type="button" class="ocard" data-o="${o[0]}"><span class="ph"><img src="img/${o[0]}_t.webp" alt="" loading="lazy"></span><span class="tg">${T.th[o[1]]}</span><span class="ot">${o[3][L]}</span><span class="os">${o[2]}</span></button>`).join('');
+}
+$('ochips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { OTH = b.dataset.th; renderObra(); } });
+function openImg(id, list){
+  closeLB(); const T = I[L], arr = list || OB, i = arr.findIndex(o => o[0]===id), o = arr[i];
+  const d = document.createElement('div'); d.className = 'lb'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true');
+  d.innerHTML = `<div class="lbin wide"><button type="button" class="lbx" aria-label="${T.close}">×</button><div class="gt" style="font:800 clamp(22px,3vw,30px)/1.1 Archivo,sans-serif;font-stretch:78%;padding-right:48px">${o[3][L]}</div><div class="src" style="margin-top:4px">${o[2]}</div><img class="lbimg" src="img/${o[0]}.webp" alt="${o[3][L]}"><div class="lbnav"><button type="button" data-d="-1">${T.prev}</button><a href="img/${o[0]}.webp" target="_blank" rel="noopener">${T.orig}</a><button type="button" data-d="1">${T.next}</button></div></div>`;
+  d.addEventListener('click', e => { if (e.target === d || e.target.closest('.lbx')) return closeLB();
+    const b = e.target.closest('[data-d]'); if (b) { const n = arr[(i + +b.dataset.d + arr.length) % arr.length]; openImg(n[0], arr); } });
+  document.body.appendChild(d); lbOpen = d; document.documentElement.style.overflow = 'hidden'; d.querySelector('.lbx').focus();
+}
+$('ogrid').addEventListener('click', e => { const b = e.target.closest('.ocard'); if (b) openImg(b.dataset.o, oList()); });
+addEventListener('keydown', e => { if (!lbOpen || !lbOpen.querySelector('.lbimg')) return; const b = lbOpen.querySelector(e.key==='ArrowRight'?'[data-d="1"]':e.key==='ArrowLeft'?'[data-d="-1"]':null); if (b) b.click(); });
+
+
 
 /* ---------- territory: administrative organisation ---------- */
 const TX2 = {
@@ -977,7 +1066,7 @@ es:{terrH:'El territorio: cómo se organiza Albania',terrLede:'Antes de los dato
  why:'<b>Por qué importa para la UE:</b> la clasificación NUTS es la base de las estadísticas regionales de Eurostat y de la futura política de cohesión (capítulo 22 del acervo).',
  tnote:'Composición de las regiones NUTS 2 y códigos según la clasificación de Eurostat; pendientes de verificar con INSTAT.',
  rg:{N:'Norte',C:'Centro',S:'Sur'},regW:'Región',prefW:'Prefectura',
- ourH:'Nuestros mapas del territorio',ourNote:'Se incorporarán desde la carpeta GRÁFICOS del trabajo en la versión de GitHub.',
+ ourH:'Nuestros mapas del territorio',ourNote:'Elaboración propia. Toca uno para verlo entero.',
  maps:[['Relieve','Llanura litoral, Alpes albaneses y cordilleras interiores.'],['Red viaria y núcleos','Principales carreteras y ciudades.'],['Usos del suelo','CORINE Land Cover 2018 (Copernicus).'],['Densidad de población','Por municipio, censo de 2023.']]},
 en:{terrH:'The land: how Albania is organised',terrLede:'Before the data, the base map. Switch level to see the statistical regions or the prefectures.',
  lv:['Regions (NUTS 2)','Prefectures (NUTS 3)'],
@@ -985,7 +1074,7 @@ en:{terrH:'The land: how Albania is organised',terrLede:'Before the data, the ba
  why:'<b>Why it matters for the EU:</b> the NUTS classification underpins Eurostat’s regional statistics and future cohesion policy (chapter 22 of the acquis).',
  tnote:'NUTS 2 composition and codes as per the Eurostat classification; still to be checked against INSTAT.',
  rg:{N:'North',C:'Centre',S:'South'},regW:'Region',prefW:'Prefecture',
- ourH:'Our maps of the territory',ourNote:'They will be added from the project’s GRÁFICOS folder in the GitHub version.',
+ ourH:'Our maps of the territory',ourNote:'Our own work. Tap one to see it whole.',
  maps:[['Relief','Coastal plain, Albanian Alps and inland ranges.'],['Roads and settlements','Main roads and towns.'],['Land use','CORINE Land Cover 2018 (Copernicus).'],['Population density','By municipality, 2023 census.']]},
 fr:{terrH:'Le territoire : comment l’Albanie s’organise',terrLede:'Avant les données, la carte de base. Changez de niveau pour voir les régions statistiques ou les préfectures.',
  lv:['Régions (NUTS 2)','Préfectures (NUTS 3)'],
@@ -993,7 +1082,7 @@ fr:{terrH:'Le territoire : comment l’Albanie s’organise',terrLede:'Avant les
  why:'<b>Pourquoi c’est important pour l’UE :</b> la nomenclature NUTS sert de base aux statistiques régionales d’Eurostat et à la future politique de cohésion (chapitre 22 de l’acquis).',
  tnote:'Composition des régions NUTS 2 et codes selon la nomenclature d’Eurostat ; à vérifier auprès de l’INSTAT.',
  rg:{N:'Nord',C:'Centre',S:'Sud'},regW:'Région',prefW:'Préfecture',
- ourH:'Nos cartes du territoire',ourNote:'Elles seront ajoutées depuis le dossier GRÁFICOS du travail dans la version GitHub.',
+ ourH:'Nos cartes du territoire',ourNote:'Réalisation propre. Touchez-en une pour la voir en entier.',
  maps:[['Relief','Plaine littorale, Alpes albanaises et chaînes intérieures.'],['Routes et localités','Principales routes et villes.'],['Occupation du sol','CORINE Land Cover 2018 (Copernicus).'],['Densité de population','Par municipalité, recensement de 2023.']]},
 ro:{terrH:'Teritoriul: cum este organizată Albania',terrLede:'Înainte de date, harta de bază. Schimbă nivelul pentru a vedea regiunile statistice sau prefecturile.',
  lv:['Regiuni (NUTS 2)','Prefecturi (NUTS 3)'],
@@ -1001,7 +1090,7 @@ ro:{terrH:'Teritoriul: cum este organizată Albania',terrLede:'Înainte de date,
  why:'<b>De ce contează pentru UE:</b> nomenclatorul NUTS stă la baza statisticilor regionale ale Eurostat și a viitoarei politici de coeziune (capitolul 22 al acquis-ului).',
  tnote:'Componența regiunilor NUTS 2 și codurile conform nomenclatorului Eurostat; de verificat cu INSTAT.',
  rg:{N:'Nord',C:'Centru',S:'Sud'},regW:'Regiunea',prefW:'Prefectura',
- ourH:'Hărțile noastre ale teritoriului',ourNote:'Vor fi adăugate din dosarul GRÁFICOS al lucrării în versiunea de pe GitHub.',
+ ourH:'Hărțile noastre ale teritoriului',ourNote:'Realizare proprie. Atinge una pentru a o vedea întreagă.',
  maps:[['Relief','Câmpia litorală, Alpii albanezi și lanțurile muntoase din interior.'],['Rețeaua rutieră și localitățile','Principalele drumuri și orașe.'],['Utilizarea terenurilor','CORINE Land Cover 2018 (Copernicus).'],['Densitatea populației','Pe municipalități, recensământul din 2023.']]}
 };
 Object.keys(TX2).forEach(l => Object.assign(I[l], TX2[l]));
@@ -1027,8 +1116,10 @@ function renderTerr(){
   $('tkey').innerHTML = ['N','C','S'].map(r => `<span><i style="background:${RCOL[r]}"></i>${T.regW} ${T.rg[r]} · AL0${{N:1,C:2,S:3}[r]}</span>`).join('');
   $('ourH').textContent = T.ourH; $('ourNote').textContent = T.ourNote;
   const ICO = [`<path d="M2 40L16 16L24 28L32 10L46 40Z" fill="#B8862B"/><path d="M28 16L32 10L36 17Z" fill="#fff"/>`,`<path d="M4 44C14 30 20 30 24 22S34 8 44 4" stroke="#111" stroke-width="5" fill="none"/><path d="M4 44C14 30 20 30 24 22S34 8 44 4" stroke="#FFCC00" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/><circle cx="24" cy="22" r="5" fill="#E41E20"/>`,`<rect x="4" y="4" width="18" height="18" fill="#5F8F3E"/><rect x="26" y="4" width="18" height="18" fill="#E0675F"/><rect x="4" y="26" width="18" height="18" fill="#B8862B"/><rect x="26" y="26" width="18" height="18" fill="#7fa3c4"/>`,`${[0,1,2,3,4].map(i=>`<circle cx="${8+i*8}" cy="${38-i*6}" r="${3+i}" fill="#E41E20" opacity="${.35+i*.15}"/>`).join('')}`];
-  $('ourMaps').innerHTML = T.maps.map((m,i) => `<div class="om"><svg viewBox="0 0 48 48" aria-hidden="true">${ICO[i]}</svg><div><b>${m[0]}</b><span>${m[1]}</span></div></div>`).join('');
+  const OMI = ['relieve','red_viaria','usos_suelo_CLC2018','densidad_municipios_2023'];
+  $('ourMaps').innerHTML = T.maps.map((m,i) => `<button type="button" class="om" data-o="${OMI[i]}" style="all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;border:2px solid var(--rule);border-radius:14px;padding:10px;cursor:pointer"><img src="img/${OMI[i]}_t.webp" alt="" loading="lazy"><div><b>${m[0]}</b><span>${m[1]}</span></div></button>`).join('');
 }
+$('ourMaps').addEventListener('click', e => { const b = e.target.closest('.om'); if (b) openImg(b.dataset.o, OB.filter(o => o[1]==='ter')); });
 $('tlv').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { TLV = +b.dataset.l; renderTerr(); } });
 const ttip = $('ttip'), tbox = $('tbox');
 $('tmap').addEventListener('pointermove', e => { const k = e.target.dataset && e.target.dataset.k; if (!k) { ttip.style.opacity = 0; return; }
@@ -1124,7 +1215,7 @@ function render(){
   $('nav').innerHTML = t.nav.map(([h,n]) => `<a href="${h}">${n}</a>`).join('');
   document.querySelectorAll('#langs button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
   const sk = $('iSkip'); if (sk) sk.textContent = t.skip;
-  renderTerr(); renderLands(); renderFigs(); renderAdh(); renderGal(); observeGal(); renderRoute(); paint();
+  renderTerr(); renderLands(); renderFigs(); renderAdh(); renderGal(); observeGal(); renderObra(); renderRoute(); paint();
 }
 function setLang(l){
   L = I[l] ? l : 'es'; document.documentElement.lang = L;
