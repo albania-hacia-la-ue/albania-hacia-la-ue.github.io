@@ -258,6 +258,26 @@ footer b{color:#fff}
 .om{cursor:pointer;border-style:solid;transition:border-color .2s}
 .om:hover,.om:focus-visible{border-color:var(--alr)}
 .om img{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none;background:#fff}
+
+/* web map explorer (Leaflet + Street View links) */
+.wx{margin-top:36px}
+.wxgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;margin-top:12px}
+.wxmap{height:520px;border-radius:18px;overflow:hidden;background:var(--panel);position:relative;z-index:0}
+.wxload{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px}
+.wxlist{display:flex;flex-direction:column;gap:8px;max-height:520px;overflow:auto;padding-right:2px}
+.wxi{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;padding:8px;border-radius:14px;background:var(--panel);border:2px solid transparent;transition:border-color .2s}
+.wxi:hover,.wxi:focus-visible,.wxi.on{border-color:var(--al)}
+.wxi img{width:64px;height:48px;object-fit:cover;border-radius:8px;display:block}
+.wxi b{display:block;font:700 15px/1.15 Archivo,sans-serif;font-stretch:80%}
+.wxi span{font-size:12px;color:var(--mute)}
+.wxpop{font:14px Inter,sans-serif;min-width:200px}
+.wxpop img{width:100%;height:120px;object-fit:cover;border-radius:8px;display:block;margin-bottom:8px}
+.wxpop b{display:block;font-size:15px;margin-bottom:2px}
+.wxpop .bt{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.wxpop .bt a{display:inline-block;padding:6px 10px;border-radius:999px;background:#E41E20;color:#fff!important;text-decoration:none;font-weight:600;font-size:12px}
+.wxpop .bt a.alt{background:#003399}
+.wxpin{width:22px;height:22px;border-radius:50% 50% 50% 0;background:#E41E20;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+@media(max-width:860px){.wxgrid{grid-template-columns:minmax(0,1fr)}.wxmap{height:420px}.wxlist{flex-direction:row;overflow-x:auto;max-height:none;scroll-snap-type:x mandatory}.wxi{flex:0 0 220px;scroll-snap-align:start}}
 /* gallery */
 .gal{background:light-dark(#fff6e0,#1a160d)}
 .gal h2{color:var(--ink)}
@@ -456,6 +476,14 @@ footer b{color:#fff}
   <div class="lhead"><div><h3 id="landH"></h3><p class="src" id="landLede"></p></div><div class="lnav"><button type="button" id="lprev">‹</button><button type="button" id="lnext">›</button></div></div>
   <div class="lands" id="lands" tabindex="0"></div>
   <p class="src" id="landNote"></p>
+  <div class="wx" id="wx">
+    <div class="lhead"><div><h3 id="wxH"></h3><p class="src" id="wxLede"></p></div></div>
+    <div class="wxgrid">
+      <div class="wxmap" id="wxmap"><div class="wxload" id="wxload"></div></div>
+      <div class="wxlist" id="wxlist"></div>
+    </div>
+    <p class="src" id="wxNote"></p>
+  </div>
 </div></section>
 
 <section id="mapa">
@@ -1311,6 +1339,58 @@ const lstep = d => { const c = lands.querySelector('.land'); lands.scrollBy({lef
 $('lprev').addEventListener('click', () => lstep(-1)); $('lnext').addEventListener('click', () => lstep(1));
 lands.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); lstep(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); lstep(-1); } });
 
+/* ---------- web map explorer: Leaflet (OSM + Esri imagery) with Street View links ---------- */
+const WXP = [
+ {ll:[39.7712,19.9990],ph:LANDS[0].photo,n:{es:'Ksamil, Riviera albanesa',en:'Ksamil, Albanian Riviera',fr:'Ksamil, Riviera albanaise',ro:'Ksamil, Riviera albaneză',it:'Ksamil, Riviera albanese'},k:0},
+ {ll:[42.3956,19.7745],ph:LANDS[1].photo,n:{es:'Theth, Alpes albaneses',en:'Theth, Albanian Alps',fr:'Theth, Alpes albanaises',ro:'Theth, Alpii albanezi',it:'Theth, Alpi albanesi'},k:1},
+ {ll:[41.3275,19.8187],ph:LANDS[2].photo,n:{es:'Plaza Skanderbeg, Tirana',en:'Skanderbeg Square, Tirana',fr:'Place Skanderbeg, Tirana',ro:'Piața Skanderbeg, Tirana',it:'Piazza Skanderbeg, Tirana'},k:2},
+ {ll:[40.7058,19.9522],ph:LANDS[3].photo,n:{es:'Berat, barrio de Mangalem',en:'Berat, Mangalem quarter',fr:'Berat, quartier de Mangalem',ro:'Berat, cartierul Mangalem',it:'Berat, quartiere di Mangalem'},k:3},
+ {ll:[39.7458,20.0203],ph:LANDS[4].photo,n:{es:'Butrint',en:'Butrint',fr:'Butrint',ro:'Butrint',it:'Butrinto'},k:4},
+ {ll:[42.2530,20.0440],ph:LANDS[5].photo,n:{es:'Presa de Fierza, río Drin',en:'Fierza dam, Drin river',fr:'Barrage de Fierza, Drin',ro:'Barajul Fierza, râul Drin',it:'Diga di Fierza, fiume Drin'},k:5},
+ {ll:[40.0759,20.1389],ph:MS[11].photo,n:{es:'Castillo de Gjirokastër',en:'Gjirokastër castle',fr:'Château de Gjirokastër',ro:'Cetatea Gjirokastër',it:'Castello di Argirocastro'},k:-1}
+];
+const WXT = {
+ es:{wxH:'Recorre Albania sobre el terreno',wxLede:'Mapa interactivo con los lugares de la web. Cambia entre calles y satélite, y abre Street View para pasear por cada sitio.',wxNote:'Mapa: © OpenStreetMap contributors; satélite: Esri, Maxar, Earthstar Geographics. Street View se abre en Google Maps.',sv:'Street View',gm:'Google Maps',str:'Calles',sat:'Satélite',ld:'Cargando el mapa…'},
+ en:{wxH:'Walk Albania on the ground',wxLede:'Interactive map with the places on this site. Switch between streets and satellite, and open Street View to stroll around each one.',wxNote:'Map: © OpenStreetMap contributors; satellite: Esri, Maxar, Earthstar Geographics. Street View opens in Google Maps.',sv:'Street View',gm:'Google Maps',str:'Streets',sat:'Satellite',ld:'Loading the map…'},
+ fr:{wxH:'Parcourez l’Albanie sur le terrain',wxLede:'Carte interactive avec les lieux du site. Passez des rues au satellite et ouvrez Street View pour vous promener sur place.',wxNote:'Carte : © contributeurs d’OpenStreetMap ; satellite : Esri, Maxar, Earthstar Geographics. Street View s’ouvre dans Google Maps.',sv:'Street View',gm:'Google Maps',str:'Rues',sat:'Satellite',ld:'Chargement de la carte…'},
+ ro:{wxH:'Explorează Albania pe teren',wxLede:'Hartă interactivă cu locurile de pe site. Comută între străzi și satelit și deschide Street View pentru a te plimba prin fiecare loc.',wxNote:'Hartă: © contributorii OpenStreetMap; satelit: Esri, Maxar, Earthstar Geographics. Street View se deschide în Google Maps.',sv:'Street View',gm:'Google Maps',str:'Străzi',sat:'Satelit',ld:'Se încarcă harta…'},
+ it:{wxH:'Percorri l’Albania sul terreno',wxLede:'Mappa interattiva con i luoghi del sito. Passa dalle strade al satellite e apri Street View per passeggiare in ogni luogo.',wxNote:'Mappa: © contributori di OpenStreetMap; satellite: Esri, Maxar, Earthstar Geographics. Street View si apre in Google Maps.',sv:'Street View',gm:'Google Maps',str:'Strade',sat:'Satellite',ld:'Caricamento della mappa…'}
+};
+Object.keys(WXT).forEach(l => Object.assign(I[l], WXT[l]));
+let wxMap = null, wxMk = [], wxLayers = null, wxCtl = null, wxSel = -1;
+const svURL = ([a,b]) => `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${a},${b}`;
+const gmURL = ([a,b]) => `https://www.google.com/maps/search/?api=1&query=${a},${b}`;
+function wxPop(i){ const p = WXP[i], T = I[L], sub = p.k>=0 ? T.l[p.k][1] : '';
+  return `<div class="wxpop"><img src="${p.ph}" alt="" referrerpolicy="no-referrer"><b>${p.n[L]}</b>${sub && !p.n[L].includes(sub) ? `<span>${sub}</span>` : ''}<div class="bt"><a href="${svURL(p.ll)}" target="_blank" rel="noopener">${T.sv}</a><a class="alt" href="${gmURL(p.ll)}" target="_blank" rel="noopener">${T.gm}</a></div></div>`; }
+function renderWX(){
+  const T = I[L];
+  $('wxH').textContent = T.wxH; $('wxLede').textContent = T.wxLede; $('wxNote').textContent = T.wxNote;
+  if ($('wxload')) $('wxload').textContent = T.ld;
+  $('wxlist').innerHTML = WXP.map((p,i) => `<button type="button" class="wxi${i===wxSel?' on':''}" data-i="${i}"><img src="${p.ph}" alt="" loading="lazy" referrerpolicy="no-referrer"><div><b>${p.n[L]}</b><span>${p.ll[0].toFixed(3)}° N, ${p.ll[1].toFixed(3)}° E</span></div></button>`).join('');
+  if (wxMap) { wxMk.forEach((m,i) => m.setPopupContent(wxPop(i)));
+    if (wxCtl) wxCtl.remove(); wxCtl = L_.control.layers({[T.str]:wxLayers[0],[T.sat]:wxLayers[1]},null,{position:'topright'}).addTo(wxMap); }
+}
+let L_ = null;
+function initWX(){
+  L_ = window.L;
+  wxMap = L_.map('wxmap',{scrollWheelZoom:false,zoomControl:true}).setView([41.15,20.05],7);
+  wxLayers = [L_.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}),
+              L_.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri, Maxar, Earthstar Geographics'})];
+  wxLayers[1].addTo(wxMap);
+  const icon = L_.divIcon({className:'',html:'<div class="wxpin"></div>',iconSize:[22,22],iconAnchor:[11,22],popupAnchor:[0,-20]});
+  wxMk = WXP.map((p,i) => L_.marker(p.ll,{icon,title:p.n[L]}).addTo(wxMap).bindPopup(wxPop(i)).on('click',()=>selWX(i,false)));
+  const ld = $('wxload'); if (ld) ld.remove();
+  renderWX();
+}
+function selWX(i,fly=true){ wxSel = i; document.querySelectorAll('#wxlist .wxi').forEach(b => b.classList.toggle('on', +b.dataset.i===i));
+  if (wxMap && fly) { wxMap.flyTo(WXP[i].ll, 15, {duration: reduce ? 0 : 1.2}); setTimeout(() => wxMk[i].openPopup(), reduce ? 0 : 1250); } }
+$('wxlist').addEventListener('click', e => { const b = e.target.closest('.wxi'); if (b) selWX(+b.dataset.i); });
+function loadCSS(h){ const l=document.createElement('link'); l.rel='stylesheet'; l.href=h; document.head.appendChild(l); }
+const wxIO = new IntersectionObserver(es => { if (es[0].isIntersecting) { wxIO.disconnect();
+  loadCSS('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css');
+  const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'; sc.onload = initWX; document.head.appendChild(sc); } }, {rootMargin:'800px 0px'});
+wxIO.observe($('wx'));
+
 /* static texts and language */
 function render(){
   const t = I[L];
@@ -1318,7 +1398,7 @@ function render(){
   $('nav').innerHTML = t.nav.map(([h,n]) => `<a href="${h}">${n}</a>`).join('');
   document.querySelectorAll('#langs button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
   const sk = $('iSkip'); if (sk) sk.textContent = t.skip;
-  renderTerr(); renderLands(); renderFigs(); renderAdh(); renderGal(); observeGal(); renderObra(); renderRoute(); paint();
+  renderTerr(); renderLands(); renderWX(); renderFigs(); renderAdh(); renderGal(); observeGal(); renderObra(); renderRoute(); paint();
 }
 function setLang(l){
   L = I[l] ? l : 'es'; document.documentElement.lang = L;
