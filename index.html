@@ -158,12 +158,21 @@ button:active{transform:scale(.95)}
 .story{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(18px,3vw,40px);margin-top:20px}
 .stagew{position:sticky;top:20px;height:calc(100svh - 40px);max-height:760px;order:2}
 .steps{order:1}
-.step{min-height:78svh;display:flex;flex-direction:column;justify-content:center;padding-block:24px;opacity:.38;transition:opacity .4s ease}
+.step{min-height:78svh;display:flex;flex-direction:column;justify-content:center;padding-block:24px;opacity:.45;transition:opacity .4s ease}
 .step.on{opacity:1}
 .step .k{font-size:14px;color:var(--euy);font-weight:600}
 .step h3{font-size:clamp(24px,2.6vw,32px);font-weight:800;margin:6px 0 10px}
-.step p{font-size:16px;color:#d3dae5}
-.leg3{font-size:14px;color:#c9d2df;margin-top:6px}
+.step .sc{background:#12223a;border:1px solid #24395a;border-left:5px solid var(--euy);border-radius:16px;padding:20px 22px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:border-color .4s ease,transform .4s ease}
+.step.on .sc{border-left-color:#E41E20;transform:translateX(4px)}
+.step .k{display:flex;align-items:center;gap:10px}
+.step .sn{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--euy);color:#0b1622;font:800 15px Archivo,sans-serif;flex:none}
+.step.on .sn{background:#E41E20;color:#fff}
+.step .dots{margin-left:auto;display:flex;gap:5px}
+.step .dots i{width:7px;height:7px;border-radius:50%;background:#3a4c69}
+.step .dots i.on{background:var(--euy)}
+.step p{font-size:16px;line-height:1.55;color:#e3e8ef;margin:0}
+
+.leg3{font-size:14px;color:#c9d2df;margin-top:12px}
 .leg3 .row{display:flex;align-items:center;gap:8px;margin:6px 0}
 .leg3 i{width:14px;height:14px;border-radius:3px;display:inline-block;flex:none}
 .leg3 .ramp{height:10px;border-radius:99px;margin:8px 0 4px;max-width:240px}
@@ -435,7 +444,9 @@ footer b{color:#fff}
  .stagew{position:sticky;top:0;height:52svh;order:1;z-index:2;margin-inline:calc(-1*max(5vw,16px));background:#0b1622;padding:8px max(5vw,16px) 0}
  .stage{border-radius:12px}
  .steps{order:2}
- .step{min-height:70svh;justify-content:flex-start;padding-top:40px}
+ .step{min-height:70svh;justify-content:flex-start;padding-top:28px}
+ .step .sc{padding:16px 16px 14px}
+ .step.on .sc{transform:none}
 }
 @media(max-width:760px){.hgrid,.atlas{grid-template-columns:minmax(0,1fr)}.silw{max-width:240px;margin:0 auto}.mapbox svg{max-height:62vh;margin:0 auto}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}.nav{order:3;width:100%}.score{grid-template-columns:minmax(0,1fr)}.stat{grid-template-columns:minmax(0,1fr) auto}.stat .tr{grid-column:1/-1;order:3}}
 @media(max-width:520px){.cls{grid-template-columns:minmax(0,1fr)}}
@@ -865,7 +876,7 @@ function show(k, anim=true){
     <div class="stats">${stat(t.pc,p.pc,140,num(p.pc,1),'#E41E20')}${stat(t.share,p.share,44,pct(p.share),'#B31B1D')}${stat(t.agr,p.sec[0],47,pct(p.sec[0]),'#5F8F3E')}</div>
     <div class="lq">${T.spec}: <b>${T.sec[p.prof]}</b> · ${T.lqW} ${num(p.lq[p.prof],2)}<small>${T.lqNote}</small></div>
     <div class="sbar" aria-label="${t.gva}">${sbar}</div><div class="slg">${slg}</div>
-    ${k==='al-ti' ? `<div class="mig">${t.mig}: <b>${t.migV}</b> (${t.migS})</div>` : ''}</div></div>`;
+    </div></div>`;
 }
 const box = $('mapbox'), tip = $('tip'), map = $('map');
 map.addEventListener('pointermove', e => { const k = e.target.dataset && e.target.dataset.k; if (!k) { tip.style.opacity = 0; return; }
@@ -1610,7 +1621,7 @@ const S=[
 ];
 let ramp=null, api=null, pending=0, curS=0, gateState='loading';
 const stepsEl=document.getElementById('steps');
-function renderSteps(){const t=tx();stepsEl.innerHTML=t.sc.map((c,i)=>`<article class="step${i===curS?' on':''}" data-s="${i}"><div class="k">${c[0]}</div><h3>${c[1]}</h3><p>${c[2]}</p><div class="leg3">${S[i].leg()}</div></article>`).join('');observeSteps();}
+function renderSteps(){const t=tx();stepsEl.innerHTML=t.sc.map((c,i)=>`<article class="step${i===curS?' on':''}" data-s="${i}"><div class="sc"><div class="k"><span class="sn">${i+1}</span>${c[0].replace(/^0\d · /,'')}<span class="dots">${t.sc.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</span></div><h3>${c[1]}</h3><p>${c[2]}</p><div class="leg3">${S[i].leg()}</div></div></article>`).join('');observeSteps();}
 let stIO=null;
 function observeSteps(){if(stIO)stIO.disconnect();const mob=matchMedia('(max-width:860px)').matches;
   stIO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setStep(+e.target.dataset.s);});},{rootMargin:mob?'-58% 0px -30% 0px':'-45% 0px -45% 0px'});
