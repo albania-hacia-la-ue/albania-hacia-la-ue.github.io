@@ -754,7 +754,7 @@ it:{d3Lede:'Scorri verso il basso per sorvolare l’Albania: il modello cambia a
 };
 Object.keys(X).forEach(l => Object.assign(I[l], X[l]));
 
-const FIGURL = ['https://data.worldbank.org/country/albania','https://www.ebrd.com/content/dam/ebrd_dxp/assets/pdfs/country-strategies/albania/Albania%20diagnostic%202024-web.pdf','https://www.ebrd.com/content/dam/ebrd_dxp/assets/pdfs/country-strategies/albania/Albania%20diagnostic%202024-web.pdf','https://www.undp.org/albania/press-releases/human-development-progress-slows-35-year-low-according-un-development-programme-report','https://www.instat.gov.al/media/gsfl5zlg/silc-2024.pdf','https://www.enerdata.net/estore/energy-market/albania/','https://webgate.ec.europa.eu/isdb_results/factsheets/country/details_albania_en.pdf','https://enlargement.ec.europa.eu/funding-technical-assistance/reform-and-growth-facility-western-balkans_en'];
+const FIGURL = ['https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS?locations=AL', 'https://www.instat.gov.al/en/', 'https://ec.europa.eu/eurostat/databrowser/view/tec00114/default/table', 'https://hdr.undp.org/data-center/specific-country-data#/countries/ALB', 'https://ec.europa.eu/eurostat/databrowser/view/ilc_peps01n/default/table', 'https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ren/default/table', 'https://webgate.ec.europa.eu/isdb_results/factsheets/country/details_albania_en.pdf', 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_a10_e/default/table'];
 /* value, decimals, kind, theme */
 const FIGNUM = [[8.4,1,'pct','al'],[12.5,1,'M','tur'],[43,0,'raw','eu'],[0.81,2,'raw','al'],[39.4,1,'pct','al'],[105.2,1,'pct','en'],[57.0,1,'pct','eu'],[30.6,1,'pct','al']];
 const CLUS = [{n:1,d:'2024-10-15',ch:[5,18,23,24,32]},{n:2,d:'2025-04-14',ch:[1,2,3,4,6,7,8,9,28]},{n:3,d:'2025-05-22',ch:[10,16,17,19,20,25,26,29]},{n:4,d:'2025-09-16',ch:[14,15,21,27]},{n:5,d:'2025-11-17',ch:[11,12,13,22,33]},{n:6,d:'2024-12-17',ch:[30,31]}];
@@ -874,7 +874,7 @@ adhIO.observe($('cls'));
 function renderFigs(){
   const T = I[L];
   $('figs').innerHTML = T.figs.map((f,i) => { const [v,d,k,th] = FIGNUM[i];
-    return `<div class="fig th-${th}"><span class="num" data-i="${i}">${fmtFig(v,d,k)}</span><div class="t">${f[1]}</div><div class="d">${f[2]}<br><a href="${FIGURL[i]}">${f[3]}</a></div></div>`; }).join('');
+    return `<div class="fig th-${th}"><span class="num" data-i="${i}">${fmtFig(v,d,k)}</span><div class="t">${f[1]}</div><div class="d">${f[2]}<br><a href="${FIGURL[i]}" target="_blank" rel="noopener">${f[3]}</a></div></div>`; }).join('');
 }
 function countUp(){
   if (figsDone || reduce) return; figsDone = true;
