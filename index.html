@@ -237,7 +237,8 @@ footer{background:var(--alk);color:#bdbdbd;font-size:14px;padding-block:24px}
 footer b{color:#fff}
 
 /* own maps & charts (img/) */
-.obra{background:var(--bg)}
+.obra{background:light-dark(#fff6e0,#1a160d)}
+.obra .ocard{background:var(--bg)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .chips button{all:unset;cursor:pointer;font:600 14px Inter,sans-serif;padding:8px 14px;border-radius:999px;border:2px solid var(--rule);min-height:20px}
 .chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -496,7 +497,7 @@ footer b{color:#fff}
   <div class="figs" id="figs"></div>
 </div></section>
 
-<section class="band gal" id="gal"><div class="in">
+<section class="band gal" id="gal" hidden><div class="in">
   <h2 data-t="galH"></h2>
   <p class="lede" data-t="galLede"></p>
   <div class="gcards" id="gcards"></div>
@@ -973,11 +974,11 @@ it:{galH:'Galleria di mappe e grafici',galLede:'Tocca una scheda per vederla in 
 };
 Object.keys(GX).forEach(l => Object.assign(I[l], GX[l]));
 Object.assign(I.es,{rankOn:'Ver como ranking',rankOff:'Volver al mapa'});Object.assign(I.en,{rankOn:'Show as ranking',rankOff:'Back to the map'});Object.assign(I.fr,{rankOn:'Voir le classement',rankOff:'Revenir à la carte'});Object.assign(I.ro,{rankOn:'Vezi ca clasament',rankOff:'Înapoi la hartă'});Object.assign(I.it,{rankOn:'Vedi la classifica',rankOff:'Torna alla mappa'});
-I.es.nav = [['#mapa','Mapa'],['#tresd','3D'],['#ind','Indicadores'],['#gal','Galería'],['#obra','Nuestros gráficos'],['#adh','Adhesión'],['#ruta','Cronología']];
-I.en.nav = [['#mapa','Map'],['#tresd','3D'],['#ind','Indicators'],['#gal','Gallery'],['#obra','Our charts'],['#adh','Accession'],['#ruta','Timeline']];
-I.fr.nav = [['#mapa','Carte'],['#tresd','3D'],['#ind','Indicateurs'],['#gal','Galerie'],['#obra','Nos graphiques'],['#adh','Adhésion'],['#ruta','Chronologie']];
-I.ro.nav = [['#mapa','Hartă'],['#tresd','3D'],['#ind','Indicatori'],['#gal','Galerie'],['#obra','Graficele noastre'],['#adh','Aderare'],['#ruta','Cronologie']];
-I.it.nav = [['#mapa','Mappa'],['#tresd','3D'],['#ind','Indicatori'],['#gal','Galleria'],['#obra','I nostri grafici'],['#adh','Adesione'],['#ruta','Cronologia']];
+I.es.nav = [['#mapa','Mapa'],['#tresd','3D'],['#ind','Indicadores'],['#obra','Galería'],['#adh','Adhesión'],['#ruta','Cronología']];
+I.en.nav = [['#mapa','Map'],['#tresd','3D'],['#ind','Indicators'],['#obra','Gallery'],['#adh','Accession'],['#ruta','Timeline']];
+I.fr.nav = [['#mapa','Carte'],['#tresd','3D'],['#ind','Indicateurs'],['#obra','Galerie'],['#adh','Adhésion'],['#ruta','Chronologie']];
+I.ro.nav = [['#mapa','Hartă'],['#tresd','3D'],['#ind','Indicatori'],['#obra','Galerie'],['#adh','Aderare'],['#ruta','Cronologie']];
+I.it.nav = [['#mapa','Mappa'],['#tresd','3D'],['#ind','Indicatori'],['#obra','Galleria'],['#adh','Adesione'],['#ruta','Cronologia']];
 
 /* photo + credit slots: fill in the GitHub version, e.g. {photo:'img/2022-igc.jpg', credit:'© European Union, 2022. Photo: …'} */
 const MS = [
@@ -1101,15 +1102,15 @@ const OB = [
  ['GEI_per_capita','com','Banco Mundial (EDGAR)',{es:'Emisiones de GEI per cápita',en:'GHG emissions per capita',fr:'Émissions de GES par habitant',ro:'Emisii de GES pe locuitor',it:'Emissioni di gas serra pro capite'}]
 ];
 const OX = {
- es:{obraH:'Nuestro trabajo: mapas y gráficos',obraLede:'Elaborados por nosotros para el trabajo con datos de Eurostat, INSTAT, el Banco Mundial y el PNUD. Toca uno para verlo en grande.',obraNote:'Los mapas y gráficos están en español, como el trabajo escrito. Aquí se indica solo la fuente principal; las notas metodológicas completas están en el trabajo. Elaboración propia: Ernesto Delgado Jordán y Sasha Sanchez.',
+ es:{obraH:'Galería: nuestros mapas y gráficos',obraLede:'Elaborados por nosotros para el trabajo con datos de Eurostat, INSTAT, el Banco Mundial y el PNUD. Toca uno para verlo en grande.',obraNote:'Los mapas y gráficos están en español, como el trabajo escrito. Aquí se indica solo la fuente principal; las notas metodológicas completas están en el trabajo. Elaboración propia: Ernesto Delgado Jordán y Sasha Sanchez.',
    th:{all:'Todos',ter:'Territorio',eco:'Economía',emp:'Empleo',soc:'Sociedad',com:'Comercio y energía'},prev:'← Anterior',next:'Siguiente →',orig:'Abrir a tamaño completo',src:'Fuente',full:'Notas completas en el trabajo escrito.'},
- en:{obraH:'Our work: maps and charts',obraLede:'Made by us for the paper with data from Eurostat, INSTAT, the World Bank and UNDP. Tap one to see it full size.',obraNote:'The maps and charts are in Spanish, like the written paper. Only the main source is shown here; the full methodological notes are in the paper. Own work: Ernesto Delgado Jordán and Sasha Sanchez.',
+ en:{obraH:'Gallery: our maps and charts',obraLede:'Made by us for the paper with data from Eurostat, INSTAT, the World Bank and UNDP. Tap one to see it full size.',obraNote:'The maps and charts are in Spanish, like the written paper. Only the main source is shown here; the full methodological notes are in the paper. Own work: Ernesto Delgado Jordán and Sasha Sanchez.',
    th:{all:'All',ter:'Territory',eco:'Economy',emp:'Jobs',soc:'Society',com:'Trade and energy'},prev:'← Previous',next:'Next →',orig:'Open full size',src:'Source',full:'Full notes in the written paper.'},
- fr:{obraH:'Notre travail : cartes et graphiques',obraLede:'Réalisés par nous pour le travail avec des données d’Eurostat, de l’INSTAT, de la Banque mondiale et du PNUD. Touchez-en un pour l’agrandir.',obraNote:'Les cartes et graphiques sont en espagnol, comme le travail écrit. Seule la source principale figure ici ; les notes méthodologiques complètes sont dans le travail. Réalisation : Ernesto Delgado Jordán et Sasha Sanchez.',
+ fr:{obraH:'Galerie : nos cartes et graphiques',obraLede:'Réalisés par nous pour le travail avec des données d’Eurostat, de l’INSTAT, de la Banque mondiale et du PNUD. Touchez-en un pour l’agrandir.',obraNote:'Les cartes et graphiques sont en espagnol, comme le travail écrit. Seule la source principale figure ici ; les notes méthodologiques complètes sont dans le travail. Réalisation : Ernesto Delgado Jordán et Sasha Sanchez.',
    th:{all:'Tous',ter:'Territoire',eco:'Économie',emp:'Emploi',soc:'Société',com:'Commerce et énergie'},prev:'← Précédent',next:'Suivant →',orig:'Ouvrir en taille réelle',src:'Source',full:'Notes complètes dans le travail écrit.'},
- ro:{obraH:'Munca noastră: hărți și grafice',obraLede:'Realizate de noi pentru lucrare, cu date de la Eurostat, INSTAT, Banca Mondială și PNUD. Atinge una pentru a o vedea mărită.',obraNote:'Hărțile și graficele sunt în spaniolă, ca lucrarea scrisă. Aici apare doar sursa principală; notele metodologice complete se află în lucrare. Realizare proprie: Ernesto Delgado Jordán și Sasha Sanchez.',
+ ro:{obraH:'Galerie: hărțile și graficele noastre',obraLede:'Realizate de noi pentru lucrare, cu date de la Eurostat, INSTAT, Banca Mondială și PNUD. Atinge una pentru a o vedea mărită.',obraNote:'Hărțile și graficele sunt în spaniolă, ca lucrarea scrisă. Aici apare doar sursa principală; notele metodologice complete se află în lucrare. Realizare proprie: Ernesto Delgado Jordán și Sasha Sanchez.',
    th:{all:'Toate',ter:'Teritoriu',eco:'Economie',emp:'Ocupare',soc:'Societate',com:'Comerț și energie'},prev:'← Înapoi',next:'Înainte →',orig:'Deschide la dimensiune completă',src:'Sursa',full:'Notele complete se află în lucrarea scrisă.'},
-it:{obraH:'Il nostro lavoro: mappe e grafici',obraLede:'Realizzati da noi per il lavoro con dati di Eurostat, INSTAT, Banca mondiale e UNDP. Toccane uno per vederlo in grande.',obraNote:'Le mappe e i grafici sono in spagnolo, come il lavoro scritto. Qui è indicata solo la fonte principale; le note metodologiche complete sono nel lavoro. Realizzazione propria: Ernesto Delgado Jordán e Sasha Sanchez.',
+it:{obraH:'Galleria: le nostre mappe e i nostri grafici',obraLede:'Realizzati da noi per il lavoro con dati di Eurostat, INSTAT, Banca mondiale e UNDP. Toccane uno per vederlo in grande.',obraNote:'Le mappe e i grafici sono in spagnolo, come il lavoro scritto. Qui è indicata solo la fonte principale; le note metodologiche complete sono nel lavoro. Realizzazione propria: Ernesto Delgado Jordán e Sasha Sanchez.',
    th:{all:'Tutti',ter:'Territorio',eco:'Economia',emp:'Lavoro',soc:'Società',com:'Commercio ed energia'},prev:'← Precedente',next:'Successivo →',orig:'Apri a grandezza reale',src:'Fonte',full:'Note complete nel lavoro scritto.'}
 };
 Object.keys(OX).forEach(l => Object.assign(I[l], OX[l]));
