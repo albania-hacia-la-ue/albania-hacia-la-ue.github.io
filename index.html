@@ -302,7 +302,9 @@ footer b{color:#fff}
 .ri .tag{display:inline-block;font-size:12px;font-weight:600;color:#111;background:var(--euy);border-radius:99px;padding:2px 9px;margin-bottom:6px}
 .ri figure{margin:0}
 .ri figure svg,.ri figure img{display:block;width:100%;height:auto;aspect-ratio:16/10;border-radius:14px;object-fit:cover}
-.ri figcaption{font-size:12px;color:var(--mute);margin-top:4px}
+.ri figcaption{font-size:11px;color:var(--mute);margin-top:5px;line-height:1.35}
+.ri figcaption a{color:inherit}
+.ri .rpl{display:block;font-size:12px;color:var(--ink);font-weight:600}
 .ri.fut figure svg{opacity:.85}
 .imgsrc{margin-top:26px;font-size:14px;color:var(--mute);background:var(--panel);border-radius:12px;padding:12px 14px}
 @media(max-width:900px){.gcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -836,7 +838,7 @@ es:{galH:'Galería de mapas y gráficos',galLede:'Toca una tarjeta para verla en
  others:'Resto de prefecturas',
  routeH:'La ruta de Albania hacia la UE',routeLede:'De la caída del régimen comunista a las puertas de Bruselas. La línea continua es lo ocurrido; la discontinua, los objetivos.',
  goal:'Objetivo',
- imgsrc:'Fotos oficiales: en la versión final, cada ilustración puede sustituirse por una foto del <a href="https://audiovisual.ec.europa.eu">Servicio Audiovisual de la Comisión Europea</a>, la <a href="https://newsroom.consilium.europa.eu">sala de prensa del Consejo</a> o <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, citando autor y licencia (por ejemplo, «© Unión Europea, 2024. Foto: nombre del fotógrafo»).',
+ imgsrc:'Fotos de lugares relacionados con cada hito, de Wikimedia Commons con licencia libre; cada una indica su autor y licencia.',
  ill:'Ilustración propia',
  ms:[['Fin del régimen comunista','Primeras elecciones multipartidistas (marzo de 1991) y comienzo de la transición a la democracia y a la economía de mercado.'],
   ['Cumbre de Tesalónica','La UE reconoce la perspectiva europea de los Balcanes Occidentales.'],
@@ -856,7 +858,7 @@ en:{galH:'Gallery of maps and charts',galLede:'Tap a card to see it full size.',
  others:'Other prefectures',
  routeH:'Albania’s road to the EU',routeLede:'From the fall of the communist regime to the doors of Brussels. The solid line is what has happened; the dashed line shows targets.',
  goal:'Target',
- imgsrc:'Official photos: in the final version each illustration can be replaced by a photo from the <a href="https://audiovisual.ec.europa.eu">European Commission Audiovisual Service</a>, the <a href="https://newsroom.consilium.europa.eu">Council newsroom</a> or <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, crediting author and licence (for example, “© European Union, 2024. Photo: photographer’s name”).',
+ imgsrc:'Photos of places linked to each milestone, freely licensed from Wikimedia Commons; each shows its author and licence.',
  ill:'Own illustration',
  ms:[['End of the communist regime','First multi-party elections (March 1991) and the start of the transition to democracy and a market economy.'],
   ['Thessaloniki Summit','The EU recognises the European perspective of the Western Balkans.'],
@@ -876,7 +878,7 @@ fr:{galH:'Galerie de cartes et de graphiques',galLede:'Touchez une carte pour l�
  others:'Autres préfectures',
  routeH:'La route de l’Albanie vers l’UE',routeLede:'De la chute du régime communiste aux portes de Bruxelles. La ligne continue montre ce qui s’est passé ; la ligne pointillée, les objectifs.',
  goal:'Objectif',
- imgsrc:'Photos officielles : dans la version finale, chaque illustration peut être remplacée par une photo du <a href="https://audiovisual.ec.europa.eu">service audiovisuel de la Commission européenne</a>, de la <a href="https://newsroom.consilium.europa.eu">salle de presse du Conseil</a> ou de <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, en citant l’auteur et la licence (par exemple, « © Union européenne, 2024. Photo : nom du photographe »).',
+ imgsrc:'Photos de lieux liés à chaque étape, sous licence libre de Wikimedia Commons ; chacune indique son auteur et sa licence.',
  ill:'Illustration originale',
  ms:[['Fin du régime communiste','Premières élections pluralistes (mars 1991) et début de la transition vers la démocratie et l’économie de marché.'],
   ['Sommet de Thessalonique','L’UE reconnaît la perspective européenne des Balkans occidentaux.'],
@@ -896,7 +898,7 @@ ro:{galH:'Galerie de hărți și grafice',galLede:'Atinge un card pentru a-l ved
  others:'Celelalte prefecturi',
  routeH:'Drumul Albaniei spre UE',routeLede:'De la căderea regimului comunist până la porțile Bruxellesului. Linia continuă arată ce s-a întâmplat; linia punctată, obiectivele.',
  goal:'Obiectiv',
- imgsrc:'Fotografii oficiale: în versiunea finală, fiecare ilustrație poate fi înlocuită cu o fotografie de la <a href="https://audiovisual.ec.europa.eu">Serviciul audiovizual al Comisiei Europene</a>, din <a href="https://newsroom.consilium.europa.eu">sala de presă a Consiliului</a> sau de pe <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, menționând autorul și licența (de exemplu, „© Uniunea Europeană, 2024. Foto: numele fotografului”).',
+ imgsrc:'Fotografii ale locurilor legate de fiecare etapă, cu licență liberă de pe Wikimedia Commons; fiecare indică autorul și licența.',
  ill:'Ilustrație proprie',
  ms:[['Sfârșitul regimului comunist','Primele alegeri pluripartite (martie 1991) și începutul tranziției spre democrație și economie de piață.'],
   ['Summitul de la Salonic','UE recunoaște perspectiva europeană a Balcanilor de Vest.'],
@@ -920,9 +922,18 @@ I.ro.nav = [['#mapa','Hartă'],['#tresd','3D'],['#ind','Indicatori'],['#gal','Ga
 
 /* photo + credit slots: fill in the GitHub version, e.g. {photo:'img/2022-igc.jpg', credit:'© European Union, 2022. Photo: …'} */
 const MS = [
- {d:'y1991',ill:'dawn'},{d:'y2003',ill:'col'},{d:'d2006-06-12',ill:'sign'},{d:'m2009-04',ill:'mail'},{d:'m2014-06',ill:'badge'},
- {d:'m2020-03',ill:'light'},{d:'d2022-07-19',ill:'doors'},{d:'m2023-11',ill:'lens'},{d:'r2024-10/2025-11',ill:'boxes'},{d:'y2026',ill:'stars'},
- {d:'f2027',ill:'finish',fut:1},{d:'f2030',ill:'ring',fut:1}
+ {d:'y1991',ill:'dawn',photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Bunkers_in_the_Drino_valley%2C_Albania%2C_September_2022_03.jpg/960px-Bunkers_in_the_Drino_valley%2C_Albania%2C_September_2022_03.jpg',place:['Búnkeres del valle del Drino', 'Bunkers in the Drino valley', 'Bunkers de la vallée du Drino', 'Buncăre în valea Drino'],credit:'<a href="https://commons.wikimedia.org/wiki/File:Bunkers_in_the_Drino_valley,_Albania,_September_2022_03.jpg" target="_blank" rel="noopener">Calistemon</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons'},
+ {d:'y2003',ill:'col',photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/The_White_Tower_of_Thessaloniki_-_2.jpg/960px-The_White_Tower_of_Thessaloniki_-_2.jpg',place:['Torre Blanca, Tesalónica', 'White Tower, Thessaloniki', 'Tour Blanche, Thessalonique', 'Turnul Alb, Salonic'],credit:'<a href="https://commons.wikimedia.org/wiki/File:The_White_Tower_of_Thessaloniki_-_2.jpg" target="_blank" rel="noopener">Annatsach</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons'},
+ {d:'d2006-06-12',ill:'sign',photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/European_Convention_Center_Luxembourg%2C_external%2C_1_June_2019_1.jpg/960px-European_Convention_Center_Luxembourg%2C_external%2C_1_June_2019_1.jpg',place:['Centro Europeo de Convenciones, Luxemburgo', 'European Convention Center, Luxembourg', 'Centre européen de conférences, Luxembourg', 'Centrul European de Convenții, Luxemburg'],credit:'<a href="https://commons.wikimedia.org/wiki/File:European_Convention_Center_Luxembourg,_external,_1_June_2019_1.jpg" target="_blank" rel="noopener">Etienne Baudon</a>, Public domain, Wikimedia Commons'},
+ {d:'m2009-04',ill:'mail',photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Czech-2013-Prague-View_from_Charles_Bridge_of_Prague_Castle.jpg/960px-Czech-2013-Prague-View_from_Charles_Bridge_of_Prague_Castle.jpg',place:['Praga, presidencia checa del Consejo', 'Prague, Czech Council presidency', 'Prague, présidence tchèque du Conseil', 'Praga, președinția cehă a Consiliului'],credit:'<a href="https://commons.wikimedia.org/wiki/File:Czech-2013-Prague-View_from_Charles_Bridge_of_Prague_Castle.jpg" target="_blank" rel="noopener">Godot13</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons'},
+ {d:'m2014-06',ill:'badge',photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Justus_Lipsius_EU_Council_489_Wide.jpg/960px-Justus_Lipsius_EU_Council_489_Wide.jpg',place:['Edificio Justus Lipsius, Bruselas', 'Justus Lipsius building, Brussels', 'Bâtiment Justus Lipsius, Bruxelles', 'Clădirea Justus Lipsius, Bruxelles'],credit:'<a href="https://commons.wikimedia.org/wiki/File:Justus_Lipsius_EU_Council_489_Wide.jpg" target="_blank" rel="noopener">JLogan</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>, Wikimedia Commons'},
+ {d:'m2020-03',ill:'light',photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Rue_de_la_Loi%2C_European_Quarter_in_Brussels_during_civil_twilight_%28DSCF6957%29.jpg/960px-Rue_de_la_Loi%2C_European_Quarter_in_Brussels_during_civil_twilight_%28DSCF6957%29.jpg',place:['Barrio europeo, Bruselas', 'European Quarter, Brussels', 'Quartier européen, Bruxelles', 'Cartierul european, Bruxelles'],credit:'<a href="https://commons.wikimedia.org/wiki/File:Rue_de_la_Loi,_European_Quarter_in_Brussels_during_civil_twilight_(DSCF6957).jpg" target="_blank" rel="noopener">Trougnouf (Benoit Brummer)</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a>, Wikimedia Commons'},
+ {d:'d2022-07-19',ill:'doors',photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Bruxelles_-_Europa_building_%2823559441005%29.jpg/960px-Bruxelles_-_Europa_building_%2823559441005%29.jpg',place:['Edificio Europa, Bruselas', 'Europa building, Brussels', 'Bâtiment Europa, Bruxelles', 'Clădirea Europa, Bruxelles'],credit:'<a href="https://commons.wikimedia.org/wiki/File:Bruxelles_-_Europa_building_(23559441005).jpg" target="_blank" rel="noopener">Fred Romero</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a>, Wikimedia Commons'},
+ {d:'m2023-11',ill:'lens',photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Belgique_-_Bruxelles_-_Schuman_-_Berlaymont_-_01.jpg/960px-Belgique_-_Bruxelles_-_Schuman_-_Berlaymont_-_01.jpg',place:['Berlaymont, sede de la Comisión', 'Berlaymont, Commission headquarters', 'Berlaymont, siège de la Commission', 'Berlaymont, sediul Comisiei'],credit:'<a href="https://commons.wikimedia.org/wiki/File:Belgique_-_Bruxelles_-_Schuman_-_Berlaymont_-_01.jpg" target="_blank" rel="noopener">EmDee</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons'},
+ {d:'r2024-10/2025-11',ill:'boxes',photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Europagebouw_EU_Brussel_02.jpg/960px-Europagebouw_EU_Brussel_02.jpg',place:['Edificio Europa, Bruselas', 'Europa building, Brussels', 'Bâtiment Europa, Bruxelles', 'Clădirea Europa, Bruxelles'],credit:'<a href="https://commons.wikimedia.org/wiki/File:Europagebouw_EU_Brussel_02.jpg" target="_blank" rel="noopener">FrDr</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons'},
+ {d:'y2026',ill:'stars',photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Europa_building_2024.jpg/960px-Europa_building_2024.jpg',place:['Edificio Europa, sede del Consejo', 'Europa building, Council seat', 'Bâtiment Europa, siège du Conseil', 'Clădirea Europa, sediul Consiliului'],credit:'<a href="https://commons.wikimedia.org/wiki/File:Europa_building_2024.jpg" target="_blank" rel="noopener">Cbliu</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons'},
+ {d:'f2027',ill:'finish',fut:1,photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Tirana-Sunset_%28WPWTR16%29.JPG/960px-Tirana-Sunset_%28WPWTR16%29.JPG',place:['Tirana al atardecer', 'Tirana at sunset', 'Tirana au coucher du soleil', 'Tirana la apus'],credit:'<a href="https://commons.wikimedia.org/wiki/File:Tirana-Sunset_(WPWTR16).JPG" target="_blank" rel="noopener">Albinfo</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons'},
+ {d:'f2030',ill:'ring',fut:1,photo:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/2011_Gjirokastra%2C_Twierdza_06.JPG/960px-2011_Gjirokastra%2C_Twierdza_06.JPG',place:['Banderas de Albania y de la UE, Gjirokastër', 'Albanian and EU flags, Gjirokastër', 'Drapeaux albanais et européen, Gjirokastër', 'Steagurile Albaniei și UE, Gjirokastër'],credit:'<a href="https://commons.wikimedia.org/wiki/File:2011_Gjirokastra,_Twierdza_06.JPG" target="_blank" rel="noopener">Marcin Konsek</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons'}
 ];
 const ST = (x,y,r,f='#FFCC00') => `<path transform="translate(${x} ${y}) scale(${r})" fill="${f}" d="${STARP}"/>`;
 const ILL = {
@@ -949,12 +960,13 @@ function renderRoute(){
   const T = I[L], past = MS.filter(m => !m.fut).length;
   const list = $('rlist');
   list.innerHTML = MS.map((m,i) => { const [h,p] = T.ms[i];
-    const fig = m.photo ? `<img src="${m.photo}" alt="${h}" loading="lazy"><figcaption>${m.credit||''}</figcaption>`
+    const fig = m.photo ? `<img src="${m.photo}" alt="${m.place?m.place[['es','en','fr','ro'].indexOf(L)]:h}" loading="lazy" referrerpolicy="no-referrer" data-r="${i}"><figcaption><b class="rpl">${m.place?m.place[['es','en','fr','ro'].indexOf(L)]:''}</b> ${T.photo} ${m.credit||''}</figcaption>`
                         : `<svg viewBox="0 0 160 100" role="img" aria-label="${T.ill}">${ILL[m.ill]}</svg>`;
     return `<li class="ri${m.fut?' fut':''}${routeSeen.has(i)?' in':''}" data-i="${i}"><div class="rd">${rdate(m.d)}</div><div>${m.fut?`<span class="tag">${T.goal}</span>`:''}<h3>${h}</h3><p>${p}</p></div><figure>${fig}</figure></li>`; }).join('');
   list.style.setProperty('--past', (100*(past-.5)/MS.length)+'%');
   $('imgsrc').innerHTML = T.imgsrc;
   list.querySelectorAll('.ri').forEach(li => routeIO.observe(li));
+  list.querySelectorAll('img[data-r]').forEach(im => im.addEventListener('error', () => { const f = im.parentNode; f.innerHTML = `<svg viewBox="0 0 160 100" role="img" aria-label="${T.ill}">${ILL[MS[+im.dataset.r].ill]}</svg>`; }, {once:true}));
 }
 const routeSeen = new Set();
 const routeIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); routeSeen.add(+e.target.dataset.i); routeIO.unobserve(e.target); } }), {threshold:.25});
