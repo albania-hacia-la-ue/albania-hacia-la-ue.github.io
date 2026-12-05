@@ -5,4 +5,4 @@ Atlas interactivo (ES · EN · FR · RO) del trabajo de *Economía de la Unión 
 Autores: **Ernesto Delgado Jordán** y **Sasha Sanchez**.
 
 - Web: se publica con GitHub Pages desde la rama `main` (archivo `index.html`).
-- Prototipo: algunas cifras están pendientes de verificar antes de citarlas.
+
