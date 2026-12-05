@@ -592,7 +592,6 @@ footer b{color:#fff}
   <h2 data-t="routeH"></h2>
   <p class="lede" data-t="routeLede"></p>
   <ol class="rlist" id="rlist"></ol>
-  <div class="imgsrc" id="imgsrc"></div>
 </div></section>
 
 <section class="band" id="pend" hidden><div class="in">
@@ -946,7 +945,6 @@ es:{galH:'Galería de mapas y gráficos',galLede:'Toca una tarjeta para verla en
  others:'Resto de prefecturas',
  routeH:'La ruta de Albania hacia la UE',routeLede:'De la caída del régimen comunista a las puertas de Bruselas. La línea continua es lo ocurrido; la discontinua, los objetivos.',
  goal:'Objetivo',
- imgsrc:'Fotos de lugares relacionados con cada hito, de Wikimedia Commons con licencia libre; cada una indica su autor y licencia.',
  ill:'Ilustración propia',
  ms:[['Fin del régimen comunista','Primeras elecciones multipartidistas (marzo de 1991) y comienzo de la transición a la democracia y a la economía de mercado.'],
   ['Cumbre de Tesalónica','La UE reconoce la perspectiva europea de los Balcanes Occidentales.'],
@@ -966,7 +964,6 @@ en:{galH:'Gallery of maps and charts',galLede:'Tap a card to see it full size.',
  others:'Other prefectures',
  routeH:'Albania’s road to the EU',routeLede:'From the fall of the communist regime to the doors of Brussels. The solid line is what has happened; the dashed line shows targets.',
  goal:'Target',
- imgsrc:'Photos of places linked to each milestone, freely licensed from Wikimedia Commons; each shows its author and licence.',
  ill:'Own illustration',
  ms:[['End of the communist regime','First multi-party elections (March 1991) and the start of the transition to democracy and a market economy.'],
   ['Thessaloniki Summit','The EU recognises the European perspective of the Western Balkans.'],
@@ -986,7 +983,6 @@ fr:{galH:'Galerie de cartes et de graphiques',galLede:'Touchez une carte pour l�
  others:'Autres préfectures',
  routeH:'La route de l’Albanie vers l’UE',routeLede:'De la chute du régime communiste aux portes de Bruxelles. La ligne continue montre ce qui s’est passé ; la ligne pointillée, les objectifs.',
  goal:'Objectif',
- imgsrc:'Photos de lieux liés à chaque étape, sous licence libre de Wikimedia Commons ; chacune indique son auteur et sa licence.',
  ill:'Illustration originale',
  ms:[['Fin du régime communiste','Premières élections pluralistes (mars 1991) et début de la transition vers la démocratie et l’économie de marché.'],
   ['Sommet de Thessalonique','L’UE reconnaît la perspective européenne des Balkans occidentaux.'],
@@ -1006,7 +1002,6 @@ ro:{galH:'Galerie de hărți și grafice',galLede:'Atinge un card pentru a-l ved
  others:'Celelalte prefecturi',
  routeH:'Drumul Albaniei spre UE',routeLede:'De la căderea regimului comunist până la porțile Bruxellesului. Linia continuă arată ce s-a întâmplat; linia punctată, obiectivele.',
  goal:'Obiectiv',
- imgsrc:'Fotografii ale locurilor legate de fiecare etapă, cu licență liberă de pe Wikimedia Commons; fiecare indică autorul și licența.',
  ill:'Ilustrație proprie',
  ms:[['Sfârșitul regimului comunist','Primele alegeri pluripartite (martie 1991) și începutul tranziției spre democrație și economie de piață.'],
   ['Summitul de la Salonic','UE recunoaște perspectiva europeană a Balcanilor de Vest.'],
@@ -1026,7 +1021,6 @@ it:{galH:'Galleria di mappe e grafici',galLede:'Tocca una scheda per vederla in 
  others:'Altre prefetture',
  routeH:'La strada dell’Albania verso l’UE',routeLede:'Dalla caduta del regime comunista alle porte di Bruxelles. La linea continua è ciò che è avvenuto; quella tratteggiata, gli obiettivi.',
  goal:'Obiettivo',
- imgsrc:'Foto di luoghi legati a ogni tappa, con licenza libera da Wikimedia Commons; ciascuna indica autore e licenza.',
  ill:'Illustrazione propria',
  ms:[['Fine del regime comunista','Prime elezioni multipartitiche (marzo 1991) e inizio della transizione verso la democrazia e l’economia di mercato.'],
   ['Vertice di Salonicco','L’UE riconosce la prospettiva europea dei Balcani occidentali.'],
@@ -1093,7 +1087,6 @@ function renderRoute(){
                         : `<svg viewBox="0 0 160 100" role="img" aria-label="${T.ill}">${ILL[m.ill]}</svg>`;
     return `<li class="ri${m.fut?' fut':''}${routeSeen.has(i)?' in':''}" data-i="${i}"><div class="rd">${rdate(m.d)}</div><div>${m.fut?`<span class="tag">${T.goal}</span>`:''}<h3>${h}</h3><p>${p}</p></div><figure>${fig}</figure></li>`; }).join('');
   list.style.setProperty('--past', (100*(past-.5)/MS.length)+'%');
-  $('imgsrc').innerHTML = T.imgsrc;
   list.querySelectorAll('.ri').forEach(li => routeIO.observe(li));
   list.querySelectorAll('img[data-r]').forEach(im => im.addEventListener('error', () => { const f = im.parentNode; f.innerHTML = `<svg viewBox="0 0 160 100" role="img" aria-label="${T.ill}">${ILL[MS[+im.dataset.r].ill]}</svg>`; }, {once:true}));
 }
