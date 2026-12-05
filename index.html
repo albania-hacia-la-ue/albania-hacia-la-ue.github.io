@@ -4,9 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Albania hacia la UE</title>
+<meta name="description" content="Atlas interactivo sobre Albania y su camino hacia la Unión Europea: economía, territorio y proceso de adhesión. En ES · EN · FR · RO · IT.">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="canonical" href="https://albania-hacia-la-ue.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://albania-hacia-la-ue.github.io/">
+<meta property="og:title" content="Albania hacia la Unión Europea">
+<meta property="og:description" content="Atlas interactivo sobre Albania y su camino hacia la Unión Europea: economía, territorio y proceso de adhesión. En ES · EN · FR · RO · IT.">
+<meta property="og:image" content="https://albania-hacia-la-ue.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Albania hacia la Unión Europea">
+<meta name="twitter:description" content="Atlas interactivo sobre Albania y su camino hacia la Unión Europea: economía, territorio y proceso de adhesión. En ES · EN · FR · RO · IT.">
+<meta name="twitter:image" content="https://albania-hacia-la-ue.github.io/img/og.jpg">
 </head>
 <body>
-<title>Albania hacia la UE</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -289,6 +306,32 @@ footer b{color:#fff}
 @media(max-width:860px){.wxgrid{grid-template-columns:minmax(0,1fr)}.wxmap{height:420px}.wxlist{flex-direction:row;overflow-x:auto;max-height:none;scroll-snap-type:x mandatory}.wxi{flex:0 0 220px;scroll-snap-align:start}}
 
 /* comparator */
+/* tourism arrivals board */
+.tur{background:light-dark(#fff4e0,#1a1408)}
+.board{margin-top:16px;background:#15171b;color:#ffd23a;border-radius:18px;padding:14px clamp(10px,2vw,22px) 12px;box-shadow:0 14px 40px rgba(0,0,0,.28),inset 0 0 0 3px #26292f;font-family:"DejaVu Sans Mono",ui-monospace,Menlo,Consolas,monospace;overflow:hidden}
+.bhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:2px solid #2c3037;padding-bottom:10px;margin-bottom:4px}
+.bhead .pl{width:34px;height:34px;border-radius:9px;background:#ffd23a;display:grid;place-items:center;flex:none}
+.bhead .pl svg{width:22px;height:22px}
+.bhead h3{margin:0;font:800 clamp(20px,2.6vw,28px)/1 Archivo,sans-serif;font-stretch:80%;letter-spacing:.06em;color:#fff;text-transform:uppercase}
+.bhead .sub{color:#9aa0a8;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.bhead .clk{margin-left:auto;color:#fff;font-size:15px;letter-spacing:.06em;text-align:right;line-height:1.15}
+.bhead .clk small{display:block;color:#9aa0a8;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.btab{width:100%;border-collapse:separate;border-spacing:0 7px}
+.btab th{font-weight:400;color:#9aa0a8;font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-align:left;padding:4px 6px 0}
+.btab td{padding:0 6px;vertical-align:middle}
+.btab .c1,.btab .c3,.btab .c4{white-space:nowrap;width:1%}
+.btab .c1 .fl,.btab .c3 .fl,.btab .c4 .fl{flex-wrap:nowrap}
+.fl{display:inline-flex;flex-wrap:wrap;gap:3px .45em;text-transform:uppercase}
+.fl .w{display:inline-flex;gap:1px;white-space:nowrap}
+.fl i{font-style:normal;display:inline-grid;place-items:center;min-width:.95em;height:1.55em;padding:0 1px;background:#0b0c0e;border-radius:3px;font-size:clamp(12px,1.3vw,15px);line-height:1;position:relative;box-shadow:inset 0 -1px 0 #000}
+.fl i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.65)}
+.c3 .fl i{color:#fff;font-weight:700}
+.st-up .fl i{color:#4be38a}.st-rec .fl i{color:#ff8a3d}.st-hi .fl i{color:#ffd23a}.st-lo .fl i{color:#7cc4ff}.st-1 .fl i{color:#fff}
+.bfoot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:2px solid #2c3037;margin-top:6px;padding-top:9px;color:#9aa0a8;font-size:12px;letter-spacing:.06em}
+.bfoot .blink{color:#ffd23a;animation:bl 1.2s steps(2,start) infinite}
+@keyframes bl{to{visibility:hidden}}
+@media (max-width:720px){.btab .c1{display:none}.btab td{padding:0 3px}.fl i{font-size:11px;min-width:.85em;height:1.5em}.btab .c4 .fl{flex-wrap:wrap}.btab .c4{white-space:normal;width:5.5em}}
+@media (prefers-reduced-motion:reduce){.bfoot .blink{animation:none}}
 .cmp{background:light-dark(#eef2fb,#0f1626)}
 .cmpchips button{display:inline-flex;align-items:center;gap:8px}
 .cmpchips button i{width:12px;height:12px;border-radius:50%;display:inline-block}
@@ -553,6 +596,17 @@ footer b{color:#fff}
 <section class="band" id="ind"><div class="in">
   <h2 data-t="indH"></h2>
   <div class="figs" id="figs"></div>
+</div></section>
+
+<section class="band tur" id="tur"><div class="in">
+  <h2 id="turH"></h2>
+  <div class="board" role="region" id="board">
+    <div class="bhead"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#15171b" d="M2.5 19h19v2h-19zM22.07 9.64c-.21-.8-1.04-1.28-1.84-1.06L14.92 10l-6.9-6.43-1.93.51 4.14 7.17-4.97 1.33-1.97-1.54-1.45.39 2.59 4.49s7.12-1.9 16.57-4.43c.81-.23 1.28-1.05 1.07-1.85z"/></svg></span>
+      <div><h3 id="bTitle"></h3><div class="sub" id="bSub"></div></div>
+      <div class="clk"><small id="bClkL"></small><span id="bClk">--:--</span></div></div>
+    <table class="btab"><thead><tr><th class="c1" id="bh1"></th><th id="bh2"></th><th class="c3" id="bh3"></th><th class="c4" id="bh4"></th></tr></thead><tbody id="brows"></tbody></table>
+    <div class="bfoot"><span id="bSrc"></span><span class="blink" id="bBlink"></span></div>
+  </div>
 </div></section>
 
 <section class="band cmp" id="comp"><div class="in">
@@ -1030,11 +1084,11 @@ it:{galH:'Galleria di mappe e grafici',galLede:'Tocca una scheda per vederla in 
 };
 Object.keys(GX).forEach(l => Object.assign(I[l], GX[l]));
 Object.assign(I.es,{rankOn:'Ver como ranking',rankOff:'Volver al mapa'});Object.assign(I.en,{rankOn:'Show as ranking',rankOff:'Back to the map'});Object.assign(I.fr,{rankOn:'Voir le classement',rankOff:'Revenir à la carte'});Object.assign(I.ro,{rankOn:'Vezi ca clasament',rankOff:'Înapoi la hartă'});Object.assign(I.it,{rankOn:'Vedi la classifica',rankOff:'Torna alla mappa'});
-I.es.nav = [['#mapa','Mapa'],['#tresd','3D'],['#ind','Indicadores'],['#comp','Comparar'],['#obra','Galería'],['#adh','Adhesión'],['#ruta','Cronología']];
-I.en.nav = [['#mapa','Map'],['#tresd','3D'],['#ind','Indicators'],['#comp','Compare'],['#obra','Gallery'],['#adh','Accession'],['#ruta','Timeline']];
-I.fr.nav = [['#mapa','Carte'],['#tresd','3D'],['#ind','Indicateurs'],['#comp','Comparer'],['#obra','Galerie'],['#adh','Adhésion'],['#ruta','Chronologie']];
-I.ro.nav = [['#mapa','Hartă'],['#tresd','3D'],['#ind','Indicatori'],['#comp','Compară'],['#obra','Galerie'],['#adh','Aderare'],['#ruta','Cronologie']];
-I.it.nav = [['#mapa','Mappa'],['#tresd','3D'],['#ind','Indicatori'],['#comp','Confronta'],['#obra','Galleria'],['#adh','Adesione'],['#ruta','Cronologia']];
+I.es.nav = [['#mapa','Mapa'],['#tresd','3D'],['#ind','Indicadores'],['#tur','Turismo'],['#comp','Comparar'],['#obra','Galería'],['#adh','Adhesión'],['#ruta','Cronología']];
+I.en.nav = [['#mapa','Map'],['#tresd','3D'],['#ind','Indicators'],['#tur','Tourism'],['#comp','Compare'],['#obra','Gallery'],['#adh','Accession'],['#ruta','Timeline']];
+I.fr.nav = [['#mapa','Carte'],['#tresd','3D'],['#ind','Indicateurs'],['#tur','Tourisme'],['#comp','Comparer'],['#obra','Galerie'],['#adh','Adhésion'],['#ruta','Chronologie']];
+I.ro.nav = [['#mapa','Hartă'],['#tresd','3D'],['#ind','Indicatori'],['#tur','Turism'],['#comp','Compară'],['#obra','Galerie'],['#adh','Aderare'],['#ruta','Cronologie']];
+I.it.nav = [['#mapa','Mappa'],['#tresd','3D'],['#ind','Indicatori'],['#tur','Turismo'],['#comp','Confronta'],['#obra','Galleria'],['#adh','Adesione'],['#ruta','Cronologia']];
 
 /* photo + credit slots: fill in the GitHub version, e.g. {photo:'img/2022-igc.jpg', credit:'© European Union, 2022. Photo: …'} */
 const MS = [
@@ -1084,6 +1138,17 @@ function renderRoute(){
   list.querySelectorAll('img[data-r]').forEach(im => im.addEventListener('error', () => { const f = im.parentNode; f.innerHTML = `<svg viewBox="0 0 160 100" role="img" aria-label="${T.ill}">${ILL[MS[+im.dataset.r].ill]}</svg>`; }, {once:true}));
 }
 const routeSeen = new Set();
+/* ---------- own timeline photos: img/cronologia/creditos.txt (see that file) ---------- */
+fetch('img/cronologia/creditos.txt',{cache:'no-cache'}).then(r => r.ok ? r.text() : '').then(txt => {
+  const esc = t => t.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let n = 0;
+  txt.split(/\r?\n/).forEach(line => { line = line.trim(); if (!line || line[0]==='#') return;
+    const [file,credit='',cap=''] = line.split('|').map(x => x.trim()); const k = parseInt(file,10);
+    if (!(k>=1 && k<=MS.length) || !/^[\w.-]+\.(jpe?g|png|webp)$/i.test(file)) return;
+    MS[k-1].photo = 'img/cronologia/'+encodeURIComponent(file); MS[k-1].credit = esc(credit);
+    if (cap) MS[k-1].place = Array(5).fill(esc(cap)); n++; });
+  if (n) renderRoute();
+}).catch(() => {});
 const routeIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); routeSeen.add(+e.target.dataset.i); routeIO.unobserve(e.target); } }), {threshold:.25});
 if (reduce) MS.forEach((_,i) => routeSeen.add(i));
 
@@ -1177,6 +1242,43 @@ function renderCmp(){
   requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('#cmpgrid .bar i').forEach(i => i.style.width = i.dataset.w+'%')));
 }
 $('cmpchips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { CSEL = b.dataset.c; renderCmp(); } });
+
+/* ---------- tourism arrivals board (figures from section 2.2.2 of the paper) ---------- */
+const TB = {
+ es:{turH:'Panel de llegadas: el turismo en Albania',t:'Llegadas',sub:'Albania · turismo internacional',clk:'Hora en Tirana',h:['Año','Dato','Cifra','Estado'],src:'INSTAT (2026) · Banco de Albania (2026)',blink:'Embarque inmediato',
+   r:[['2025','Entradas de extranjeros','12,5 M','▲ +6,6 %','up'],['2025','Llegadas por habitante','> 5','En frontera','1'],['2025','Principal país de origen','Kosovo','1.º','1'],['2025','Gasto de los visitantes','5.700 M€','Récord','rec'],['Ago 2025','Alojados en la costa','79 %','Temporada alta','hi'],['Nov 2025','Alojados en la costa','38 %','Temporada baja','lo'],['Nov 2025','Visitantes frente a agosto','÷ 4,6','Temporada baja','lo']]},
+ en:{turH:'Arrivals board: tourism in Albania',t:'Arrivals',sub:'Albania · international tourism',clk:'Time in Tirana',h:['Year','Item','Figure','Status'],src:'INSTAT (2026) · Bank of Albania (2026)',blink:'Now boarding',
+   r:[['2025','Foreign arrivals','12.5 M','▲ +6.6%','up'],['2025','Arrivals per inhabitant','> 5','At the border','1'],['2025','Main country of origin','Kosovo','1st','1'],['2025','Visitor spending','€5.7 bn','Record','rec'],['Aug 2025','Staying on the coast','79%','High season','hi'],['Nov 2025','Staying on the coast','38%','Low season','lo'],['Nov 2025','Visitors vs August','÷ 4.6','Low season','lo']]},
+ fr:{turH:'Tableau des arrivées : le tourisme en Albanie',t:'Arrivées',sub:'Albanie · tourisme international',clk:'Heure à Tirana',h:['Année','Donnée','Chiffre','Statut'],src:'INSTAT (2026) · Banque d’Albanie (2026)',blink:'Embarquement immédiat',
+   r:[['2025','Entrées d’étrangers','12,5 M','▲ +6,6 %','up'],['2025','Arrivées par habitant','> 5','À la frontière','1'],['2025','Premier pays d’origine','Kosovo','1er','1'],['2025','Dépenses des visiteurs','5,7 Md€','Record','rec'],['Août 2025','Hébergés sur la côte','79 %','Haute saison','hi'],['Nov 2025','Hébergés sur la côte','38 %','Basse saison','lo'],['Nov 2025','Visiteurs face à août','÷ 4,6','Basse saison','lo']]},
+ ro:{turH:'Panoul sosirilor: turismul în Albania',t:'Sosiri',sub:'Albania · turism internațional',clk:'Ora la Tirana',h:['An','Indicator','Cifră','Stare'],src:'INSTAT (2026) · Banca Albaniei (2026)',blink:'Îmbarcare imediată',
+   r:[['2025','Intrări de străini','12,5 mil.','▲ +6,6 %','up'],['2025','Sosiri pe locuitor','> 5','La frontieră','1'],['2025','Principala țară de origine','Kosovo','Locul 1','1'],['2025','Cheltuielile vizitatorilor','5,7 mld. €','Record','rec'],['Aug 2025','Cazați pe litoral','79 %','Sezon de vârf','hi'],['Nov 2025','Cazați pe litoral','38 %','Extrasezon','lo'],['Nov 2025','Vizitatori față de august','÷ 4,6','Extrasezon','lo']]},
+ it:{turH:'Tabellone arrivi: il turismo in Albania',t:'Arrivi',sub:'Albania · turismo internazionale',clk:'Ora a Tirana',h:['Anno','Dato','Cifra','Stato'],src:'INSTAT (2026) · Banca d’Albania (2026)',blink:'Imbarco immediato',
+   r:[['2025','Ingressi di stranieri','12,5 mln','▲ +6,6 %','up'],['2025','Arrivi per abitante','> 5','Alla frontiera','1'],['2025','Primo paese di origine','Kosovo','1°','1'],['2025','Spesa dei visitatori','5,7 mld €','Record','rec'],['Ago 2025','Alloggiati sulla costa','79 %','Alta stagione','hi'],['Nov 2025','Alloggiati sulla costa','38 %','Bassa stagione','lo'],['Nov 2025','Visitatori rispetto ad agosto','÷ 4,6','Bassa stagione','lo']]}
+};
+const FLAPC = 'ABCDEFGHIJKLMNOPRSTUVZ0123456789%+';
+const flapHTML = t => `<span class="fl" aria-label="${t}">${t.split(' ').filter(Boolean).map(w => `<span class="w" aria-hidden="true">${[...w].map(c => `<i data-c="${c}">${c}</i>`).join('')}</span>`).join('')}</span>`;
+let boardSeen = false;
+function flapRun(){
+  if (reduce) return;
+  document.querySelectorAll('#brows tr').forEach((tr,ri) => tr.querySelectorAll('.fl i[data-c]').forEach((el,ci) => {
+    const fin = el.dataset.c; let n = 6 + Math.floor(Math.random()*8) + ri*2; const d = ci*18;
+    el.textContent = FLAPC[Math.floor(Math.random()*FLAPC.length)];
+    setTimeout(function tick(){ if (--n <= 0) { el.textContent = fin; return; } el.textContent = FLAPC[Math.floor(Math.random()*FLAPC.length)]; setTimeout(tick, 55); }, d);
+  }));
+}
+function renderBoard(){
+  const T = TB[L] || TB.es;
+  $('turH').textContent = T.turH; $('bTitle').textContent = T.t; $('bSub').textContent = T.sub; $('bClkL').textContent = T.clk;
+  $('board').setAttribute('aria-label', T.turH);
+  T.h.forEach((h,i) => $('bh'+(i+1)).textContent = h);
+  $('brows').innerHTML = T.r.map(r => `<tr><td class="c1">${flapHTML(r[0])}</td><td>${flapHTML(r[1])}</td><td class="c3">${flapHTML(r[2])}</td><td class="c4 st-${r[4]}">${flapHTML(r[3])}</td></tr>`).join('');
+  $('bSrc').textContent = T.src; $('bBlink').textContent = T.blink;
+  if (boardSeen) flapRun();
+}
+function tickClock(){ try { $('bClk').textContent = new Intl.DateTimeFormat(LOC[L]||'es-ES',{timeZone:'Europe/Tirane',hour:'2-digit',minute:'2-digit'}).format(new Date()); } catch(e) {} }
+tickClock(); setInterval(tickClock, 20000);
+new IntersectionObserver((es,o) => es.forEach(e => { if (e.isIntersecting) { boardSeen = true; flapRun(); o.disconnect(); } }), {threshold:.35}).observe($('board'));
 
 /* ---------- our own maps & charts (img/, from the project's GRÁFICOS folder) ---------- */
 const OB = [
@@ -1470,7 +1572,7 @@ function render(){
   $('nav').innerHTML = t.nav.map(([h,n]) => `<a href="${h}">${n}</a>`).join('');
   document.querySelectorAll('#langs button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
   const sk = $('iSkip'); if (sk) sk.textContent = t.skip;
-  renderTerr(); renderLands(); renderWX(); renderFigs(); renderCmp(); renderAdh(); renderGal(); observeGal(); renderObra(); renderRoute(); paint();
+  renderTerr(); renderLands(); renderWX(); renderFigs(); renderCmp(); renderBoard(); tickClock(); renderAdh(); renderGal(); observeGal(); renderObra(); renderRoute(); paint();
 }
 function setLang(l){
   L = I[l] ? l : 'es'; document.documentElement.lang = L;

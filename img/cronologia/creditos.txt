@@ -1,0 +1,29 @@
+# FOTOS PROPIAS DE LA CRONOLOGÍA
+#
+# Cómo cambiar una foto:
+#   1. Sube la imagen a esta misma carpeta (img/cronologia) con el número del hito
+#      como nombre: por ejemplo 07.jpg (vale .jpg, .png o .webp).
+#   2. Añade aquí abajo una línea con este formato (sin la # del principio):
+#         07.jpg | autor o fuente de la foto | pie de foto (opcional)
+#      Ejemplo:
+#         07.jpg | © Unión Europea, 2022 | Edi Rama en la primera Conferencia Intergubernamental
+#   3. Guarda (Commit changes). En uno o dos minutos la web muestra la foto nueva.
+#
+# Para volver a la foto anterior, borra la línea (o ponle una # delante).
+# Las líneas que empiezan por # no cuentan.
+#
+# Números de los hitos:
+#   01 Fin del régimen comunista (1991)
+#   02 Cumbre de Tesalónica (2003)
+#   03 Firma del Acuerdo de Estabilización y Asociación (2006)
+#   04 Acuerdo en vigor y solicitud de adhesión (2009)
+#   05 País candidato (2014)
+#   06 Luz verde a las negociaciones (2020)
+#   07 Primera Conferencia Intergubernamental (2022)
+#   08 Screening concluido (2023)
+#   09 Los seis clusters, abiertos (2024-2025)
+#   10 Primeros capítulos cerrados (2026)
+#   11 Cerrar las negociaciones (objetivo 2027)
+#   12 Adhesión a la UE (objetivo 2030)
+#
+# ---- Tus fotos, debajo de esta línea ----
