@@ -401,6 +401,19 @@ footer b{color:#fff}
 .ri .tag{display:inline-block;font-size:12px;font-weight:600;color:#111;background:var(--euy);border-radius:99px;padding:2px 9px;margin-bottom:6px}
 .ri figure{margin:0}
 .ri figure svg,.ri figure img{display:block;width:100%;height:auto;aspect-ratio:16/10;border-radius:14px;object-fit:cover}
+.ri figure.flip{position:relative;cursor:pointer;outline:none}
+.ri figure.flip:focus-visible{box-shadow:0 0 0 3px var(--euy);border-radius:14px}
+.fhint{position:absolute;top:8px;right:8px;background:rgba(17,17,17,.78);color:#fff;font-size:11px;font-weight:600;border-radius:99px;padding:3px 9px;pointer-events:none;transition:opacity .25s ease}
+.fhint .ht{display:none}
+@media (hover:none){.fhint .hm{display:none}.fhint .ht{display:inline}}
+.ri figure .bk{position:absolute;left:0;right:0;top:0;min-height:100%;height:auto;width:auto;box-sizing:border-box;background:#111;color:#f2f2f2;border-radius:14px;padding:12px 14px;opacity:0;transform:rotateY(80deg);transform-origin:center;transition:opacity .3s ease,transform .4s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:3;box-shadow:0 12px 30px rgba(0,0,0,.3);border-left:4px solid var(--euy)}
+.ri.fut figure .bk{border-left-color:var(--link)}
+.ri figure .bk b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--euy);margin-bottom:4px}
+.ri figure .bk p{margin:0;font-size:13px;line-height:1.45;color:#f2f2f2}
+.ri figure.flip.on .bk{opacity:1;transform:none;pointer-events:auto}
+.ri figure.flip.on .fhint{opacity:0}
+@media (hover:hover){.ri figure.flip:hover .bk{opacity:1;transform:none}.ri figure.flip:hover .fhint{opacity:0}}
+@media (prefers-reduced-motion:reduce){.ri figure .bk{transform:none;transition:opacity .2s}}
 .ri figcaption{font-size:11px;color:var(--mute);margin-top:5px;line-height:1.35}
 .ri figcaption a{color:inherit}
 .ri .rpl{display:block;font-size:12px;color:var(--ink);font-weight:600}
@@ -993,8 +1006,8 @@ es:{galH:'Galería de mapas y gráficos',galLede:'Toca una tarjeta para verla en
  routeH:'La ruta de Albania hacia la UE',routeLede:'De la caída del régimen comunista a las puertas de Bruselas. La línea continua es lo ocurrido; la discontinua, los objetivos.',
  goal:'Objetivo',
  ill:'Ilustración propia',
- ms:[['Fin del régimen comunista','Primeras elecciones multipartidistas (marzo de 1991) y comienzo de la transición a la democracia y a la economía de mercado.'],
-  ['Cumbre de Tesalónica','La UE reconoce la perspectiva europea de los Balcanes Occidentales.'],
+ ms:[['Fin del régimen comunista','Albania sale de más de cuarenta años de aislamiento casi total y empieza la transición a la economía de mercado.'],
+  ['Cumbre de Tesalónica','La UE identifica a Albania como candidata potencial.'],
   ['Firma del Acuerdo de Estabilización y Asociación','Primer acuerdo contractual entre la UE y Albania y base de la liberalización comercial.'],
   ['Acuerdo en vigor y solicitud de adhesión','El Acuerdo de Estabilización y Asociación entra en vigor y Albania presenta su solicitud.'],
   ['País candidato','El Consejo Europeo concede a Albania el estatuto de país candidato.'],
@@ -1002,9 +1015,9 @@ es:{galH:'Galería de mapas y gráficos',galLede:'Toca una tarjeta para verla en
   ['Primera Conferencia Intergubernamental','Comienzan formalmente las negociaciones.'],
   ['Screening concluido','Termina el examen de la legislación albanesa frente al acervo de la UE.'],
   ['Los seis clusters, abiertos','En trece meses quedan abiertos los 33 capítulos de negociación.'],
-  ['Primeros capítulos cerrados','Cumple los puntos de referencia del Cluster 1 (mayo) y cierra provisionalmente los capítulos 25, 26 y 30 (julio) y 20 (octubre).'],
-  ['Cerrar las negociaciones','Meta del Gobierno albanés. La comisaria de Ampliación, Marta Kos, señaló en noviembre de 2026 que puede lograrse si las reformas avanzan.'],
-  ['Adhesión a la UE','Meta del Gobierno albanés. Exige cerrar los 33 capítulos, firmar un tratado de adhesión y su ratificación por los 27 Estados miembros. No es una fecha fijada.']]},
+  ['Primeros capítulos cerrados','Se validan los criterios provisionales sobre el Estado de derecho (mayo) y se cierran provisionalmente los primeros capítulos (julio). En noviembre ya son cuatro.'],
+  ['Cerrar las negociaciones','Meta del Gobierno albanés: terminar las negociaciones a finales de 2027.'],
+  ['Adhesión a la UE','Horizonte de integración (2027-2030) que se plantea en el trabajo. No es una fecha fijada.']]},
 en:{galH:'Gallery of maps and charts',galLede:'Tap a card to see it full size.',open:'Enlarge',close:'Close',
  g:{pc:['GDP per capita by prefecture','Index Albania = 100, 2023. INSTAT.'],share:['Each prefecture’s share of GDP','% of national GDP, 2023. INSTAT.'],agr:['Weight of agriculture','% of each prefecture’s GVA, 2023. INSTAT.'],prof:['Economic profile of each prefecture','Sector with the highest location quotient. Own calculation with INSTAT 2023 data.'],
   conc:['Tiranë produces 43.9% of GDP','National GDP split across the 12 prefectures, 2023. INSTAT.'],tour:['12.5 million foreign arrivals','Millions of arrivals, 2024 and 2025. INSTAT (2026).'],hdi:['Human development: close, but below','Human Development Index, 2023. UNDP.'],gdp:['The income gap with the EU','GDP per capita in PPS, EU-27 = 100, 2025. Eurostat.'],ch:['Chapters closed','Provisional closures up to October 2026. Council of the EU.'],ppa:['Convergence in PPS (EU-27 = 100)','Pending: Eurostat series still to be downloaded.']},
@@ -1012,8 +1025,8 @@ en:{galH:'Gallery of maps and charts',galLede:'Tap a card to see it full size.',
  routeH:'Albania’s road to the EU',routeLede:'From the fall of the communist regime to the doors of Brussels. The solid line is what has happened; the dashed line shows targets.',
  goal:'Target',
  ill:'Own illustration',
- ms:[['End of the communist regime','First multi-party elections (March 1991) and the start of the transition to democracy and a market economy.'],
-  ['Thessaloniki Summit','The EU recognises the European perspective of the Western Balkans.'],
+ ms:[['End of the communist regime','Albania emerges from more than forty years of almost total isolation and begins the transition to a market economy.'],
+  ['Thessaloniki Summit','The EU identifies Albania as a potential candidate.'],
   ['Stabilisation and Association Agreement signed','The first contractual agreement between the EU and Albania, and the basis of trade liberalisation.'],
   ['Agreement in force and membership application','The Stabilisation and Association Agreement enters into force and Albania applies to join.'],
   ['Candidate country','The European Council grants Albania candidate status.'],
@@ -1021,9 +1034,9 @@ en:{galH:'Gallery of maps and charts',galLede:'Tap a card to see it full size.',
   ['First intergovernmental conference','Negotiations formally begin.'],
   ['Screening completed','The review of Albanian law against the EU acquis is finished.'],
   ['All six clusters opened','In thirteen months all 33 negotiating chapters are opened.'],
-  ['First chapters closed','Cluster 1 benchmarks met (May); chapters 25, 26 and 30 (July) and 20 (October) provisionally closed.'],
-  ['Close the negotiations','The Albanian government’s target. Enlargement Commissioner Marta Kos said in November 2026 it can be reached if reforms deliver.'],
-  ['EU membership','The Albanian government’s target. It requires closing all 33 chapters, signing an accession treaty and ratification by the 27 member states. It is not a set date.']]},
+  ['First chapters closed','Interim rule-of-law benchmarks are confirmed (May) and the first chapters are provisionally closed (July). By November there are four.'],
+  ['Close the negotiations','The Albanian government’s target: finish negotiations by the end of 2027.'],
+  ['EU membership','Integration horizon (2027-2030) discussed in the paper. Not a fixed date.']]},
 fr:{galH:'Galerie de cartes et de graphiques',galLede:'Touchez une carte pour l’agrandir.',open:'Agrandir',close:'Fermer',
  g:{pc:['PIB par habitant par préfecture','Indice Albanie = 100, 2023. INSTAT.'],share:['Part de chaque préfecture dans le PIB','% du PIB national, 2023. INSTAT.'],agr:['Poids de l’agriculture','% de la VAB de chaque préfecture, 2023. INSTAT.'],prof:['Profil productif de chaque préfecture','Secteur au quotient de localisation le plus élevé. Calcul propre à partir des données INSTAT 2023.'],
   conc:['Tiranë produit 43,9 % du PIB','Répartition du PIB national entre les 12 préfectures, 2023. INSTAT.'],tour:['12,5 millions d’entrées d’étrangers','Millions d’entrées, 2024 et 2025. INSTAT (2026).'],hdi:['Développement humain : proche, mais en dessous','Indice de développement humain, 2023. PNUD.'],gdp:['L’écart de revenu avec l’UE','PIB par habitant en SPA, UE-27 = 100, 2025. Eurostat.'],ch:['Chapitres clôturés','Clôtures provisoires jusqu’en octobre 2026. Conseil de l’UE.'],ppa:['Convergence en SPA (UE-27 = 100)','En attente : série Eurostat à télécharger.']},
@@ -1031,8 +1044,8 @@ fr:{galH:'Galerie de cartes et de graphiques',galLede:'Touchez une carte pour l�
  routeH:'La route de l’Albanie vers l’UE',routeLede:'De la chute du régime communiste aux portes de Bruxelles. La ligne continue montre ce qui s’est passé ; la ligne pointillée, les objectifs.',
  goal:'Objectif',
  ill:'Illustration originale',
- ms:[['Fin du régime communiste','Premières élections pluralistes (mars 1991) et début de la transition vers la démocratie et l’économie de marché.'],
-  ['Sommet de Thessalonique','L’UE reconnaît la perspective européenne des Balkans occidentaux.'],
+ ms:[['Fin du régime communiste','L’Albanie sort de plus de quarante ans d’isolement presque total et entame la transition vers l’économie de marché.'],
+  ['Sommet de Thessalonique','L’UE identifie l’Albanie comme candidat potentiel.'],
   ['Signature de l’accord de stabilisation et d’association','Premier accord contractuel entre l’UE et l’Albanie, base de la libéralisation commerciale.'],
   ['Accord en vigueur et demande d’adhésion','L’accord de stabilisation et d’association entre en vigueur et l’Albanie dépose sa demande.'],
   ['Pays candidat','Le Conseil européen accorde à l’Albanie le statut de pays candidat.'],
@@ -1040,9 +1053,9 @@ fr:{galH:'Galerie de cartes et de graphiques',galLede:'Touchez une carte pour l�
   ['Première conférence intergouvernementale','Les négociations commencent officiellement.'],
   ['Screening terminé','L’examen de la législation albanaise au regard de l’acquis de l’UE est achevé.'],
   ['Les six groupes ouverts','En treize mois, les 33 chapitres de négociation sont ouverts.'],
-  ['Premiers chapitres clôturés','Critères du groupe 1 remplis (mai) ; clôture provisoire des chapitres 25, 26 et 30 (juillet) et 20 (octobre).'],
-  ['Conclure les négociations','Objectif du gouvernement albanais. La commissaire à l’élargissement Marta Kos a indiqué en novembre 2026 qu’il peut être atteint si les réformes avancent.'],
-  ['Adhésion à l’UE','Objectif du gouvernement albanais. Il faut clôturer les 33 chapitres, signer un traité d’adhésion et obtenir la ratification des 27 États membres. Ce n’est pas une date fixée.']]},
+  ['Premiers chapitres clôturés','Les critères provisoires sur l’État de droit sont validés (mai) et les premiers chapitres sont provisoirement clos (juillet). En novembre, ils sont quatre.'],
+  ['Conclure les négociations','Objectif du gouvernement albanais : achever les négociations fin 2027.'],
+  ['Adhésion à l’UE','Horizon d’intégration (2027-2030) évoqué dans le travail. Ce n’est pas une date fixée.']]},
 ro:{galH:'Galerie de hărți și grafice',galLede:'Atinge un card pentru a-l vedea mărit.',open:'Mărește',close:'Închide',
  g:{pc:['PIB pe locuitor pe prefecturi','Indice Albania = 100, 2023. INSTAT.'],share:['Ponderea fiecărei prefecturi în PIB','% din PIB-ul național, 2023. INSTAT.'],agr:['Ponderea agriculturii','% din VAB-ul fiecărei prefecturi, 2023. INSTAT.'],prof:['Profilul economic al fiecărei prefecturi','Sectorul cu cel mai mare coeficient de localizare. Calcul propriu pe baza datelor INSTAT 2023.'],
   conc:['Tiranë produce 43,9 % din PIB','Repartizarea PIB-ului național între cele 12 prefecturi, 2023. INSTAT.'],tour:['12,5 milioane de intrări de străini','Milioane de intrări, 2024 și 2025. INSTAT (2026).'],hdi:['Dezvoltare umană: aproape, dar sub UE','Indicele dezvoltării umane, 2023. PNUD.'],gdp:['Decalajul de venit față de UE','PIB pe locuitor în SPC, UE-27 = 100, 2025. Eurostat.'],ch:['Capitole închise','Închideri provizorii până în octombrie 2026. Consiliul UE.'],ppa:['Convergența în SPC (UE-27 = 100)','În așteptare: seria Eurostat trebuie descărcată.']},
@@ -1050,8 +1063,8 @@ ro:{galH:'Galerie de hărți și grafice',galLede:'Atinge un card pentru a-l ved
  routeH:'Drumul Albaniei spre UE',routeLede:'De la căderea regimului comunist până la porțile Bruxellesului. Linia continuă arată ce s-a întâmplat; linia punctată, obiectivele.',
  goal:'Obiectiv',
  ill:'Ilustrație proprie',
- ms:[['Sfârșitul regimului comunist','Primele alegeri pluripartite (martie 1991) și începutul tranziției spre democrație și economie de piață.'],
-  ['Summitul de la Salonic','UE recunoaște perspectiva europeană a Balcanilor de Vest.'],
+ ms:[['Sfârșitul regimului comunist','Albania iese din peste patruzeci de ani de izolare aproape totală și începe tranziția spre economia de piață.'],
+  ['Summitul de la Salonic','UE identifică Albania drept candidat potențial.'],
   ['Semnarea Acordului de stabilizare și de asociere','Primul acord contractual dintre UE și Albania și baza liberalizării comerțului.'],
   ['Acordul intră în vigoare și cererea de aderare','Acordul de stabilizare și de asociere intră în vigoare, iar Albania își depune cererea.'],
   ['Țară candidată','Consiliul European acordă Albaniei statutul de țară candidată.'],
@@ -1059,9 +1072,9 @@ ro:{galH:'Galerie de hărți și grafice',galLede:'Atinge un card pentru a-l ved
   ['Prima conferință interguvernamentală','Negocierile încep oficial.'],
   ['Screening încheiat','Se încheie examinarea legislației albaneze în raport cu acquis-ul UE.'],
   ['Toate cele șase clustere, deschise','În treisprezece luni sunt deschise toate cele 33 de capitole de negociere.'],
-  ['Primele capitole închise','Criteriile clusterului 1 îndeplinite (mai); închiderea provizorie a capitolelor 25, 26 și 30 (iulie) și 20 (octombrie).'],
-  ['Încheierea negocierilor','Obiectivul guvernului albanez. Comisarul pentru extindere, Marta Kos, a afirmat în noiembrie 2026 că poate fi atins dacă reformele avansează.'],
-  ['Aderarea la UE','Obiectivul guvernului albanez. Necesită închiderea tuturor celor 33 de capitole, semnarea unui tratat de aderare și ratificarea lui de către cele 27 de state membre. Nu este o dată stabilită.']]},
+  ['Primele capitole închise','Sunt validate criteriile provizorii privind statul de drept (mai) și sunt închise provizoriu primele capitole (iulie). În noiembrie sunt deja patru.'],
+  ['Încheierea negocierilor','Obiectivul guvernului albanez: încheierea negocierilor la sfârșitul lui 2027.'],
+  ['Aderarea la UE','Orizont de integrare (2027-2030) discutat în lucrare. Nu este o dată stabilită.']]},
 it:{galH:'Galleria di mappe e grafici',galLede:'Tocca una scheda per vederla in grande.',open:'Ingrandisci',close:'Chiudi',
  g:{pc:['PIL pro capite per prefettura','Indice Albania = 100, 2023. INSTAT.'],share:['Peso di ogni prefettura sul PIL','% del PIL nazionale, 2023. INSTAT.'],agr:['Peso dell’agricoltura','% del VAL di ogni prefettura, 2023. INSTAT.'],prof:['Profilo produttivo di ogni prefettura','Settore con il quoziente di localizzazione più alto. Calcolo proprio su dati INSTAT 2023.'],
   conc:['Tirana produce il 43,9 % del PIL','Ripartizione del PIL nazionale tra le 12 prefetture, 2023. INSTAT.'],tour:['12,5 milioni di ingressi di stranieri','Milioni di ingressi, 2024 e 2025. INSTAT (2026).'],hdi:['Sviluppo umano: vicino, ma sotto','Indice di sviluppo umano, 2023. UNDP.'],gdp:['Il divario di reddito con l’UE','PIL pro capite in SPA, UE-27 = 100, 2025. Eurostat.'],ch:['Capitoli chiusi','Chiusure provvisorie fino a ottobre 2026. Consiglio dell’UE.'],ppa:['Convergenza in SPA (UE-27 = 100)','In attesa: serie Eurostat da scaricare.']},
@@ -1069,8 +1082,8 @@ it:{galH:'Galleria di mappe e grafici',galLede:'Tocca una scheda per vederla in 
  routeH:'La strada dell’Albania verso l’UE',routeLede:'Dalla caduta del regime comunista alle porte di Bruxelles. La linea continua è ciò che è avvenuto; quella tratteggiata, gli obiettivi.',
  goal:'Obiettivo',
  ill:'Illustrazione propria',
- ms:[['Fine del regime comunista','Prime elezioni multipartitiche (marzo 1991) e inizio della transizione verso la democrazia e l’economia di mercato.'],
-  ['Vertice di Salonicco','L’UE riconosce la prospettiva europea dei Balcani occidentali.'],
+ ms:[['Fine del regime comunista','L’Albania esce da oltre quarant’anni di isolamento quasi totale e avvia la transizione verso l’economia di mercato.'],
+  ['Vertice di Salonicco','L’UE individua l’Albania come candidato potenziale.'],
   ['Firma dell’Accordo di stabilizzazione e associazione','Primo accordo contrattuale tra l’UE e l’Albania e base della liberalizzazione commerciale.'],
   ['Accordo in vigore e domanda di adesione','L’Accordo di stabilizzazione e associazione entra in vigore e l’Albania presenta la domanda.'],
   ['Paese candidato','Il Consiglio europeo concede all’Albania lo status di paese candidato.'],
@@ -1078,9 +1091,9 @@ it:{galH:'Galleria di mappe e grafici',galLede:'Tocca una scheda per vederla in 
   ['Prima conferenza intergovernativa','I negoziati iniziano formalmente.'],
   ['Screening concluso','Termina l’esame della legislazione albanese rispetto all’acquis dell’UE.'],
   ['Aperti tutti e sei i cluster','In tredici mesi vengono aperti tutti i 33 capitoli negoziali.'],
-  ['Primi capitoli chiusi','Raggiunti i parametri del cluster 1 (maggio); chiusi provvisoriamente i capitoli 25, 26 e 30 (luglio) e 20 (ottobre).'],
-  ['Chiudere i negoziati','Obiettivo del governo albanese. La commissaria per l’allargamento Marta Kos ha indicato a novembre 2026 che è raggiungibile se le riforme proseguono.'],
-  ['Adesione all’UE','Obiettivo del governo albanese. Richiede la chiusura di tutti i 33 capitoli, la firma di un trattato di adesione e la ratifica dei 27 Stati membri. Non è una data fissata.']]}
+  ['Primi capitoli chiusi','Vengono convalidati i parametri provvisori sullo Stato di diritto (maggio) e chiusi provvisoriamente i primi capitoli (luglio). A novembre sono quattro.'],
+  ['Chiudere i negoziati','Obiettivo del governo albanese: concludere i negoziati entro la fine del 2027.'],
+  ['Adesione all’UE','Orizzonte di integrazione (2027-2030) indicato nel lavoro. Non è una data fissata.']]}
 };
 Object.keys(GX).forEach(l => Object.assign(I[l], GX[l]));
 Object.assign(I.es,{rankOn:'Ver como ranking',rankOff:'Volver al mapa'});Object.assign(I.en,{rankOn:'Show as ranking',rankOff:'Back to the map'});Object.assign(I.fr,{rankOn:'Voir le classement',rankOff:'Revenir à la carte'});Object.assign(I.ro,{rankOn:'Vezi ca clasament',rankOff:'Înapoi la hartă'});Object.assign(I.it,{rankOn:'Vedi la classifica',rankOff:'Torna alla mappa'});
@@ -1126,17 +1139,24 @@ function rdate(s){
   if (s[0]==='m') { const d = day(s.slice(1)); return d.toLocaleDateString(LOC[L],{month:'long',year:'numeric'}); }
   return fdate(s);
 }
+
+/* timeline: context shown on the back of each photo (from the written paper) */
+const RB = {"es": ["En 1990 la economía era planificada, sin sector privado ni un sistema bancario como tal. El PIB real se hundió un 28 % en 1991 y en 1992 la inflación llegó al 226 %.", "Desde entonces, la relación con la UE se encauza en el Proceso de Estabilización y Asociación. Entre 1999 y 2008 el PIB creció de media un 6,8 % al año, la etapa más regular de su historia reciente.", "En esos años se normalizaron las relaciones con los socios europeos y crecieron el crédito y las remesas, con una inflación media del 2,5 %.", "La solicitud coincidió con la entrada en vigor del Acuerdo. La crisis financiera internacional no llevó a Albania a la recesión, pero su crecimiento bajó al 2,7 % en 2009.", "Ocho años separan el estatus de candidato del inicio de las negociaciones, en 2022. La economía crecía entonces a un ritmo moderado, cercano al 3 %.", "Llegó en un momento difícil: el terremoto del 26 de noviembre de 2019 causó 51 muertos y 985 M€ en daños y pérdidas, y en 2020 el PIB cayó un 3,3 %.", "Con ella el proceso cambió de ritmo por completo, ya con la metodología de ampliación actualizada. Tras la pandemia, la economía crecía en torno al 4 % anual.", "Mientras tanto, el censo de 2023 registró 2.402.113 residentes, casi 400.000 menos que en 2011, en buena parte por la emigración.", "El último grupo, recursos, agricultura y cohesión, exige que los productos agroalimentarios cumplan las normas sanitarias y fitosanitarias de la UE. En 2024 Albania entró además en la zona SEPA.", "Los cierres contaron con el Fondo para las reformas y el crecimiento de los Balcanes occidentales. Aun así, la Comisión ve una capacidad todavía moderada para soportar la presión competitiva del mercado único.", "El 91 % de los albaneses apoya la integración, según el Eurobarómetro. Pero el PIB per cápita en PPA sigue en el 43 % de la media de la UE-27 (2025).", "Para lograrlo, Albania deberá ir más allá de un modelo basado en bajos salarios y remesas, e invertir en capital humano, innovación industrial y cohesión territorial."], "en": ["In 1990 the economy was centrally planned, with no private sector and no real banking system. Real GDP collapsed by 28% in 1991 and inflation reached 226% in 1992.", "From then on, relations with the EU run through the Stabilisation and Association Process. Between 1999 and 2008 GDP grew by 6.8% a year on average, the steadiest period in its recent history.", "In those years relations with European partners normalised and credit and remittances grew, with average inflation of 2.5%.", "The application coincided with the Agreement entering into force. The global financial crisis did not push Albania into recession, but growth fell to 2.7% in 2009.", "Eight years separate candidate status from the start of negotiations in 2022. The economy was then growing at a moderate pace, close to 3%.", "It came at a hard time: the earthquake of 26 November 2019 killed 51 people and caused €985 million in damage and losses, and GDP fell by 3.3% in 2020.", "From then on the process changed pace completely, now under the revised enlargement methodology. After the pandemic, the economy was growing at around 4% a year.", "Meanwhile, the 2023 census recorded 2,402,113 residents, almost 400,000 fewer than in 2011, largely because of emigration.", "The last cluster, resources, agriculture and cohesion, requires agri-food products to meet EU sanitary and phytosanitary rules. In 2024 Albania also joined the SEPA area.", "The closures were backed by the Reform and Growth Facility for the Western Balkans. Even so, the Commission still sees only a moderate capacity to cope with competitive pressure in the single market.", "91% of Albanians support integration, according to the Eurobarometer. But GDP per capita in PPS is still 43% of the EU-27 average (2025).", "To get there, Albania will have to move beyond a model based on low wages and remittances, and invest in human capital, industrial innovation and territorial cohesion."], "fr": ["En 1990, l’économie était planifiée, sans secteur privé ni véritable système bancaire. Le PIB réel s’est effondré de 28 % en 1991 et l’inflation a atteint 226 % en 1992.", "Dès lors, la relation avec l’UE passe par le processus de stabilisation et d’association. Entre 1999 et 2008, le PIB a progressé de 6,8 % par an en moyenne, la période la plus régulière de son histoire récente.", "Ces années-là, les relations avec les partenaires européens se sont normalisées et le crédit comme les envois de fonds ont augmenté, avec une inflation moyenne de 2,5 %.", "La demande a coïncidé avec l’entrée en vigueur de l’accord. La crise financière internationale n’a pas plongé l’Albanie dans la récession, mais la croissance est tombée à 2,7 % en 2009.", "Huit ans séparent le statut de candidat de l’ouverture des négociations, en 2022. L’économie croissait alors à un rythme modéré, proche de 3 %.", "Elle est arrivée à un moment difficile : le séisme du 26 novembre 2019 a fait 51 morts et 985 M€ de dommages et pertes, et le PIB a reculé de 3,3 % en 2020.", "Le processus a alors complètement changé de rythme, avec la méthodologie d’élargissement révisée. Après la pandémie, l’économie croissait d’environ 4 % par an.", "Entre-temps, le recensement de 2023 a compté 2 402 113 résidents, près de 400 000 de moins qu’en 2011, en grande partie à cause de l’émigration.", "Le dernier groupe, ressources, agriculture et cohésion, exige que les produits agroalimentaires respectent les normes sanitaires et phytosanitaires de l’UE. En 2024, l’Albanie a aussi rejoint la zone SEPA.", "Ces clôtures ont bénéficié de la facilité pour les réformes et la croissance en faveur des Balkans occidentaux. Pourtant, la Commission juge encore modérée sa capacité à faire face à la pression concurrentielle du marché unique.", "91 % des Albanais soutiennent l’intégration, selon l’Eurobaromètre. Mais le PIB par habitant en SPA reste à 43 % de la moyenne de l’UE-27 (2025).", "Pour y parvenir, l’Albanie devra dépasser un modèle fondé sur les bas salaires et les envois de fonds, et investir dans le capital humain, l’innovation industrielle et la cohésion territoriale."], "ro": ["În 1990 economia era planificată, fără sector privat și fără un sistem bancar propriu-zis. PIB-ul real s-a prăbușit cu 28 % în 1991, iar în 1992 inflația a ajuns la 226 %.", "De atunci, relația cu UE trece prin Procesul de stabilizare și asociere. Între 1999 și 2008, PIB-ul a crescut în medie cu 6,8 % pe an, cea mai constantă perioadă din istoria sa recentă.", "În acei ani s-au normalizat relațiile cu partenerii europeni și au crescut creditul și remitențele, cu o inflație medie de 2,5 %.", "Cererea a coincis cu intrarea în vigoare a acordului. Criza financiară internațională nu a dus Albania în recesiune, dar creșterea a scăzut la 2,7 % în 2009.", "Opt ani separă statutul de candidat de începerea negocierilor, în 2022. Economia creștea atunci într-un ritm moderat, de aproape 3 %.", "A venit într-un moment dificil: cutremurul din 26 noiembrie 2019 a ucis 51 de oameni și a provocat daune și pierderi de 985 mil. €, iar în 2020 PIB-ul a scăzut cu 3,3 %.", "De atunci procesul și-a schimbat complet ritmul, cu metodologia de extindere revizuită. După pandemie, economia creștea cu aproximativ 4 % pe an.", "Între timp, recensământul din 2023 a înregistrat 2.402.113 locuitori, cu aproape 400.000 mai puțini decât în 2011, mai ales din cauza emigrației.", "Ultimul grup, resurse, agricultură și coeziune, cere ca produsele agroalimentare să respecte normele sanitare și fitosanitare ale UE. În 2024, Albania a intrat și în zona SEPA.", "Închiderile au fost sprijinite de Mecanismul pentru reformă și creștere pentru Balcanii de Vest. Totuși, Comisia vede încă o capacitate moderată de a face față presiunii concurențiale a pieței unice.", "91 % dintre albanezi susțin integrarea, potrivit Eurobarometrului. Dar PIB-ul pe locuitor în SPC rămâne la 43 % din media UE-27 (2025).", "Pentru a reuși, Albania va trebui să depășească un model bazat pe salarii mici și remitențe și să investească în capital uman, inovare industrială și coeziune teritorială."], "it": ["Nel 1990 l’economia era pianificata, senza settore privato né un vero sistema bancario. Il PIL reale crollò del 28 % nel 1991 e nel 1992 l’inflazione raggiunse il 226 %.", "Da allora il rapporto con l’UE passa per il Processo di stabilizzazione e associazione. Tra il 1999 e il 2008 il PIL è cresciuto in media del 6,8 % l’anno, la fase più regolare della sua storia recente.", "In quegli anni si normalizzarono i rapporti con i partner europei e crebbero il credito e le rimesse, con un’inflazione media del 2,5 %.", "La domanda coincise con l’entrata in vigore dell’Accordo. La crisi finanziaria internazionale non portò l’Albania in recessione, ma la crescita scese al 2,7 % nel 2009.", "Otto anni separano lo status di candidato dall’avvio dei negoziati, nel 2022. L’economia cresceva allora a un ritmo moderato, vicino al 3 %.", "Arrivò in un momento difficile: il terremoto del 26 novembre 2019 causò 51 morti e 985 milioni di euro di danni e perdite, e nel 2020 il PIL calò del 3,3 %.", "Da lì il processo cambiò completamente ritmo, con la metodologia di allargamento aggiornata. Dopo la pandemia l’economia cresceva intorno al 4 % l’anno.", "Nel frattempo, il censimento del 2023 ha contato 2.402.113 residenti, quasi 400.000 in meno rispetto al 2011, in gran parte per l’emigrazione.", "L’ultimo gruppo, risorse, agricoltura e coesione, richiede che i prodotti agroalimentari rispettino le norme sanitarie e fitosanitarie dell’UE. Nel 2024 l’Albania è inoltre entrata nell’area SEPA.", "Le chiusure hanno potuto contare sullo strumento per le riforme e la crescita per i Balcani occidentali. Tuttavia, la Commissione vede ancora una capacità moderata di reggere la pressione concorrenziale del mercato unico.", "Il 91 % degli albanesi sostiene l’integrazione, secondo l’Eurobarometro. Ma il PIL pro capite in SPA è ancora al 43 % della media UE-27 (2025).", "Per riuscirci, l’Albania dovrà andare oltre un modello basato su salari bassi e rimesse e investire in capitale umano, innovazione industriale e coesione territoriale."]};
+const RBH = {"es": ["Más contexto", "Toca para más contexto"], "en": ["More context", "Tap for more context"], "fr": ["Plus de contexte", "Touchez pour plus de contexte"], "ro": ["Mai mult context", "Atinge pentru mai mult context"], "it": ["Più contesto", "Tocca per più contesto"]};
 function renderRoute(){
   const T = I[L], past = MS.filter(m => !m.fut).length;
   const list = $('rlist');
   list.innerHTML = MS.map((m,i) => { const [h,p] = T.ms[i];
     const fig = m.photo ? `<img src="${m.photo}" alt="${m.place?m.place[['es','en','fr','ro','it'].indexOf(L)]:h}" loading="lazy" referrerpolicy="no-referrer" data-r="${i}"><figcaption><b class="rpl">${m.place?m.place[['es','en','fr','ro','it'].indexOf(L)]:''}</b> ${m.credit ? T.photo+' '+m.credit : ''}</figcaption>`
                         : `<svg viewBox="0 0 160 100" role="img" aria-label="${T.ill}">${ILL[m.ill]}</svg>`;
-    return `<li class="ri${m.fut?' fut':''}${routeSeen.has(i)?' in':''}" data-i="${i}"><div class="rd">${rdate(m.d)}</div><div>${m.fut?`<span class="tag">${T.goal}</span>`:''}<h3>${h}</h3><p>${p}</p></div><figure>${fig}</figure></li>`; }).join('');
+    const bk = (RB[L]||RB.es)[i], hn = RBH[L]||RBH.es;
+    return `<li class="ri${m.fut?' fut':''}${routeSeen.has(i)?' in':''}" data-i="${i}"><div class="rd">${rdate(m.d)}</div><div>${m.fut?`<span class="tag">${T.goal}</span>`:''}<h3>${h}</h3><p>${p}</p></div><figure class="flip" tabindex="0" role="button" aria-expanded="false" aria-label="${hn[0]}: ${h}">${fig}<span class="fhint" aria-hidden="true"><span class="hm">${hn[0]}</span><span class="ht">${hn[1]}</span> ⟳</span><div class="bk"><b>${hn[0]}</b><p>${bk}</p></div></figure></li>`; }).join('');
   list.style.setProperty('--past', (100*(past-.5)/MS.length)+'%');
   list.querySelectorAll('.ri').forEach(li => routeIO.observe(li));
-  list.querySelectorAll('img[data-r]').forEach(im => im.addEventListener('error', () => { const f = im.parentNode; f.innerHTML = `<svg viewBox="0 0 160 100" role="img" aria-label="${T.ill}">${ILL[MS[+im.dataset.r].ill]}</svg>`; }, {once:true}));
+  list.querySelectorAll('img[data-r]').forEach(im => im.addEventListener('error', () => { const f = im.parentNode; f.querySelector('figcaption')?.remove(); im.insertAdjacentHTML('afterend', `<svg viewBox="0 0 160 100" role="img" aria-label="${T.ill}">${ILL[MS[+im.dataset.r].ill]}</svg>`); im.remove(); }, {once:true}));
 }
+$('rlist').addEventListener('click', e => { const f = e.target.closest('figure.flip'); if (!f || e.target.closest('a')) return; const on = !f.classList.contains('on'); f.classList.toggle('on', on); f.setAttribute('aria-expanded', on); });
+$('rlist').addEventListener('keydown', e => { if ((e.key==='Enter'||e.key===' ') && e.target.matches('figure.flip')) { e.preventDefault(); e.target.click(); } });
 const routeSeen = new Set();
 /* ---------- own timeline photos: img/cronologia/creditos.txt (see that file) ---------- */
 fetch('img/cronologia/creditos.txt',{cache:'no-cache'}).then(r => r.ok ? r.text() : '').then(txt => {
