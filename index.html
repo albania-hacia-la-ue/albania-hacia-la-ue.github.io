@@ -507,7 +507,6 @@ footer b{color:#fff}
   </div>
   <div class="lhead"><div><h3 id="landH"></h3><p class="src" id="landLede"></p></div><div class="lnav"><button type="button" id="lprev">‹</button><button type="button" id="lnext">›</button></div></div>
   <div class="lands" id="lands" tabindex="0"></div>
-  <p class="src" id="landNote"></p>
   <div class="wx" id="wx">
     <div class="lhead"><div><h3 id="wxH"></h3><p class="src" id="wxLede"></p></div></div>
     <div class="wxgrid">
@@ -1328,7 +1327,6 @@ $('tmap').addEventListener('pointerleave', () => ttip.style.opacity = 0);
 /* ---------- landscapes gallery (own illustrations; photo + credit slots for the GitHub version) ---------- */
 const LX = {
 es:{landH:'Paisajes de Albania',landLede:'Cada paisaje con un dato del trabajo. Desliza para ver más.',prev:'Anterior',next:'Siguiente',
- landNote:'Fotos de Wikimedia Commons con licencia libre; cada una indica su autor y licencia.',
  l:[['La costa','Riviera albanesa','En 2025 entraron 12,5 millones de extranjeros, más de cinco por habitante.','INSTAT, 2026'],
   ['La montaña','Alpes albaneses','Kukës, en el noreste, tiene el PIB per cápita más bajo del país: 56 sobre una media de 100.','INSTAT, 2023'],
   ['La capital','Tirana','La prefectura de Tirana genera el 43,9 % del PIB y su PIB per cápita supera en un 39 % la media del país.','INSTAT, 2025'],
@@ -1336,7 +1334,6 @@ es:{landH:'Paisajes de Albania',landLede:'Cada paisaje con un dato del trabajo. 
   ['La historia','Butrint','Yacimiento arqueológico junto a la costa sur, Patrimonio Mundial de la UNESCO desde 1992.','UNESCO'],
   ['El agua','Embalses del Drin','La electricidad renovable equivale al 105,2 % del consumo (2024), casi toda hidroeléctrica: Albania exporta en los años lluviosos.','Eurostat, 2026']]},
 en:{landH:'Landscapes of Albania',landLede:'Each landscape comes with a fact from the project. Swipe to see more.',prev:'Previous',next:'Next',
- landNote:'Freely licensed photos from Wikimedia Commons; each shows its author and licence.',
  l:[['The coast','Albanian Riviera','12.5 million foreigners arrived in 2025, more than five per inhabitant.','INSTAT, 2026'],
   ['The mountains','Albanian Alps','Kukës, in the north-east, has the lowest GDP per capita in the country: 56 against an average of 100.','INSTAT, 2023'],
   ['The capital','Tirana','Tirana prefecture produces 43.9% of GDP, and its GDP per capita is 39% above the national average.','INSTAT, 2025'],
@@ -1344,7 +1341,6 @@ en:{landH:'Landscapes of Albania',landLede:'Each landscape comes with a fact fro
   ['History','Butrint','Archaeological site on the southern coast, a UNESCO World Heritage Site since 1992.','UNESCO'],
   ['Water','Drin reservoirs','Renewable electricity equals 105.2% of consumption (2024), almost all hydropower: Albania exports in wet years.','Eurostat, 2026']]},
 fr:{landH:'Paysages d’Albanie',landLede:'Chaque paysage avec une donnée du travail. Faites défiler pour en voir plus.',prev:'Précédent',next:'Suivant',
- landNote:'Photos sous licence libre de Wikimedia Commons ; chacune indique son auteur et sa licence.',
  l:[['La côte','Riviera albanaise','12,5 millions d’étrangers sont entrés en 2025, plus de cinq par habitant.','INSTAT, 2026'],
   ['La montagne','Alpes albanaises','Kukës, au nord-est, a le PIB par habitant le plus bas du pays : 56 pour une moyenne de 100.','INSTAT, 2023'],
   ['La capitale','Tirana','La préfecture de Tirana produit 43,9 % du PIB et son PIB par habitant dépasse de 39 % la moyenne du pays.','INSTAT, 2025'],
@@ -1352,7 +1348,6 @@ fr:{landH:'Paysages d’Albanie',landLede:'Chaque paysage avec une donnée du tr
   ['L’histoire','Butrint','Site archéologique sur la côte sud, inscrit au patrimoine mondial de l’UNESCO depuis 1992.','UNESCO'],
   ['L’eau','Barrages du Drin','L’électricité renouvelable équivaut à 105,2 % de la consommation (2024), presque toute hydraulique : l’Albanie exporte les années pluvieuses.','Eurostat, 2026']]},
 ro:{landH:'Peisaje din Albania',landLede:'Fiecare peisaj vine cu o informație din lucrare. Glisează pentru a vedea mai multe.',prev:'Anterior',next:'Următorul',
- landNote:'Fotografii cu licență liberă de pe Wikimedia Commons; fiecare indică autorul și licența.',
  l:[['Coasta','Riviera albaneză','În 2025 au intrat 12,5 milioane de străini, peste cinci pe locuitor.','INSTAT, 2026'],
   ['Muntele','Alpii albanezi','Kukës, în nord-est, are cel mai mic PIB pe locuitor din țară: 56, față de o medie de 100.','INSTAT, 2023'],
   ['Capitala','Tirana','Prefectura Tirana produce 43,9 % din PIB, iar PIB-ul său pe locuitor depășește cu 39 % media țării.','INSTAT, 2025'],
@@ -1360,7 +1355,6 @@ ro:{landH:'Peisaje din Albania',landLede:'Fiecare peisaj vine cu o informație d
   ['Istoria','Butrint','Sit arheologic de pe coasta de sud, inclus în patrimoniul mondial UNESCO din 1992.','UNESCO'],
   ['Apa','Barajele de pe Drin','Electricitatea regenerabilă echivalează cu 105,2 % din consum (2024), aproape toată hidro: Albania exportă în anii ploioși.','Eurostat, 2026']]},
 it:{landH:'Paesaggi dell’Albania',landLede:'Ogni paesaggio con un dato del lavoro. Scorri per vederne altri.',prev:'Precedente',next:'Successivo',
- landNote:'Foto con licenza libera da Wikimedia Commons; ciascuna indica autore e licenza.',
  l:[['La costa','Riviera albanese','Nel 2025 sono entrati 12,5 milioni di stranieri, più di cinque per abitante.','INSTAT, 2026'],
   ['La montagna','Alpi albanesi','Kukës, a nord-est, ha il PIL pro capite più basso del paese: 56 su una media di 100.','INSTAT, 2023'],
   ['La capitale','Tirana','La prefettura di Tirana produce il 43,9 % del PIL e il suo PIL pro capite supera del 39 % la media del paese.','INSTAT, 2025'],
@@ -1410,7 +1404,7 @@ const LILL = {
 };
 function renderLands(){
   const T = I[L];
-  $('landH').textContent = T.landH; $('landLede').textContent = T.landLede; $('landNote').textContent = T.landNote;
+  $('landH').textContent = T.landH; $('landLede').textContent = T.landLede;
   $('lprev').setAttribute('aria-label', T.prev); $('lnext').setAttribute('aria-label', T.next);
   $('lands').innerHTML = LANDS.map((x,i) => { const [k,h,d,s] = T.l[i];
     const svg = `<svg viewBox="0 0 320 200" role="img" aria-label="${h}">${LILL[x.ill]}</svg>`;
