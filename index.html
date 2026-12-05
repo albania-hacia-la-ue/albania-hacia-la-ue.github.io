@@ -1130,7 +1130,7 @@ function renderRoute(){
   const T = I[L], past = MS.filter(m => !m.fut).length;
   const list = $('rlist');
   list.innerHTML = MS.map((m,i) => { const [h,p] = T.ms[i];
-    const fig = m.photo ? `<img src="${m.photo}" alt="${m.place?m.place[['es','en','fr','ro','it'].indexOf(L)]:h}" loading="lazy" referrerpolicy="no-referrer" data-r="${i}"><figcaption><b class="rpl">${m.place?m.place[['es','en','fr','ro','it'].indexOf(L)]:''}</b> ${T.photo} ${m.credit||''}</figcaption>`
+    const fig = m.photo ? `<img src="${m.photo}" alt="${m.place?m.place[['es','en','fr','ro','it'].indexOf(L)]:h}" loading="lazy" referrerpolicy="no-referrer" data-r="${i}"><figcaption><b class="rpl">${m.place?m.place[['es','en','fr','ro','it'].indexOf(L)]:''}</b> ${m.credit ? T.photo+' '+m.credit : ''}</figcaption>`
                         : `<svg viewBox="0 0 160 100" role="img" aria-label="${T.ill}">${ILL[m.ill]}</svg>`;
     return `<li class="ri${m.fut?' fut':''}${routeSeen.has(i)?' in':''}" data-i="${i}"><div class="rd">${rdate(m.d)}</div><div>${m.fut?`<span class="tag">${T.goal}</span>`:''}<h3>${h}</h3><p>${p}</p></div><figure>${fig}</figure></li>`; }).join('');
   list.style.setProperty('--past', (100*(past-.5)/MS.length)+'%');
@@ -1146,7 +1146,7 @@ fetch('img/cronologia/creditos.txt',{cache:'no-cache'}).then(r => r.ok ? r.text(
     const [file,credit='',cap=''] = line.split('|').map(x => x.trim()); const k = parseInt(file,10);
     if (!(k>=1 && k<=MS.length) || !/^[\w.-]+\.(jpe?g|png|webp)$/i.test(file)) return;
     MS[k-1].photo = 'img/cronologia/'+encodeURIComponent(file); MS[k-1].credit = esc(credit);
-    if (cap) MS[k-1].place = Array(5).fill(esc(cap)); n++; });
+    if (cap) { const cs = cap.split('/').map(x => esc(x.trim())); MS[k-1].place = cs.length===5 ? cs : Array(5).fill(esc(cap)); } n++; });
   if (n) renderRoute();
 }).catch(() => {});
 const routeIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); routeSeen.add(+e.target.dataset.i); routeIO.unobserve(e.target); } }), {threshold:.25});

@@ -5,6 +5,7 @@
 #      como nombre: por ejemplo 07.jpg (vale .jpg, .png o .webp).
 #   2. Añade aquí abajo una línea con este formato (sin la # del principio):
 #         07.jpg | autor o fuente de la foto | pie de foto (opcional)
+#      El pie puede ir en los 5 idiomas separado por / (ES / EN / FR / RO / IT).
 #      Ejemplo:
 #         07.jpg | © Unión Europea, 2022 | Edi Rama en la primera Conferencia Intergubernamental
 #   3. Guarda (Commit changes). En uno o dos minutos la web muestra la foto nueva.
@@ -27,3 +28,6 @@
 #   12 Adhesión a la UE (objetivo 2030)
 #
 # ---- Tus fotos, debajo de esta línea ----
+03.jpg |  | Firma del AEA, Luxemburgo (2006) / SAA signing, Luxembourg (2006) / Signature de l’ASA, Luxembourg (2006) / Semnarea ASA, Luxemburg (2006) / Firma dell’ASA, Lussemburgo (2006)
+04.jpg | Oficina del Gobierno de la República Checa | Solicitud de adhesión, Praga (2009) / Membership application, Prague (2009) / Demande d’adhésion, Prague (2009) / Cererea de aderare, Praga (2009) / Domanda di adesione, Praga (2009)
+05.jpg | AP (Hektor Pustina) | Edi Rama y Štefan Füle / Edi Rama and Štefan Füle / Edi Rama et Štefan Füle / Edi Rama și Štefan Füle / Edi Rama e Štefan Füle
