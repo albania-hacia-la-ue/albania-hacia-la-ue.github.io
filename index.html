@@ -1727,7 +1727,7 @@ const f1=v=>v.toLocaleString(LOC[lang()],{minimumFractionDigits:1,maximumFractio
 const pc1=v=>lang()==='en'?f1(v)+'%':f1(v)+' %';
 const S=[
  {cam:[-20,44,38],tgt:[0.5,0,0],mode:'relief',bar:null,stack:0,lab:p=>'',
-  leg:()=>`<div class="row"><i style="background:#5277e6;box-shadow:0 0 0 2px #FFCC00 inset"></i>${tx().euM}</div><div class="row"><i style="background:#454b55"></i>${tx().cand}</div>`},
+  leg:()=>`<div class="row"><i style="background:#c9c2a8;box-shadow:0 0 0 2px #FFCC00 inset"></i>${tx().euM}</div><div class="row"><i style="background:#454b55"></i>${tx().cand}</div>`},
  {cam:[-16,26,30],tgt:[0.5,0.5,0],mode:'relief',bar:null,stack:0,lab:p=>`<b>${p.n}</b>`,
   leg:()=>`<div>${tx().alt}</div><div class="ramp" style="background:linear-gradient(90deg,#6f8f55,#a8996a,#b9ae9b,#dcd8cf)"></div><div class="rl"><span>${tx().plain}</span><span>${tx().mount}</span></div>`},
  {cam:[-24,17,24],tgt:[0.5,2,0],mode:'grey',bar:p=>p.pc/100*3,barC:p=>ramp((p.pc-55)/(140-55),0xd9d4d2,0xe0675f,0x6e0e10),stack:0,lab:p=>`<b>${p.n}</b>${Math.round(p.pc)}`,
@@ -1832,7 +1832,7 @@ if(DM){const G=.3,x0=px(17.05),x1=px(22.95),z0=pz(43.95),z1=pz(38.45),nx=Math.ce
 /* países vecinos */
 const VEX=window.__DEM?.00062:.00085;
 function densify(r){const o=[];for(let i=0;i<r.length-1;i++){const[a,b]=r[i],[c,d]=r[i+1],n=Math.max(1,Math.ceil(Math.hypot(c-a,d-b)/.01));for(let k=0;k<n;k++)o.push([a+(c-a)*k/n,b+(d-b)*k/n]);}o.push(r[r.length-1]);return o;}
-const nMatEU=new THREE.MeshStandardMaterial({color:0x5277e6,roughness:1}),nMatC=new THREE.MeshStandardMaterial({color:0x454b55,roughness:1});const EUM={GR:1,IT:1,HR:1};
+const nMatEU=new THREE.MeshStandardMaterial({color:0xb7b096,roughness:1}),nMatC=new THREE.MeshStandardMaterial({color:0x454b55,roughness:1});const EUM={GR:1,IT:1,HR:1};
 const nLine=new THREE.LineBasicMaterial({color:0x5a616d,transparent:true,opacity:.8}),nLineEU=new THREE.LineBasicMaterial({color:0xFFCC00,transparent:true,opacity:.9});
 GEO.neigh.forEach(c=>c.r.forEach(r=>{
   const sh=new THREE.Shape(r.map(([a,b])=>new THREE.Vector2(px(a),-pz(b))));
@@ -1880,7 +1880,7 @@ if(DM){/* relieve de los vecinos: UE en azul, candidatos en gris */
   const G=.22,x0=px(17.05),x1=px(22.95),z0=pz(43.95),z1=pz(38.45),nx=Math.ceil((x1-x0)/G)+1,nz=Math.ceil((z1-z0)/G)+1,H=[],N=[];
   for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const x=x0+i*G,z=z0+j*G,h=Math.max(2,hgtA(x,z));H.push(h);
     const a=-(Math.max(2,hgtA(x+.08,z))-Math.max(2,hgtA(x-.08,z)))/.16*VEX,b=-(Math.max(2,hgtA(x,z+.08))-Math.max(2,hgtA(x,z-.08)))/.16*VEX,L=Math.hypot(a,1,b);N.push([a/L,1/L,b/L]);}
-  const ps=[],ns=[],cs=[],cEU0=new THREE.Color(0x3c5fbf),cEU1=new THREE.Color(0xa9b9ea),cC0=new THREE.Color(0x4a4f57),cC1=new THREE.Color(0xb9bcc0),cO0=new THREE.Color(0x3a3d42),cO1=new THREE.Color(0x8b8e92),c=new THREE.Color();
+  const ps=[],ns=[],cs=[],cEU0=new THREE.Color(0x8a8470),cEU1=new THREE.Color(0xeee8d6),cC0=new THREE.Color(0x4a4f57),cC1=new THREE.Color(0xb9bcc0),cO0=new THREE.Color(0x3a3d42),cO1=new THREE.Color(0x8b8e92),c=new THREE.Color();
   const tri=(A,B,C)=>{const v=[A,B,C],cx=(v[0][0]+v[1][0]+v[2][0])/3,cz=(v[0][1]+v[1][1]+v[2][1])/3;if(inside(cx,cz))return;let w=who(cx,cz);if(!w){if(hgtA(cx,cz)<8)return;w=ll(cx,cz)[0]<18.8&&ll(cx,cz)[1]<41.2?1:3;}
     const hh=(H[v[0][2]]+H[v[1][2]]+H[v[2][2]])/3,t=Math.pow(Math.min(1,hh/2300),.75);if(w===1)c.copy(cEU0).lerp(cEU1,t);else if(w===2)c.copy(cC0).lerp(cC1,t);else c.copy(cO0).lerp(cO1,t);
     v.forEach(([x,z,k])=>{ps.push(x,H[k]*VEX-.01,z);ns.push(...N[k]);cs.push(c.r,c.g,c.b);});};
