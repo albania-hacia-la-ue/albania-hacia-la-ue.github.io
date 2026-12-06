@@ -1300,7 +1300,7 @@ function renderTy(){
     return (c === 'sq' ? `<circle class="slot" cx="${x}" cy="${y}" r="13"/>` : `<circle class="dot" cx="${dx}" cy="${dy}" r="2.6"/>`) +
       `<text class="cd${c==='sq'?' sq':''}" x="${x}" y="${y}" data-i="${i}">${c.toUpperCase()}</text>`; }).join('');
   const el = $('ty'); if (!el) return;
-  el.innerHTML = `<div class="hd"><span>Salamanca, ${date}</span><b>CONF-AL 36/26</b></div>
+  el.innerHTML = `<div class="hd"><span>Salamanca, ${date}</span></div>
    <div class="tring" id="tyR" role="img" aria-label="${T.a}"><svg viewBox="0 0 230 230" aria-hidden="true">
     <circle cx="115" cy="115" r="100" fill="none" stroke="rgba(0,51,153,.12)" stroke-width="22"/>${ring}</svg>
     <div class="tword" id="tyW" aria-live="off"><b></b><small></small></div><div class="stamp" aria-hidden="true">${T.s}<small>${date}</small></div></div>
