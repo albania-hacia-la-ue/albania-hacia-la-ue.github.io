@@ -206,7 +206,7 @@ button:active{transform:scale(.95)}
 .lbl3.big b{font-size:15px}
 .lbl3.ctry3{font-size:13px;color:#b7c0cf;font-weight:600}
 .lbl3.sea3{font-size:13px;color:#86a9cb;font-style:italic}
-.tip3{position:absolute;pointer-events:none;background:#121a28;border:1px solid #33415a;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5;width:230px;opacity:0;color:#f3f1ea;z-index:2}
+.tip3{position:absolute;pointer-events:none;background:#121a28;-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);border:1px solid #33415a;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5;width:230px;opacity:0;color:#f3f1ea;z-index:2}
 .tip3 h4{margin:0 0 4px;font-size:15px}
 .tip3 .m{color:#a3aab6}
 .tip3 .b4{display:flex;height:8px;border-radius:99px;overflow:hidden;margin:6px 0 2px}
@@ -459,7 +459,7 @@ footer b{color:#fff}
 .ri figure svg,.ri figure img{display:block;width:100%;height:auto;aspect-ratio:16/10;border-radius:14px;object-fit:cover}
 .ri figure.flip{position:relative;cursor:pointer;outline:none}
 .ri figure.flip:focus-visible{box-shadow:0 0 0 3px var(--euy);border-radius:14px}
-.fhint{position:absolute;top:8px;right:8px;background:rgba(17,17,17,.78);color:#fff;font-size:11px;font-weight:600;border-radius:99px;padding:3px 9px;pointer-events:none;transition:opacity .25s ease}
+.fhint{position:absolute;top:8px;right:8px;--glass-tint:rgba(17,17,17,.35);background:rgba(17,17,17,.78);color:#fff;font-size:11px;font-weight:600;border-radius:99px;padding:3px 9px;pointer-events:none;transition:opacity .25s ease}
 .fhint .ht{display:none}
 @media (hover:none){.fhint .hm{display:none}.fhint .ht{display:inline}}
 .ri figure .bk{position:absolute;left:0;right:0;top:0;min-height:100%;height:auto;width:auto;box-sizing:border-box;background:#111;color:#f2f2f2;border-radius:14px;padding:12px 14px;opacity:0;transform:rotateY(80deg);transform-origin:center;transition:opacity .3s ease,transform .4s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:3;box-shadow:0 12px 30px rgba(0,0,0,.3);border-left:4px solid var(--euy)}
@@ -563,7 +563,55 @@ footer b{color:#fff}
 @media(max-width:760px){.hgrid,.atlas{grid-template-columns:minmax(0,1fr)}.silw{max-width:240px;margin:0 auto}.mapbox svg{max-height:62vh;margin:0 auto}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}.nav{order:3;width:100%}.score{grid-template-columns:minmax(0,1fr)}.stat{grid-template-columns:minmax(0,1fr) auto}.stat .tr{grid-column:1/-1;order:3}}
 @media(max-width:520px){.cls{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){#map .pref,.brow,.brow rect,.cols .c i,.hb .r i,.share i,.draw,.dn,.gviz .m path{transition:none!important}*{animation:none!important}.pref,.stat .tr i,.step,.i-box,.i-sil,.intro.bye,.segs i,button,.fig{transition:none!important}}
+/* ---------- liquid glass ---------- */
+:root{--glass-tint:rgba(16,30,52,.42);--glass-edge:rgba(255,255,255,.30);--glass-hi:rgba(255,255,255,.55)}
+.glass{background:linear-gradient(140deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%),var(--glass-tint);-webkit-backdrop-filter:blur(16px) saturate(175%);backdrop-filter:blur(16px) saturate(175%);border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 -1px 1px rgba(255,255,255,.10),inset 0 0 18px rgba(255,255,255,.06),0 14px 34px rgba(0,0,0,.28)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 60% at 20% -10%,rgba(255,255,255,.28),transparent 55%);mix-blend-mode:screen}
+.lg-on .glass{-webkit-backdrop-filter:blur(14px) saturate(175%);backdrop-filter:url(#lgf) blur(14px) saturate(175%)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(16,30,52,.92)}}
+/* 3D: cards float over the relief */
+@media(min-width:861px){
+ .story{grid-template-columns:minmax(0,1fr)}
+ .stagew{grid-area:1/1;order:0}
+ .steps{grid-area:1/1;order:0;position:relative;z-index:3;width:min(410px,38%);margin-left:22px;pointer-events:none}
+ .step .sc{pointer-events:auto}
+ .step{opacity:.0;transition:opacity .45s ease}
+ .step.on{opacity:1}
+}
+.step .sc.glass{position:relative;border-left:1px solid var(--glass-edge);background:linear-gradient(140deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 45%),rgba(14,26,46,.38);box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 -1px 1px rgba(255,255,255,.10),inset 0 0 18px rgba(255,255,255,.06),0 14px 34px rgba(0,0,0,.3)}
+.step .sc.glass p,.step .sc.glass h3,.step .sc.glass .leg3{text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.step .sc.glass::after{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--euy);transition:background .4s ease}
+.step.on .sc.glass::after{background:#E41E20}
+.step .sc.glass .dots i{background:rgba(255,255,255,.28)}
+.zm button.glass{position:relative;background:linear-gradient(140deg,rgba(255,255,255,.2),rgba(255,255,255,.04)),rgba(16,30,52,.35)}
+/* floating bar */
+.fbar{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);transform:translate(-50%,-140%);z-index:49;display:flex;align-items:center;gap:14px;border-radius:999px;padding:7px 10px 7px 16px;max-width:calc(100vw - 24px);color:#fff;transition:transform .45s cubic-bezier(.2,.9,.25,1.15),opacity .3s ease;opacity:0;--glass-tint:rgba(20,20,24,.52)}
+.fbar.on{transform:translate(-50%,0);opacity:1}
+.fbar .fb{font:800 15px Archivo,sans-serif;font-stretch:78%;white-space:nowrap;color:#fff;text-decoration:none}
+.fbar .fb b{color:#ff4a4f}
+.fbar nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.fbar nav::-webkit-scrollbar{display:none}
+.fbar nav a{color:#eee;text-decoration:none;font-size:13.5px;padding:6px 10px;border-radius:999px;white-space:nowrap;transition:background .2s}
+.fbar nav a:hover,.fbar nav a.cur{background:rgba(255,255,255,.18);color:#fff}
+@media(max-width:600px){.fbar{left:12px;right:12px;transform:translateY(-140%);max-width:none}.fbar.on{transform:none}.fbar .fb{display:none}.fbar{padding:6px}}
+/* lens refraction (Chromium): per-element SVG filter generated in JS */
+.lg-on .glass.lens{-webkit-backdrop-filter:none;backdrop-filter:var(--lensf,blur(14px) saturate(175%))}
+.tip3.glass{--glass-tint:rgba(12,20,34,.45);background:linear-gradient(140deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 45%),var(--glass-tint);border-radius:14px}
+.lph{position:relative}
+.lchip{position:absolute;left:10px;bottom:10px;z-index:1;color:#fff;font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;--glass-tint:rgba(20,22,28,.28);text-shadow:0 1px 2px rgba(0,0,0,.4);max-width:calc(100% - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wxmap .leaflet-popup-content-wrapper{background:linear-gradient(140deg,rgba(255,255,255,.55),rgba(255,255,255,.25));-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 14px 34px rgba(0,0,0,.35);border-radius:18px;color:#111}
+.wxmap .leaflet-popup-tip{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.wxmap .leaflet-bar a,.wxmap .leaflet-control-layers{background:rgba(255,255,255,.45)!important;-webkit-backdrop-filter:blur(12px) saturate(170%);backdrop-filter:blur(12px) saturate(170%);border-color:rgba(255,255,255,.55)!important;color:#111}
+.wxmap .leaflet-bar{border:1px solid rgba(255,255,255,.55)!important;border-radius:14px;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.wxmap .leaflet-control-layers{border-radius:14px!important;box-shadow:0 8px 22px rgba(0,0,0,.3)!important}
+/* timeline backs */
+.fhint.glass{background:linear-gradient(140deg,rgba(255,255,255,.18),rgba(255,255,255,.04)),var(--glass-tint)}
+.ri figure .bk.glass{background:linear-gradient(140deg,rgba(255,255,255,.14),rgba(255,255,255,.02)),rgba(12,14,20,.55);border-left:4px solid var(--euy)}
+@media(prefers-reduced-motion:reduce){.fbar{transition:none}}
 </style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgf" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div class="fbar glass lens" data-lens="34" id="fbar"><a class="fb" href="#" data-t="brand"></a><nav id="fnav"></nav></div>
 
 <div class="prog" id="prog" aria-hidden="true"><div class="pfill" id="pfill"></div><div class="pdot" id="pdot"></div><svg class="pstar" viewBox="-1.1 -1.1 2.2 2.2"><path fill="#FFCC00" stroke="#003399" stroke-width=".12" d="M0,-1L.2245,-.309L.9511,-.309L.3633,.118L.5878,.809L0,.382L-.5878,.809L-.3633,.118L-.9511,-.309L-.2245,-.309Z"/></svg></div>
 
@@ -581,7 +629,7 @@ footer b{color:#fff}
     </div>
   </div>
   <p class="i-foot">Máster en Estudios de la Unión Europea · Universidad de Salamanca</p>
-  <button class="i-skip" id="iSkip" type="button" hidden>Saltar</button>
+  <button class="i-skip glass" id="iSkip" type="button" hidden>Saltar</button>
 </div>
 
 <header class="hero"><svg class="mtn" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path class="m1" d="M0,220L0,99L80,42L160,97L240,87L320,114L400,78L480,110L560,77L640,105L720,53L800,76L880,34L960,105L1040,78L1120,113L1200,49L1280,90L1360,81L1440,93L1440,220Z"/><path class="m2" d="M0,220L0,152L103,113L206,141L309,127L411,151L514,99L617,127L720,122L823,155L926,138L1029,140L1131,93L1234,142L1337,109L1440,144L1440,220Z"/><path class="m3" d="M0,220L0,193L65,186L131,194L196,158L262,194L327,184L393,191L458,186L524,193L589,178L655,197L720,173L785,189L851,176L916,197L982,152L1047,192L1113,178L1178,186L1244,184L1309,193L1375,159L1440,191L1440,220Z"/></svg><div class="in">
@@ -653,8 +701,8 @@ footer b{color:#fff}
   <p class="lede" data-t="d3Lede"></p>
   <div class="story">
     <div class="stagew"><div class="stage" id="stage">
-      <div class="tip3" id="tip3"></div>
-      <div class="zm"><button id="zin" type="button">+</button><button id="zout" type="button">−</button></div>
+      <div class="tip3 glass" id="tip3"></div>
+      <div class="zm"><button id="zin" class="glass lens" data-lens="30" type="button">+</button><button id="zout" class="glass lens" data-lens="30" type="button">−</button></div>
       <div class="gate3" id="gate3"><div><button id="load3d" type="button"></button><p data-t="d3Gate"></p></div></div>
     </div></div>
     <div class="steps" id="steps"></div>
@@ -1068,6 +1116,52 @@ function distAnim(){ requestAnimationFrame(() => requestAnimationFrame(() => doc
 new IntersectionObserver((es,o) => es.forEach(e => { if (e.isIntersecting) { distSeen = true; distAnim(); o.disconnect(); } }), {threshold:.25}).observe($('dist'));
 if (reduce) distSeen = true;
 
+/* liquid glass: refraction only where backdrop SVG filters work (Chromium) */
+if (/Chrome\//.test(navigator.userAgent) && !/Firefox|CriOS|FxiOS/.test(navigator.userAgent)) document.documentElement.classList.add('lg-on');
+(() => { const bar = $('fbar'), hero = document.querySelector('.hero'); let on = false;
+  const secs = () => [...document.querySelectorAll('#fnav a')].map(a => [a, document.querySelector(a.getAttribute('href'))]).filter(x => x[1]);
+  function upd(){ const show = hero.getBoundingClientRect().bottom < 0; if (show !== on) { on = show; bar.classList.toggle('on', on); }
+    if (!on) return; let cur = null; secs().forEach(([a,el]) => { if (el.getBoundingClientRect().top < innerHeight*.35) cur = a; });
+    document.querySelectorAll('#fnav a').forEach(a => a.classList.toggle('cur', a === cur)); if (cur && cur.scrollIntoView && bar.dataset.c !== cur.getAttribute('href')) { bar.dataset.c = cur.getAttribute('href'); const n = $('fnav'); n.scrollTo({left: cur.offsetLeft - n.clientWidth/2 + cur.clientWidth/2, behavior:'smooth'}); } }
+  addEventListener('scroll', upd, {passive:true}); upd(); })();
+
+/* ---------- liquid-glass lens: displacement map of a rounded bezel, with a slight chromatic split ---------- */
+(() => {
+  if (!document.documentElement.classList.contains('lg-on')) return;
+  const NS = 'http://www.w3.org/2000/svg', defs = document.querySelector('#lgf').parentNode;
+  const cache = new Map(); let n = 0;
+  function mapURL(w, h, r, bez){
+    const k = `${w}x${h}x${r}`; if (cache.has(k)) return cache.get(k);
+    const c = document.createElement('canvas'), S = .5, W = Math.max(2, Math.round(w*S)), H = Math.max(2, Math.round(h*S));
+    c.width = W; c.height = H; const g = c.getContext('2d'), im = g.createImageData(W, H), d = im.data, R = r*S, B = bez*S;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const px = x + .5, py = y + .5, qx = Math.max(R - px, px - (W - R), 0), qy = Math.max(R - py, py - (H - R), 0);
+      let dist, nx, ny;
+      if (qx > 0 && qy > 0) { const l = Math.hypot(qx, qy); dist = R - l; nx = (px < W/2 ? -1 : 1)*qx/l; ny = (py < H/2 ? -1 : 1)*qy/l; }
+      else { const dl = px, dr = W - px, dt = py, db = H - py, m = Math.min(dl, dr, dt, db); dist = m; nx = m===dl?-1:m===dr?1:0; ny = nx ? 0 : (m===dt?-1:1); }
+      const t = Math.max(0, 1 - dist/B), f = t*t*(3 - 2*t), i = (y*W + x)*4;
+      d[i] = 128 - nx*f*127; d[i+1] = 128 - ny*f*127; d[i+2] = 128; d[i+3] = 255;
+    }
+    g.putImageData(im, 0, 0); const u = c.toDataURL(); cache.set(k, u); return u;
+  }
+  function build(el){
+    const w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight); if (w < 8 || h < 8) return;
+    const r = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 16, h/2, w/2), bez = Math.min(26, h/2.2, w/2.2);
+    const key = `${w}x${h}x${Math.round(r)}`; if (el._lk === key) return; el._lk = key;
+    const id = el._lid || (el._lid = 'lens' + (++n)), sc = +(el.dataset.lens || 46);
+    let f = document.getElementById(id); if (!f) { f = document.createElementNS(NS, 'filter'); f.id = id; defs.appendChild(f); }
+    f.setAttribute('x', 0); f.setAttribute('y', 0); f.setAttribute('width', w); f.setAttribute('height', h); f.setAttribute('filterUnits', 'userSpaceOnUse'); f.setAttribute('color-interpolation-filters', 'sRGB');
+    const chan = (m, sc2, res) => `<feDisplacementMap in="bl" in2="map" scale="${sc2}" xChannelSelector="R" yChannelSelector="G" result="d${res}"/><feColorMatrix in="d${res}" type="matrix" values="${m}" result="c${res}"/>`;
+    f.innerHTML = `<feGaussianBlur in="SourceGraphic" stdDeviation="4" result="bl"/><feImage href="${mapURL(w, h, Math.round(r), bez)}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="map"/>`
+      + chan('1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0', sc*1.08, 'r') + chan('0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0', sc, 'g') + chan('0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0', sc*.92, 'b')
+      + `<feBlend in="cr" in2="cg" mode="screen" result="rg"/><feBlend in="rg" in2="cb" mode="screen" result="rgb"/><feColorMatrix in="rgb" type="saturate" values="1.7"/>`;
+    el.style.setProperty('--lensf', `url(#${id})`);
+  }
+  const ro = new ResizeObserver(es => es.forEach(e => build(e.target)));
+  const scan = () => document.querySelectorAll('.glass.lens').forEach(el => { if (!el._lo) { el._lo = 1; ro.observe(el); } build(el); });
+  window.lensScan = scan; scan(); setTimeout(scan, 800);
+})();
+
 /* indicators with count-up */
 function renderFigs(){
   const T = I[L];
@@ -1248,7 +1342,7 @@ function renderRoute(){
     const fig = m.photo ? `<img src="${m.photo}" alt="${m.place?m.place[['es','en','fr','ro','it'].indexOf(L)]:h}" loading="lazy" referrerpolicy="no-referrer" data-r="${i}"><figcaption><b class="rpl">${m.place?m.place[['es','en','fr','ro','it'].indexOf(L)]:''}</b> ${m.credit ? T.photo+' '+m.credit : ''}</figcaption>`
                         : `<svg viewBox="0 0 160 100" role="img" aria-label="${T.ill}">${ILL[m.ill]}</svg>`;
     const bk = (RB[L]||RB.es)[i], hn = RBH[L]||RBH.es;
-    return `<li class="ri${m.fut?' fut':''}${routeSeen.has(i)?' in':''}" data-i="${i}"><div class="rd">${rdate(m.d)}</div><div>${m.fut?`<span class="tag">${T.goal}</span>`:''}<h3>${h}</h3><p>${p}</p></div><figure class="flip" tabindex="0" role="button" aria-expanded="false" aria-label="${hn[0]}: ${h}">${fig}<span class="fhint" aria-hidden="true"><span class="hm">${hn[0]}</span><span class="ht">${hn[1]}</span> ⟳</span><div class="bk"><b>${hn[0]}</b><p>${bk}</p></div></figure></li>`; }).join('');
+    return `<li class="ri${m.fut?' fut':''}${routeSeen.has(i)?' in':''}" data-i="${i}"><div class="rd">${rdate(m.d)}</div><div>${m.fut?`<span class="tag">${T.goal}</span>`:''}<h3>${h}</h3><p>${p}</p></div><figure class="flip" tabindex="0" role="button" aria-expanded="false" aria-label="${hn[0]}: ${h}">${fig}<span class="fhint glass" aria-hidden="true"><span class="hm">${hn[0]}</span><span class="ht">${hn[1]}</span> ⟳</span><div class="bk glass"><b>${hn[0]}</b><p>${bk}</p></div></figure></li>`; }).join('');
   list.style.setProperty('--past', (100*(past-.5)/MS.length)+'%');
   list.querySelectorAll('.ri').forEach(li => routeIO.observe(li));
   list.querySelectorAll('img[data-r]').forEach(im => im.addEventListener('error', () => { const f = im.parentNode; f.querySelector('figcaption')?.remove(); im.insertAdjacentHTML('afterend', `<svg viewBox="0 0 160 100" role="img" aria-label="${T.ill}">${ILL[MS[+im.dataset.r].ill]}</svg>`); im.remove(); }, {once:true}));
@@ -1622,7 +1716,7 @@ function renderLands(){
   $('lprev').setAttribute('aria-label', T.prev); $('lnext').setAttribute('aria-label', T.next);
   $('lands').innerHTML = LANDS.map((x,i) => { const [k,h,d,s] = T.l[i];
     const svg = `<svg viewBox="0 0 320 200" role="img" aria-label="${h}">${LILL[x.ill]}</svg>`;
-    const fig = x.photo ? `<div class="lph"><img src="${x.photo}" alt="${h}${x.place&&!h.includes(x.place)?' · '+x.place:''}" loading="lazy" referrerpolicy="no-referrer" data-i="${i}"></div>` : svg;
+    const fig = x.photo ? `<div class="lph">${x.place?`<span class="lchip glass">${x.place}</span>`:''}<img src="${x.photo}" alt="${h}${x.place&&!h.includes(x.place)?' · '+x.place:''}" loading="lazy" referrerpolicy="no-referrer" data-i="${i}"></div>` : svg;
     return `<figure class="land">${fig}<figcaption><span class="lk">${k}</span><b>${h}</b><span class="ld">${d}</span><span class="ls">${s}</span>${x.credit ? `<span class="lcr">${T.photo} ${x.credit}</span>` : ''}</figcaption></figure>`; }).join('');
 }
 const lands = $('lands');
@@ -1688,6 +1782,7 @@ function render(){
   const t = I[L];
   document.querySelectorAll('[data-t]').forEach(el => { const v = t[el.dataset.t]; if (typeof v === 'string') el.innerHTML = v; });
   $('nav').innerHTML = t.nav.map(([h,n]) => `<a href="${h}">${n}</a>`).join('');
+  $('fnav').innerHTML = $('nav').innerHTML;
   document.querySelectorAll('#langs button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
   const sk = $('iSkip'); if (sk) sk.textContent = t.skip;
   renderTerr(); renderLands(); renderWX(); renderFigs(); renderCmp(); renderBoard(); tickClock(); renderAdh(); renderCop(); renderConcl(); renderGal(); observeGal(); renderObra(); renderRoute(); paint();
@@ -1832,7 +1927,7 @@ const S=[
 ];
 let ramp=null, api=null, pending=0, curS=0, gateState='loading';
 const stepsEl=document.getElementById('steps');
-function renderSteps(){const t=tx();stepsEl.innerHTML=t.sc.map((c,i)=>`<article class="step${i===curS?' on':''}" data-s="${i}"><div class="sc"><div class="k"><span class="sn">${i+1}</span>${c[0].replace(/^0\d · /,'')}<span class="dots">${t.sc.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</span></div><h3>${c[1]}</h3><p>${c[2]}</p><div class="leg3">${S[i].leg()}</div></div></article>`).join('');observeSteps();}
+function renderSteps(){const t=tx();window.lensScan&&setTimeout(window.lensScan,0);stepsEl.innerHTML=t.sc.map((c,i)=>`<article class="step${i===curS?' on':''}" data-s="${i}"><div class="sc glass lens" data-lens="40"><div class="k"><span class="sn">${i+1}</span>${c[0].replace(/^0\d · /,'')}<span class="dots">${t.sc.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</span></div><h3>${c[1]}</h3><p>${c[2]}</p><div class="leg3">${S[i].leg()}</div></div></article>`).join('');observeSteps();}
 let stIO=null;
 function observeSteps(){if(stIO)stIO.disconnect();const mob=matchMedia('(max-width:860px)').matches;
   stIO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setStep(+e.target.dataset.s);});},{rootMargin:mob?'-58% 0px -30% 0px':'-45% 0px -45% 0px'});
@@ -2022,7 +2117,7 @@ function go(n){cur=n;const s=S[n];
   controls.autoRotate=false;}
 function zoom(fac){camT=null;const t=controls.target,off=camera.position.clone().sub(t);const L=off.length()*fac;if(L<12||L>80)return;camera.position.copy(t.clone().add(off.setLength(L)));}
 document.getElementById('zin').onclick=()=>zoom(.82);document.getElementById('zout').onclick=()=>zoom(1.22);
-function resize(){CW=stage.clientWidth;CH=stage.clientHeight;renderer.setSize(CW,CH,false);camera.aspect=CW/CH;camera.updateProjectionMatrix();}
+function resize(){CW=stage.clientWidth;CH=stage.clientHeight;renderer.setSize(CW,CH,false);camera.aspect=CW/CH;if(innerWidth>860){const sh=Math.round(Math.min(410,CW*.38)*.5);camera.setViewOffset(CW,CH,-sh,0,CW,CH);}else camera.clearViewOffset();camera.updateProjectionMatrix();}
 const ro=new ResizeObserver(resize);ro.observe(stage);resize();
 let vis=true;const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting;});io.observe(stage);
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2(-9,-9);let hov=-1,lastHov=-2;
