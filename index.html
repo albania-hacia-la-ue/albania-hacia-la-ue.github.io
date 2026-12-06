@@ -646,10 +646,49 @@ footer b{color:#fff}
 .mlink span.d{display:block;font-size:13.5px;line-height:1.45;color:#dbe3ff}
 .mlink .go{float:right;margin-left:8px;color:var(--euy);transition:transform .25s}
 .mlink:hover .go{transform:translate(3px,-3px)}
-.masnote{position:relative;margin-top:8px;font-size:12.5px;color:#b9c6f2}
+.masnote{position:relative;margin:-4px 0 0;font-size:12.5px;color:#b9c6f2}
 @media(max-width:1100px){.masg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.masg{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.mas::before{animation:none}}
+/* ---------- Gracias: capítulo 36 ---------- */
+.masg{grid-template-areas:"acc eco dat eua" "acc eco ty ty";grid-template-rows:auto 1fr}
+.masc.g-acc{grid-area:acc}.masc.g-eco{grid-area:eco}.masc.g-dat{grid-area:dat}.masc.g-eua{grid-area:eua}
+.ty{grid-area:ty;align-self:start;position:relative;margin-top:6px;background:#f7f3e8;color:#1b1d24;border-radius:6px;padding:18px 22px 20px;box-shadow:0 1px 0 #fff inset,0 26px 50px rgba(0,8,40,.45);display:grid;grid-template-columns:230px minmax(0,1fr);gap:8px 22px;align-items:center;transform:rotate(-.6deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.ty:hover{transform:rotate(0)}
+.ty::before{content:"";position:absolute;inset:7px;border:1px solid rgba(0,51,153,.22);border-radius:3px;pointer-events:none}
+.ty .hd{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;font:600 11px/1.3 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5d6270;border-bottom:1px solid rgba(0,51,153,.18);padding-bottom:9px}
+.ty .hd b{color:#003399;white-space:nowrap}
+.tring{position:relative;width:230px;aspect-ratio:1;margin-bottom:10px}
+.tring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tring .cd{font:700 10.5px Inter,sans-serif;fill:#8a8f9c;text-anchor:middle;dominant-baseline:central;letter-spacing:.04em;transition:fill .35s;cursor:default}
+.tring .cd.on{fill:#003399}
+.tring .cd.sq{fill:#E41E20}
+.tring .dot{fill:#FFCC00;opacity:0;transition:opacity .35s}
+.tring .dot.on{opacity:1}
+.tring .slot{fill:none;stroke:#E41E20;stroke-width:1.4;stroke-dasharray:2.5 2.5;transform-box:fill-box;transform-origin:center;animation:slotP 2.4s ease-in-out infinite}
+@keyframes slotP{50%{transform:scale(1.25);opacity:.45}}
+.tword{position:absolute;inset:22%;display:grid;place-content:center;text-align:center}
+.tword b{display:block;font:800 30px/1.02 Archivo,sans-serif;font-stretch:80%;letter-spacing:-.02em;color:#003399;transition:opacity .35s,transform .35s}
+.tword b.sq{color:#E41E20}
+.tword small{display:block;margin-top:5px;font:500 11.5px Inter,sans-serif;color:#6b7080;transition:opacity .35s}
+.tword.out b,.tword.out small{opacity:0;transform:translateY(5px)}
+.ty .tx{min-width:0}
+.ty .k{font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#E41E20;margin:0 0 6px}
+.ty h3{font:800 clamp(24px,2.2vw,30px)/1.05 Archivo,sans-serif;font-stretch:85%;letter-spacing:-.02em;color:#141414;margin:0 0 10px}
+.ty p{font-size:14.5px;line-height:1.5;margin:0 0 12px;color:#2b2e37}
+.ty p i{font-style:normal;font-weight:700;color:#E41E20}
+.ty .ft{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ty .sig{font:italic 600 16px Archivo,sans-serif;color:#003399}
+.ty .up{all:unset;cursor:pointer;font:600 13px Inter,sans-serif;color:#fff;background:#003399;border-radius:99px;padding:7px 14px;transition:background .2s}
+.ty .up:hover,.ty .up:focus-visible{background:#E41E20}
+.stamp{position:absolute;right:-6px;bottom:-14px;white-space:nowrap;transform:rotate(-11deg);border:2px solid #c8171a;color:#c8171a;border-radius:7px;padding:4px 8px 3px;text-align:center;font:800 11px/1.1 Archivo,sans-serif;font-stretch:80%;letter-spacing:.06em;text-transform:uppercase;opacity:.82;mix-blend-mode:multiply;pointer-events:none;box-shadow:inset 0 0 0 2px rgba(200,23,26,.15)}
+.stamp small{display:block;font:600 9px Inter,sans-serif;letter-spacing:.02em;text-transform:none;margin-top:2px}
+.ty.in .stamp{animation:stampIn .55s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes stampIn{from{transform:rotate(-11deg) scale(2.2);opacity:0}to{transform:rotate(-11deg) scale(1);opacity:.82}}
+@media(max-width:1100px){.masg{grid-template-areas:"acc eco" "dat eua" "ty ty";grid-template-rows:auto}.ty{max-width:760px;justify-self:center;width:100%}}
+@media(max-width:600px){.masg{grid-template-areas:"acc" "eco" "dat" "eua" "ty"}.ty{grid-template-columns:minmax(0,1fr);justify-items:center;padding:16px 16px 18px;transform:none}.ty .tx{text-align:left;width:100%}.stamp{right:-14px;bottom:-12px}}
+@media(prefers-reduced-motion:reduce){.tring .slot{animation:none}.ty.in .stamp{animation:none}.ty{transform:none}}
+
 /* timeline backs */
 .fhint.glass{background:linear-gradient(140deg,rgba(255,255,255,.18),rgba(255,255,255,.04)),var(--glass-tint)}
 .ri figure .bk.glass{background:linear-gradient(140deg,rgba(255,255,255,.14),rgba(255,255,255,.02)),rgba(12,14,20,.55);border-left:4px solid var(--euy)}
@@ -828,8 +867,8 @@ footer b{color:#fff}
 <section class="band mas" id="mas"><div class="in">
   <h2 id="masH"></h2>
   <p class="lede" id="masL"></p>
-  <div class="masg" id="masg"></div>
   <p class="masnote" id="masN"></p>
+  <div class="masg" id="masg"></div>
 </div></section>
 
 <footer><div class="in" data-t="foot"></div></footer>
@@ -1223,10 +1262,55 @@ const MASI = {acc:'★',eco:'€',dat:'∑',eua:'⚖'};
 function renderMas(){
   const T = MAST[L] || MAST.es, esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   $('masH').textContent = T.H; $('masL').textContent = T.L; $('masN').textContent = T.N;
-  $('masg').innerHTML = Object.keys(T.g).map(g => `<div class="masc"><h3><i aria-hidden="true">${MASI[g]}</i>${T.g[g]}</h3>` +
+  $('masg').innerHTML = Object.keys(T.g).map(g => `<div class="masc g-${g}"><h3><i aria-hidden="true">${MASI[g]}</i>${T.g[g]}</h3>` +
     MASL.filter(x => x[0] === g).map(([, kind, org, url, k]) => { const u = url === 'CL' ? `https://www.consilium.europa.eu/${L}/policies/albania/` : url;
-      return `<a class="mlink glass" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><span class="src">${esc(T.org[org])}<b>${kind}${kind==='PDF'?' · EN':''}</b></span><strong><span class="go" aria-hidden="true">↗</span>${esc(T.k[k][0])}</strong><span class="d">${esc(T.k[k][1])}</span></a>`; }).join('') + `</div>`).join('');
+      return `<a class="mlink glass" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><span class="src">${esc(T.org[org])}<b>${kind}${kind==='PDF'?' · EN':''}</b></span><strong><span class="go" aria-hidden="true">↗</span>${esc(T.k[k][0])}</strong><span class="d">${esc(T.k[k][1])}</span></a>`; }).join('') + `</div>`).join('') + `<article class="ty" id="ty"></article>`;
+  renderTy(); tyObs();
   window.lensScan && setTimeout(window.lensScan, 0);
+}
+
+
+/* ---------- Gracias: 24 official EU languages + Albanian ---------- */
+const TYW = [['bg','Благодаря','български'],['cs','Děkuji','čeština'],['da','Tak','dansk'],['de','Danke','Deutsch'],['el','Ευχαριστώ','ελληνικά'],['en','Thank you','English'],['es','Gracias','español'],['et','Aitäh','eesti'],['fi','Kiitos','suomi'],['fr','Merci','français'],['ga','Go raibh maith agat','Gaeilge'],['hr','Hvala','hrvatski'],['hu','Köszönöm','magyar'],['it','Grazie','italiano'],['lt','Ačiū','lietuvių'],['lv','Paldies','latviešu'],['mt','Grazzi','Malti'],['nl','Dank je','Nederlands'],['pl','Dziękuję','polski'],['pt','Obrigado','português'],['ro','Mulțumesc','română'],['sk','Ďakujem','slovenčina'],['sl','Hvala','slovenščina'],['sv','Tack','svenska'],['sq','Faleminderit','shqip']];
+const TYT = {
+ es:{k:'Capítulo 36 · fuera del acervo',h:'Gracias por llegar hasta aquí.',p:'El acervo tiene 35 capítulos; este no está en ninguno. La UE da las gracias en 24 lenguas oficiales y Albania aspira a traer la número 25: <i>faleminderit</i>.',s:'Cerrado provisionalmente',sig:'Ernesto y Sasha',up:'Volver al principio ↑',a:'Gracias en las 24 lenguas oficiales de la UE y en albanés'},
+ en:{k:'Chapter 36 · outside the acquis',h:'Thank you for coming this far.',p:'The acquis has 35 chapters; this one is in none of them. The EU says thank you in 24 official languages, and Albania hopes to bring the 25th: <i>faleminderit</i>.',s:'Provisionally closed',sig:'Ernesto and Sasha',up:'Back to the start ↑',a:'Thank you in the 24 official EU languages and in Albanian'},
+ fr:{k:'Chapitre 36 · hors acquis',h:'Merci d’être allés jusqu’ici.',p:'L’acquis compte 35 chapitres ; celui-ci n’entre dans aucun. L’UE dit merci en 24 langues officielles, et l’Albanie espère apporter la 25<sup>e</sup> : <i>faleminderit</i>.',s:'Clos provisoirement',sig:'Ernesto et Sasha',up:'Retour au début ↑',a:'Merci dans les 24 langues officielles de l’UE et en albanais'},
+ ro:{k:'Capitolul 36 · în afara acquis-ului',h:'Vă mulțumim că ați ajuns până aici.',p:'Acquis-ul are 35 de capitole; acesta nu se află în niciunul. UE spune mulțumesc în 24 de limbi oficiale, iar Albania speră să aducă a 25-a: <i>faleminderit</i>.',s:'Închis provizoriu',sig:'Ernesto și Sasha',up:'Înapoi la început ↑',a:'Mulțumesc în cele 24 de limbi oficiale ale UE și în albaneză'},
+ it:{k:'Capitolo 36 · fuori dall’acquis',h:'Grazie per essere arrivati fin qui.',p:'L’acquis ha 35 capitoli; questo non rientra in nessuno. L’UE dice grazie in 24 lingue ufficiali e l’Albania spera di portare la 25ª: <i>faleminderit</i>.',s:'Chiuso provvisoriamente',sig:'Ernesto e Sasha',up:'Torna all’inizio ↑',a:'Grazie nelle 24 lingue ufficiali dell’UE e in albanese'}};
+function tyObs(){ const el = $('ty'); if (!el || !('IntersectionObserver' in window)) { tyVis = true; tyLoop(); return; }
+  new IntersectionObserver(es => es.forEach(e => { tyVis = e.isIntersecting; if (tyVis) el.classList.add('in'); tyLoop(); }), {threshold:.35}).observe(el); }
+let tyTimer = 0, tyIdx = 0, tyVis = false, tyHold = false;
+function tyShow(i){
+  const w = $('tyW'); if (!w) return; const [c,word,name] = TYW[i];
+  w.classList.add('out');
+  setTimeout(() => { const b = w.querySelector('b'); b.textContent = word; b.className = c === 'sq' ? 'sq' : '';
+    b.style.fontSize = Math.min(30, Math.round(250 / Math.max(6, word.length * .62))) + 'px';
+    w.querySelector('small').textContent = name; w.classList.remove('out'); }, reduce ? 0 : 260);
+  document.querySelectorAll('#tyR .cd').forEach((e,j) => e.classList.toggle('on', j === i));
+  document.querySelectorAll('#tyR .dot').forEach((e,j) => e.classList.toggle('on', j === i && c !== 'sq'));
+}
+function tyLoop(){ clearInterval(tyTimer); if (reduce || !tyVis) return;
+  tyTimer = setInterval(() => { if (tyHold) return; tyIdx = (tyIdx + 1) % TYW.length; tyShow(tyIdx); }, 1700); }
+function renderTy(){
+  const T = TYT[L] || TYT.es, n = TYW.length, R = 100, C = 115;
+  const date = new Intl.DateTimeFormat(L, {day:'numeric', month:'long', year:'numeric'}).format(new Date());
+  const ring = TYW.map(([c],i) => { const a = -Math.PI/2 + i * 2*Math.PI/n + (2*Math.PI/n), q = c === 'sq' ? -Math.PI/2 : a;
+    const x = (C + R*Math.cos(q)).toFixed(1), y = (C + R*Math.sin(q)).toFixed(1), dx = (C + (R-15)*Math.cos(q)).toFixed(1), dy = (C + (R-15)*Math.sin(q)).toFixed(1);
+    return (c === 'sq' ? `<circle class="slot" cx="${x}" cy="${y}" r="13"/>` : `<circle class="dot" cx="${dx}" cy="${dy}" r="2.6"/>`) +
+      `<text class="cd${c==='sq'?' sq':''}" x="${x}" y="${y}" data-i="${i}">${c.toUpperCase()}</text>`; }).join('');
+  const el = $('ty'); if (!el) return;
+  el.innerHTML = `<div class="hd"><span>Salamanca, ${date}</span><b>CONF-AL 36/26</b></div>
+   <div class="tring" id="tyR" role="img" aria-label="${T.a}"><svg viewBox="0 0 230 230" aria-hidden="true">
+    <circle cx="115" cy="115" r="100" fill="none" stroke="rgba(0,51,153,.12)" stroke-width="22"/>${ring}</svg>
+    <div class="tword" id="tyW" aria-live="off"><b></b><small></small></div><div class="stamp" aria-hidden="true">${T.s}<small>${date}</small></div></div>
+   <div class="tx"><p class="k">${T.k}</p><h3>${T.h}</h3><p>${T.p}</p>
+    <div class="ft"><span class="sig">— ${T.sig}</span><button class="up" type="button" id="tyUp">${T.up}</button></div></div>`;
+  tyIdx = reduce ? n - 1 : Math.max(0, TYW.findIndex(w => w[0] === L)); tyShow(tyIdx);
+  el.querySelectorAll('.cd').forEach(t => { t.addEventListener('pointerenter', () => { tyHold = true; tyIdx = +t.dataset.i; tyShow(tyIdx); });
+    t.addEventListener('pointerleave', () => { tyHold = false; }); });
+  $('tyUp').onclick = () => scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'});
+  tyLoop();
 }
 
 /* indicators with count-up */
