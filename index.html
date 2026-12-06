@@ -219,6 +219,37 @@ button:active{transform:scale(.95)}
 .lbl3.cty3.nth::after{display:none}
 .leg3 .csrc{font-size:12px;line-height:1.45;color:#aeb8c7;margin-top:10px}
 .leg3 .csrc a{color:#d6e2ff}
+/* maqueta de Tirana: panel de hora/año y aviso */
+.cityui{position:absolute;right:76px;bottom:14px;z-index:4;width:min(380px,calc(100% - 96px));padding:10px 12px 8px;border-radius:16px;background:rgba(12,16,24,.74);border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 30px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);color:#eef1f6;font:500 13px/1.2 Inter,sans-serif;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .45s,transform .45s}
+.cityui.on{opacity:1;transform:none;pointer-events:auto}
+.cu-r{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.cu-seg{display:flex;background:rgba(255,255,255,.08);border-radius:99px;padding:2px;flex:none}
+.cu-seg button,.cu-play{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:99px;color:#dfe5ee;font:600 12px Inter,sans-serif;transition:background .2s,color .2s}
+.cu-seg button:hover,.cu-seg button:focus-visible{background:rgba(255,255,255,.16);color:#fff}
+.cu-seg svg,.cu-play svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.cu-night svg{fill:currentColor;stroke:none}
+.cu-play{width:30px;height:30px;padding:0;justify-content:center;background:#E41E20;color:#fff;flex:none}
+.cu-play svg{fill:currentColor;stroke:none}
+.cu-play.on{background:#FFCC00;color:#111}
+.cu-play:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.cu-l{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.cu-t{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#aab4c4;flex:none}
+.cu-l input{flex:1;min-width:0;accent-color:#FFCC00;height:18px}
+.cityui output{font:700 14px Archivo,sans-serif;font-variant-numeric:tabular-nums;min-width:44px;text-align:right;color:#fff}
+.cu-n{margin:0;font-size:11px;color:#97a2b3}
+.cityhint{position:absolute;left:50%;top:44%;z-index:5;transform:translate(-50%,-50%) scale(.92);display:flex;align-items:center;gap:14px;max-width:min(440px,86%);padding:14px 18px;border-radius:18px;background:rgba(10,14,22,.8);border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 50px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;opacity:0;pointer-events:none;transition:opacity .5s,transform .5s}
+.cityhint.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.cityhint svg{width:46px;height:46px;flex:none;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cityhint .hw{stroke:#FFCC00}
+.cityhint .ha{stroke:#FFCC00;animation:hArr 1.6s ease-in-out infinite}
+.cityhint .hm,.cityhint .hh{animation:hMove 1.6s ease-in-out infinite}
+@keyframes hMove{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+@keyframes hArr{0%,100%{opacity:.35}50%{opacity:1}}
+.cityhint b{display:block;font:700 15px/1.25 Archivo,sans-serif;margin-bottom:3px}
+.cityhint span{display:block;font-size:12.5px;line-height:1.4;color:#c9d2df}
+@media(min-width:861px){.cityhint{left:calc(50% + min(205px,19vw));max-width:min(400px,calc(50% - 40px))}}
+@media(max-width:860px){.cityhint{left:12px;right:12px;max-width:none;top:40%;transform:translateY(-50%) scale(.94)}.cityhint.show{transform:translateY(-50%) scale(1)}.cityui{right:64px;left:10px;width:auto;bottom:10px;padding:8px 10px 6px}.cu-seg button span{display:none}.cu-n{display:none}}
+@media(prefers-reduced-motion:reduce){.cityhint .ha,.cityhint .hm,.cityhint .hh{animation:none}}
 .tip3{position:absolute;pointer-events:none;background:#121a28;-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);border:1px solid #33415a;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5;width:230px;opacity:0;color:#f3f1ea;z-index:2}
 .tip3 h4{margin:0 0 4px;font-size:15px}
 .tip3 .m{color:#a3aab6}
@@ -2104,7 +2135,7 @@ es:{btn:['1 · Territorio','2 · Renta','3 · Peso y sectores','4 · Agricultura
   ['05 · Dos Albanias','Peso de la agricultura en el VAB de cada prefectura','Del 2 % en Tiranë a más del 40 % en Berat, Fier y Dibër. Un centro metropolitano y terciario frente a una periferia con fuerte base agraria.'],
   ['06 · El paro','Desempleo por prefectura, media 2024-2025','Altura y color: tasa de paro. El anillo blanco marca la media del país (8,4 %). Lezhë (17,8 %), Elbasan (14,9 %) y Dibër (12,1 %) lo superan con creces; Gjirokastër (3,2 %), Fier (4,3 %) y Berat (4,9 %) quedan muy por debajo. Este mapa no coincide con el de la renta.'],
   ['07 · Un país que se vacía','Variación de la población, 2012-2023','El terreno se vuelve transparente: las columnas rojas se hunden donde se pierde población; solo crecen Tiranë (+18,5 %) y Durrës (+6,6 %). Gjirokastër (−29,9 %), Dibër (−24,5 %) y Berat (−24,1 %) pierden casi un cuarto de sus habitantes o más.'],
-  ['08 · Dónde vive la gente','Población frente a PIB por prefectura','Azul: % de la población (2025). Rojo: % del PIB (2023). Tiranë reúne el 32,2 % de los habitantes y genera el 43,9 % del PIB; el eje Tirana-Durrës concentra el 41,6 % de la población en el 8,4 % del territorio.'],['09 · La capital, de cerca','Tirana, edificio a edificio','Una maqueta del centro: 1,4 × 1,5 km alrededor de la plaza Skanderbeg, con los 1.308 edificios que recoge OpenStreetMap a su altura. La prefectura de Tirana reúne el 32 % de la población y el 44 % del PIB del país, y el horizonte lo refleja: las torres de más de 100 metros son de los últimos años y varias siguen en obra.']],cCat:['Viviendas y otros','Comercio, oficinas y hoteles','Instituciones, cultura y educación','Lugares de culto','Torres de más de 60 m'],cHint:'Pasa el ratón o toca un edificio para ver su ficha; acércate con + para ver las plantas.',cSrc:'Edificios, calles y árboles: OpenStreetMap (ODbL), septiembre de 2026; foto aérea: Esri, Maxar, Earthstar Geographics. Sin altura registrada, se estima por tipo de edificio; los colores de las fachadas son ilustrativos.',cUn:'Edificio sin nombre',cCons:'en construcción',tH:'Altura',tEst:'estimada',tLv:'Plantas',lm:{sq:'Plaza Skanderbeg',pyr:'Pirámide de Tirana',eth:'Mezquita de Et’hem Bey',clk:'Torre del Reloj',opera:'Palacio de la Cultura',dt1:'Downtown One',alb:'Alban Tower',ic:'InterContinental (en obra)',gm:'Gran Mezquita',cat:'Catedral ortodoxa',mar:'Torre Marriott',st:'Estadio Air Albania',pm:'Sede del Gobierno'}},
+  ['08 · Dónde vive la gente','Población frente a PIB por prefectura','Azul: % de la población (2025). Rojo: % del PIB (2023). Tiranë reúne el 32,2 % de los habitantes y genera el 43,9 % del PIB; el eje Tirana-Durrës concentra el 41,6 % de la población en el 8,4 % del territorio.'],['09 · La capital, de cerca','Tirana, edificio a edificio','Una maqueta del centro: 1,4 × 1,5 km alrededor de la plaza Skanderbeg, con los 1.308 edificios que recoge OpenStreetMap a su altura. La prefectura de Tirana reúne el 32 % de la población y el 44 % del PIB del país, y el horizonte lo refleja: las torres de más de 100 metros son de los últimos años y varias siguen en obra.']],cCat:['Viviendas y otros','Comercio, oficinas y hoteles','Instituciones, cultura y educación','Lugares de culto','Torres de más de 60 m'],cHint:'Pasa el ratón o toca un edificio para ver su ficha; acércate con + para ver las plantas.',cSrc:'Edificios, calles y árboles: OpenStreetMap (ODbL), septiembre de 2026; foto aérea: Esri, Maxar, Earthstar Geographics. Sin altura registrada, se estima por tipo de edificio; los colores de las fachadas son ilustrativos.',cUn:'Edificio sin nombre',cCons:'en construcción',tH:'Altura',tEst:'estimada',tLv:'Plantas',lm:{sq:'Plaza Skanderbeg',pyr:'Pirámide de Tirana',eth:'Mezquita de Et’hem Bey',clk:'Torre del Reloj',opera:'Palacio de la Cultura',dt1:'Downtown One',alb:'Alban Tower',ic:'InterContinental',gm:'Gran Mezquita',cat:'Catedral ortodoxa',mar:'Torre Marriott',st:'Estadio Air Albania',pm:'Sede del Gobierno'},cuDay:'Día',cuNight:'Noche',cuHour:'Hora',cuYear:'Año',cuPlay:'Reproducir el crecimiento de la ciudad',cuNote:'Año: solo las torres principales tienen fecha de construcción.',hintM1:'Arrastra con el ratón para girar la maqueta',hintM2:'Clic derecho para desplazarte · + y − para acercarte · pasa por encima de un edificio para ver su ficha',hintT1:'Desliza con un dedo para girar la maqueta',hintT2:'Dos dedos para desplazarte · + y − para acercarte · toca un edificio para ver su ficha',cYr:'Año'},
 en:{btn:['1 · Land','2 · Income','3 · Share & sectors','4 · Agriculture'],load:'Load the 3D model',loading:'Loading 3D engine…',fail:'Could not load. Try again',err:'3D failed to start. Try again',zin:'Zoom in',zout:'Zoom out',
  places:['Montenegro','Kosovo','North Macedonia','Greece','Italy','Adriatic Sea','Ionian Sea'],
  sec:['Agriculture, forestry and fishing','Industry and construction','Trade, transport and hospitality','Other services'],ab:['Agr.','Ind.','Trade/hosp.','Serv.'],
@@ -2115,7 +2146,7 @@ en:{btn:['1 · Land','2 · Income','3 · Share & sectors','4 · Agriculture'],lo
   ['05 · Two Albanias','Agriculture’s share of GVA in each prefecture','From 2% in Tiranë to over 40% in Berat, Fier and Dibër: a metropolitan, service-based centre against a periphery with a strong farming base.'],
   ['06 · Unemployment','Unemployment by prefecture, 2024-2025 average','Height and colour: unemployment rate. The white ring marks the national average (8.4%). Lezhë (17.8%), Elbasan (14.9%) and Dibër (12.1%) are well above it; Gjirokastër (3.2%), Fier (4.3%) and Berat (4.9%) are far below. This map does not match the income map.'],
   ['07 · A country emptying out','Population change, 2012-2023','The ground turns transparent: red columns sink where population is lost; only Tiranë (+18.5%) and Durrës (+6.6%) grow. Gjirokastër (−29.9%), Dibër (−24.5%) and Berat (−24.1%) lose a quarter of their inhabitants or more.'],
-  ['08 · Where people live','Population versus GDP by prefecture','Blue: % of the population (2025). Red: % of GDP (2023). Tiranë has 32.2% of the inhabitants and produces 43.9% of GDP; the Tirana-Durrës axis holds 41.6% of the population on 8.4% of the land.'],['09 · The capital, up close','Tirana, building by building','A scale model of the centre: 1.4 × 1.5 km around Skanderbeg Square, with the 1,308 buildings mapped in OpenStreetMap at their height. Tirana prefecture holds 32% of the population and 44% of the country’s GDP, and the skyline shows it: the towers above 100 metres are all recent, and several are still being built.']],cCat:['Housing and other','Shops, offices and hotels','Institutions, culture and education','Places of worship','Towers above 60 m'],cHint:'Hover over or tap a building to see its details; zoom in with + to see the floors.',cSrc:'Buildings, streets and trees: OpenStreetMap (ODbL), September 2026; aerial photo: Esri, Maxar, Earthstar Geographics. Where no height is mapped, it is estimated from the building type; facade colours are illustrative.',cUn:'Unnamed building',cCons:'under construction',tH:'Height',tEst:'estimated',tLv:'Floors',lm:{sq:'Skanderbeg Square',pyr:'Pyramid of Tirana',eth:'Et’hem Bey Mosque',clk:'Clock Tower',opera:'Palace of Culture',dt1:'Downtown One',alb:'Alban Tower',ic:'InterContinental (under construction)',gm:'Great Mosque',cat:'Orthodox Cathedral',mar:'Marriott Tower',st:'Air Albania Stadium',pm:'Prime Minister’s Office'}},
+  ['08 · Where people live','Population versus GDP by prefecture','Blue: % of the population (2025). Red: % of GDP (2023). Tiranë has 32.2% of the inhabitants and produces 43.9% of GDP; the Tirana-Durrës axis holds 41.6% of the population on 8.4% of the land.'],['09 · The capital, up close','Tirana, building by building','A scale model of the centre: 1.4 × 1.5 km around Skanderbeg Square, with the 1,308 buildings mapped in OpenStreetMap at their height. Tirana prefecture holds 32% of the population and 44% of the country’s GDP, and the skyline shows it: the towers above 100 metres are all recent, and several are still being built.']],cCat:['Housing and other','Shops, offices and hotels','Institutions, culture and education','Places of worship','Towers above 60 m'],cHint:'Hover over or tap a building to see its details; zoom in with + to see the floors.',cSrc:'Buildings, streets and trees: OpenStreetMap (ODbL), September 2026; aerial photo: Esri, Maxar, Earthstar Geographics. Where no height is mapped, it is estimated from the building type; facade colours are illustrative.',cUn:'Unnamed building',cCons:'under construction',tH:'Height',tEst:'estimated',tLv:'Floors',lm:{sq:'Skanderbeg Square',pyr:'Pyramid of Tirana',eth:'Et’hem Bey Mosque',clk:'Clock Tower',opera:'Palace of Culture',dt1:'Downtown One',alb:'Alban Tower',ic:'InterContinental',gm:'Great Mosque',cat:'Orthodox Cathedral',mar:'Marriott Tower',st:'Air Albania Stadium',pm:'Prime Minister’s Office'},cuDay:'Day',cuNight:'Night',cuHour:'Time',cuYear:'Year',cuPlay:'Play the city’s growth',cuNote:'Year: only the main towers have a construction date.',hintM1:'Drag with the mouse to turn the model',hintM2:'Right-click to pan · + and − to zoom · hover over a building to see its details',hintT1:'Swipe with one finger to turn the model',hintT2:'Two fingers to pan · + and − to zoom · tap a building to see its details',cYr:'Year'},
 fr:{btn:['1 · Territoire','2 · Revenus','3 · Part et secteurs','4 · Agriculture'],load:'Charger le modèle 3D',loading:'Chargement du moteur 3D…',fail:'Échec du chargement. Réessayer',err:'Erreur au démarrage de la 3D. Réessayer',zin:'Zoomer',zout:'Dézoomer',
  places:['Monténégro','Kosovo','Macédoine du Nord','Grèce','Italie','Mer Adriatique','Mer Ionienne'],
  sec:['Agriculture, sylviculture et pêche','Industrie et construction','Commerce, transport et hôtellerie','Autres services'],ab:['Agr.','Ind.','Com./hôt.','Serv.'],
@@ -2126,7 +2157,7 @@ fr:{btn:['1 · Territoire','2 · Revenus','3 · Part et secteurs','4 · Agricult
   ['05 · Deux Albanie','Part de l’agriculture dans la VAB de chaque préfecture','De 2 % à Tiranë à plus de 40 % à Berat, Fier et Dibër : un centre métropolitain et tertiaire face à une périphérie fortement agricole.'],
   ['06 · Le chômage','Chômage par préfecture, moyenne 2024-2025','Hauteur et couleur : taux de chômage. L’anneau blanc marque la moyenne nationale (8,4 %). Lezhë (17,8 %), Elbasan (14,9 %) et Dibër (12,1 %) la dépassent largement ; Gjirokastër (3,2 %), Fier (4,3 %) et Berat (4,9 %) restent bien en dessous. Cette carte ne coïncide pas avec celle du revenu.'],
   ['07 · Un pays qui se vide','Variation de la population, 2012-2023','Le relief devient transparent : les colonnes rouges s’enfoncent là où la population diminue ; seules Tiranë (+18,5 %) et Durrës (+6,6 %) progressent. Gjirokastër (−29,9 %), Dibër (−24,5 %) et Berat (−24,1 %) perdent un quart de leurs habitants ou plus.'],
-  ['08 · Où vivent les gens','Population et PIB par préfecture','Bleu : % de la population (2025). Rouge : % du PIB (2023). Tiranë réunit 32,2 % des habitants et produit 43,9 % du PIB ; l’axe Tirana-Durrës concentre 41,6 % de la population sur 8,4 % du territoire.'],['09 · La capitale de près','Tirana, bâtiment par bâtiment','Une maquette du centre : 1,4 × 1,5 km autour de la place Skanderbeg, avec les 1 308 bâtiments recensés par OpenStreetMap à leur hauteur. La préfecture de Tirana concentre 32 % de la population et 44 % du PIB du pays, et sa silhouette le montre : les tours de plus de 100 mètres sont toutes récentes et plusieurs sont encore en chantier.']],cCat:['Logements et autres','Commerces, bureaux et hôtels','Institutions, culture et enseignement','Lieux de culte','Tours de plus de 60 m'],cHint:'Survolez ou touchez un bâtiment pour voir sa fiche ; zoomez avec + pour voir les étages.',cSrc:'Bâtiments, rues et arbres : OpenStreetMap (ODbL), septembre 2026 ; photo aérienne : Esri, Maxar, Earthstar Geographics. Sans hauteur renseignée, elle est estimée selon le type de bâtiment ; les couleurs des façades sont illustratives.',cUn:'Bâtiment sans nom',cCons:'en chantier',tH:'Hauteur',tEst:'estimée',tLv:'Étages',lm:{sq:'Place Skanderbeg',pyr:'Pyramide de Tirana',eth:'Mosquée Et’hem Bey',clk:'Tour de l’Horloge',opera:'Palais de la Culture',dt1:'Downtown One',alb:'Alban Tower',ic:'InterContinental (en chantier)',gm:'Grande Mosquée',cat:'Cathédrale orthodoxe',mar:'Tour Marriott',st:'Stade Air Albania',pm:'Siège du gouvernement'}},
+  ['08 · Où vivent les gens','Population et PIB par préfecture','Bleu : % de la population (2025). Rouge : % du PIB (2023). Tiranë réunit 32,2 % des habitants et produit 43,9 % du PIB ; l’axe Tirana-Durrës concentre 41,6 % de la population sur 8,4 % du territoire.'],['09 · La capitale de près','Tirana, bâtiment par bâtiment','Une maquette du centre : 1,4 × 1,5 km autour de la place Skanderbeg, avec les 1 308 bâtiments recensés par OpenStreetMap à leur hauteur. La préfecture de Tirana concentre 32 % de la population et 44 % du PIB du pays, et sa silhouette le montre : les tours de plus de 100 mètres sont toutes récentes et plusieurs sont encore en chantier.']],cCat:['Logements et autres','Commerces, bureaux et hôtels','Institutions, culture et enseignement','Lieux de culte','Tours de plus de 60 m'],cHint:'Survolez ou touchez un bâtiment pour voir sa fiche ; zoomez avec + pour voir les étages.',cSrc:'Bâtiments, rues et arbres : OpenStreetMap (ODbL), septembre 2026 ; photo aérienne : Esri, Maxar, Earthstar Geographics. Sans hauteur renseignée, elle est estimée selon le type de bâtiment ; les couleurs des façades sont illustratives.',cUn:'Bâtiment sans nom',cCons:'en chantier',tH:'Hauteur',tEst:'estimée',tLv:'Étages',lm:{sq:'Place Skanderbeg',pyr:'Pyramide de Tirana',eth:'Mosquée Et’hem Bey',clk:'Tour de l’Horloge',opera:'Palais de la Culture',dt1:'Downtown One',alb:'Alban Tower',ic:'InterContinental',gm:'Grande Mosquée',cat:'Cathédrale orthodoxe',mar:'Tour Marriott',st:'Stade Air Albania',pm:'Siège du gouvernement'},cuDay:'Jour',cuNight:'Nuit',cuHour:'Heure',cuYear:'Année',cuPlay:'Lancer la croissance de la ville',cuNote:'Année : seules les principales tours ont une date de construction.',hintM1:'Faites glisser avec la souris pour tourner la maquette',hintM2:'Clic droit pour vous déplacer · + et − pour zoomer · survolez un bâtiment pour voir sa fiche',hintT1:'Glissez d’un doigt pour tourner la maquette',hintT2:'Deux doigts pour vous déplacer · + et − pour zoomer · touchez un bâtiment pour voir sa fiche',cYr:'Année'},
 ro:{btn:['1 · Teritoriu','2 · Venituri','3 · Pondere și sectoare','4 · Agricultură'],load:'Încarcă modelul 3D',loading:'Se încarcă motorul 3D…',fail:'Nu s-a putut încărca. Încearcă din nou',err:'Eroare la pornirea 3D. Încearcă din nou',zin:'Apropie',zout:'Depărtează',
  places:['Muntenegru','Kosovo','Macedonia de Nord','Grecia','Italia','Marea Adriatică','Marea Ionică'],
  sec:['Agricultură, silvicultură și pescuit','Industrie și construcții','Comerț, transport și ospitalitate','Alte servicii'],ab:['Agr.','Ind.','Com./osp.','Serv.'],
@@ -2137,7 +2168,7 @@ ro:{btn:['1 · Teritoriu','2 · Venituri','3 · Pondere și sectoare','4 · Agri
   ['05 · Două Albanii','Ponderea agriculturii în VAB-ul fiecărei prefecturi','De la 2 % în Tiranë la peste 40 % în Berat, Fier și Dibër: un centru metropolitan, axat pe servicii, față de o periferie cu o puternică bază agricolă.'],
   ['06 · Șomajul','Șomajul pe prefecturi, media 2024-2025','Înălțime și culoare: rata șomajului. Inelul alb marchează media națională (8,4 %). Lezhë (17,8 %), Elbasan (14,9 %) și Dibër (12,1 %) o depășesc cu mult; Gjirokastër (3,2 %), Fier (4,3 %) și Berat (4,9 %) rămân mult sub ea. Această hartă nu coincide cu cea a veniturilor.'],
   ['07 · O țară care se golește','Variația populației, 2012-2023','Relieful devine transparent: coloanele roșii coboară acolo unde populația scade; cresc doar Tiranë (+18,5 %) și Durrës (+6,6 %). Gjirokastër (−29,9 %), Dibër (−24,5 %) și Berat (−24,1 %) pierd un sfert din locuitori sau mai mult.'],
-  ['08 · Unde trăiesc oamenii','Populație și PIB pe prefecturi','Albastru: % din populație (2025). Roșu: % din PIB (2023). Tiranë are 32,2 % din locuitori și produce 43,9 % din PIB; axa Tirana-Durrës concentrează 41,6 % din populație pe 8,4 % din teritoriu.'],['09 · Capitala, de aproape','Tirana, clădire cu clădire','O machetă a centrului: 1,4 × 1,5 km în jurul pieței Skanderbeg, cu cele 1.308 clădiri cartografiate în OpenStreetMap, la înălțimea lor. Prefectura Tirana concentrează 32 % din populație și 44 % din PIB-ul țării, iar orizontul o arată: turnurile de peste 100 de metri sunt toate recente, iar mai multe sunt încă în construcție.']],cCat:['Locuințe și altele','Comerț, birouri și hoteluri','Instituții, cultură și educație','Lăcașuri de cult','Turnuri de peste 60 m'],cHint:'Treci cu mouse-ul sau atinge o clădire ca să-i vezi fișa; apropie-te cu + ca să vezi etajele.',cSrc:'Clădiri, străzi și copaci: OpenStreetMap (ODbL), septembrie 2026; fotografie aeriană: Esri, Maxar, Earthstar Geographics. Unde înălțimea nu e cartografiată, e estimată după tipul clădirii; culorile fațadelor sunt ilustrative.',cUn:'Clădire fără nume',cCons:'în construcție',tH:'Înălțime',tEst:'estimată',tLv:'Etaje',lm:{sq:'Piața Skanderbeg',pyr:'Piramida din Tirana',eth:'Moscheea Et’hem Bey',clk:'Turnul cu Ceas',opera:'Palatul Culturii',dt1:'Downtown One',alb:'Alban Tower',ic:'InterContinental (în construcție)',gm:'Marea Moschee',cat:'Catedrala ortodoxă',mar:'Turnul Marriott',st:'Stadionul Air Albania',pm:'Sediul Guvernului'}},
+  ['08 · Unde trăiesc oamenii','Populație și PIB pe prefecturi','Albastru: % din populație (2025). Roșu: % din PIB (2023). Tiranë are 32,2 % din locuitori și produce 43,9 % din PIB; axa Tirana-Durrës concentrează 41,6 % din populație pe 8,4 % din teritoriu.'],['09 · Capitala, de aproape','Tirana, clădire cu clădire','O machetă a centrului: 1,4 × 1,5 km în jurul pieței Skanderbeg, cu cele 1.308 clădiri cartografiate în OpenStreetMap, la înălțimea lor. Prefectura Tirana concentrează 32 % din populație și 44 % din PIB-ul țării, iar orizontul o arată: turnurile de peste 100 de metri sunt toate recente, iar mai multe sunt încă în construcție.']],cCat:['Locuințe și altele','Comerț, birouri și hoteluri','Instituții, cultură și educație','Lăcașuri de cult','Turnuri de peste 60 m'],cHint:'Treci cu mouse-ul sau atinge o clădire ca să-i vezi fișa; apropie-te cu + ca să vezi etajele.',cSrc:'Clădiri, străzi și copaci: OpenStreetMap (ODbL), septembrie 2026; fotografie aeriană: Esri, Maxar, Earthstar Geographics. Unde înălțimea nu e cartografiată, e estimată după tipul clădirii; culorile fațadelor sunt ilustrative.',cUn:'Clădire fără nume',cCons:'în construcție',tH:'Înălțime',tEst:'estimată',tLv:'Etaje',lm:{sq:'Piața Skanderbeg',pyr:'Piramida din Tirana',eth:'Moscheea Et’hem Bey',clk:'Turnul cu Ceas',opera:'Palatul Culturii',dt1:'Downtown One',alb:'Alban Tower',ic:'InterContinental',gm:'Marea Moschee',cat:'Catedrala ortodoxă',mar:'Turnul Marriott',st:'Stadionul Air Albania',pm:'Sediul Guvernului'},cuDay:'Zi',cuNight:'Noapte',cuHour:'Ora',cuYear:'Anul',cuPlay:'Pornește creșterea orașului',cuNote:'Anul: doar turnurile principale au data construcției.',hintM1:'Trage cu mouse-ul ca să rotești macheta',hintM2:'Clic dreapta pentru deplasare · + și − pentru zoom · treci peste o clădire ca să-i vezi fișa',hintT1:'Glisează cu un deget ca să rotești macheta',hintT2:'Două degete pentru deplasare · + și − pentru zoom · atinge o clădire ca să-i vezi fișa',cYr:'Anul'},
 it:{btn:['1 · Territorio','2 · Reddito','3 · Peso e settori','4 · Agricoltura'],load:'Carica il modello 3D',loading:'Caricamento del motore 3D…',fail:'Impossibile caricare. Riprova',err:'Il 3D non si è avviato. Riprova',zin:'Ingrandisci',zout:'Riduci',
  places:['Montenegro','Kosovo','Macedonia del Nord','Grecia','Italia','Mare Adriatico','Mar Ionio'],
  sec:['Agricoltura, silvicoltura e pesca','Industria e costruzioni','Commercio, trasporti e ospitalità','Altri servizi'],ab:['Agr.','Ind.','Comm./osp.','Serv.'],
@@ -2148,7 +2179,7 @@ it:{btn:['1 · Territorio','2 · Reddito','3 · Peso e settori','4 · Agricoltur
   ['05 · Due Albanie','Peso dell’agricoltura sul VAL di ogni prefettura','Dal 2 % di Tirana a oltre il 40 % di Berat, Fier e Dibër: un centro metropolitano e terziario contro una periferia con una forte base agricola.'],
   ['06 · La disoccupazione','Disoccupazione per prefettura, media 2024-2025','Altezza e colore: tasso di disoccupazione. L’anello bianco indica la media nazionale (8,4 %). Lezhë (17,8 %), Elbasan (14,9 %) e Dibër (12,1 %) la superano di molto; Gjirokastër (3,2 %), Fier (4,3 %) e Berat (4,9 %) restano molto al di sotto. Questa mappa non coincide con quella del reddito.'],
   ['07 · Un paese che si svuota','Variazione della popolazione, 2012-2023','Il rilievo diventa trasparente: le colonne rosse sprofondano dove la popolazione cala; crescono solo Tirana (+18,5 %) e Durazzo (+6,6 %). Gjirokastër (−29,9 %), Dibër (−24,5 %) e Berat (−24,1 %) perdono un quarto degli abitanti o più.'],
-  ['08 · Dove vive la gente','Popolazione e PIL per prefettura','Blu: % della popolazione (2025). Rosso: % del PIL (2023). Tirana riunisce il 32,2 % degli abitanti e produce il 43,9 % del PIL; l’asse Tirana-Durazzo concentra il 41,6 % della popolazione sull’8,4 % del territorio.'],['09 · La capitale da vicino','Tirana, edificio per edificio','Un plastico del centro: 1,4 × 1,5 km intorno a piazza Skanderbeg, con i 1.308 edifici mappati in OpenStreetMap alla loro altezza. La prefettura di Tirana concentra il 32 % della popolazione e il 44 % del PIL del paese, e lo skyline lo racconta: le torri oltre i 100 metri sono tutte recenti e diverse sono ancora in costruzione.']],cCat:['Abitazioni e altro','Negozi, uffici e hotel','Istituzioni, cultura e istruzione','Luoghi di culto','Torri oltre i 60 m'],cHint:'Passa il mouse o tocca un edificio per vederne la scheda; avvicinati con + per vedere i piani.',cSrc:'Edifici, strade e alberi: OpenStreetMap (ODbL), settembre 2026; foto aerea: Esri, Maxar, Earthstar Geographics. Dove l’altezza non è mappata, è stimata in base al tipo di edificio; i colori delle facciate sono illustrativi.',cUn:'Edificio senza nome',cCons:'in costruzione',tH:'Altezza',tEst:'stimata',tLv:'Piani',lm:{sq:'Piazza Skanderbeg',pyr:'Piramide di Tirana',eth:'Moschea di Et’hem Bey',clk:'Torre dell’Orologio',opera:'Palazzo della Cultura',dt1:'Downtown One',alb:'Alban Tower',ic:'InterContinental (in costruzione)',gm:'Grande Moschea',cat:'Cattedrale ortodossa',mar:'Torre Marriott',st:'Stadio Air Albania',pm:'Sede del Governo'}}
+  ['08 · Dove vive la gente','Popolazione e PIL per prefettura','Blu: % della popolazione (2025). Rosso: % del PIL (2023). Tirana riunisce il 32,2 % degli abitanti e produce il 43,9 % del PIL; l’asse Tirana-Durazzo concentra il 41,6 % della popolazione sull’8,4 % del territorio.'],['09 · La capitale da vicino','Tirana, edificio per edificio','Un plastico del centro: 1,4 × 1,5 km intorno a piazza Skanderbeg, con i 1.308 edifici mappati in OpenStreetMap alla loro altezza. La prefettura di Tirana concentra il 32 % della popolazione e il 44 % del PIL del paese, e lo skyline lo racconta: le torri oltre i 100 metri sono tutte recenti e diverse sono ancora in costruzione.']],cCat:['Abitazioni e altro','Negozi, uffici e hotel','Istituzioni, cultura e istruzione','Luoghi di culto','Torri oltre i 60 m'],cHint:'Passa il mouse o tocca un edificio per vederne la scheda; avvicinati con + per vedere i piani.',cSrc:'Edifici, strade e alberi: OpenStreetMap (ODbL), settembre 2026; foto aerea: Esri, Maxar, Earthstar Geographics. Dove l’altezza non è mappata, è stimata in base al tipo di edificio; i colori delle facciate sono illustrativi.',cUn:'Edificio senza nome',cCons:'in costruzione',tH:'Altezza',tEst:'stimata',tLv:'Piani',lm:{sq:'Piazza Skanderbeg',pyr:'Piramide di Tirana',eth:'Moschea di Et’hem Bey',clk:'Torre dell’Orologio',opera:'Palazzo della Cultura',dt1:'Downtown One',alb:'Alban Tower',ic:'InterContinental',gm:'Grande Moschea',cat:'Cattedrale ortodossa',mar:'Torre Marriott',st:'Stadio Air Albania',pm:'Sede del Governo'},cuDay:'Giorno',cuNight:'Notte',cuHour:'Ora',cuYear:'Anno',cuPlay:'Avvia la crescita della città',cuNote:'Anno: solo le torri principali hanno una data di costruzione.',hintM1:'Trascina con il mouse per ruotare il plastico',hintM2:'Clic destro per spostarti · + e − per lo zoom · passa sopra un edificio per vederne la scheda',hintT1:'Scorri con un dito per ruotare il plastico',hintT2:'Due dita per spostarti · + e − per lo zoom · tocca un edificio per vederne la scheda',cYr:'Anno'}
 };
 const LOC={es:'es-ES',en:'en-GB',fr:'fr-FR',ro:'ro-RO',it:'it-IT'};
 const lang=()=> (window.ALB&&TX[window.ALB.lang])?window.ALB.lang:'es';
@@ -2178,7 +2209,7 @@ const S=[
   leg:()=>`<div>${tx().lPop}</div><div class="ramp" style="background:linear-gradient(90deg,#5c0a10,#c0392b,#f2b8a8,#9cc7e4,#2c6e96)"></div><div class="rl"><span>−29,9</span><span>0</span><span>+18,5</span></div>`},
  {cam:[-26,15,8],tgt:[0,3.2,0],mode:'grey',bar:p=>p.popsh*.13,barC:p=>new THREE.Color(0x3a7fc1),bar2:p=>p.share*.13,stack:0,lab:p=>`<b>${p.n}</b><span style="color:#8fc4ff">${pc1(p.popsh)}</span> · <span style="color:#ff8a80">${pc1(p.share)}</span>`,
   leg:()=>`<div class="row"><i style="background:#3a7fc1"></i>${tx().lPopSh}</div><div class="row"><i style="background:#e0675f"></i>${tx().lGdpSh}</div>`},
- {city:1,cam:[-8.3,7.3,11.2],tgt:[0,0,0],mode:'relief',bar:null,stack:0,lab:p=>'',
+ {city:1,cam:[-5.1,4.7,7.0],tgt:[0,0,0],mode:'relief',bar:null,stack:0,lab:p=>'',
   leg:()=>{const t=tx();return ['linear-gradient(135deg,#e2a95c 0 25%,#7fb8a0 25% 50%,#d97c5c 50% 75%,#ab95c9 75%)','#c9d3de','#dcbf88','#e8cf8f','linear-gradient(160deg,#a9cbea,#5a82aa 60%)'].map((c,i)=>`<div class="row"><i style="background:${c}"></i>${t.cCat[i]}</div>`).join('')+`<div class="csrc">${t.cHint}<br>${t.cSrc} <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>`;}}
 ];
 let ramp=null, api=null, pending=0, curS=0, gateState='loading';
@@ -2254,7 +2285,7 @@ const clouds=Array.from({length:9},(_,i)=>{const m=new THREE.Sprite(new THREE.Sp
 const camera=new THREE.PerspectiveCamera(36,1,0.1,400);camera.position.set(6,40,30);
 const controls=new THREE.OrbitControls(camera,canvas);
 controls.enableDamping=true;controls.dampingFactor=.07;controls.maxPolarAngle=Math.PI*.46;controls.enableZoom=false;controls.enablePan=false;controls.target.set(.5,0,0);
-scene.add(new THREE.HemisphereLight(0xdfe8ff,0x23211c,.6));
+const hemi=new THREE.HemisphereLight(0xdfe8ff,0x23211c,.6);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xfff1dc,.95);sun.position.set(-18,24,12);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
 Object.assign(sun.shadow.camera,{left:-22,right:22,top:22,bottom:-22,near:1,far:90});sun.shadow.bias=-.0005;scene.add(sun);
 const rim=new THREE.DirectionalLight(0x7d98ff,.3);rim.position.set(20,10,-20);scene.add(rim);
@@ -2376,7 +2407,7 @@ function go(n){cur=n;const s=S[n];
     c.c20=c.c2;c.c21=s.bar2?s.bar2(p):0;c.r0=c.ring.material.opacity;c.r1=s.ring?.9:0;if(s.ring)c.ry=s.ring;});
   gh0=gh;gh1=s.ghost?.28:1;ght0=now;
   const f=fit();cityGo(s);
-  if(s.city){const q1=new THREE.Vector3(TCX,CITY_Y+.22,TCZ),fc=camera.aspect<.8?1.7:camera.aspect<1.2?1.35:1;camT={t0:now,d:2800,p0:camera.position.clone(),p1:q1.clone().add(new THREE.Vector3(...s.cam).multiplyScalar(fc)),q0:controls.target.clone(),q1};}
+  if(s.city){const q1=new THREE.Vector3(TCX+.15,CITY_Y+.12,TCZ-.55),fc=camera.aspect<.8?1.7:camera.aspect<1.2?1.35:1;camT={t0:now,d:2800,p0:camera.position.clone(),p1:q1.clone().add(new THREE.Vector3(...s.cam).multiplyScalar(fc)),q0:controls.target.clone(),q1};}
   else camT={t0:now,d:2400,p0:camera.position.clone(),p1:new THREE.Vector3(s.cam[0]*f,s.cam[1]*f,s.cam[2]*f),q0:controls.target.clone(),q1:new THREE.Vector3(...s.tgt)};
   controls.autoRotate=false;}
 function zoom(fac){camT=null;const t=controls.target,off=camera.position.clone().sub(t);const L=off.length()*fac,lim=S[cur].city?[3.2,30]:[12,80];if(L<lim[0]||L>lim[1])return;camera.position.copy(t.clone().add(off.setLength(L)));}
@@ -2398,10 +2429,10 @@ const lv=new THREE.Vector3();
 const CITY_STEP=8;
 /* ---------- 09 · Tirana: maqueta del centro (© OpenStreetMap contributors, ODbL; ortofoto Esri) ---------- */
 const CS=.005,CITY_Y=1.25,TIRLL=[19.8188,41.3275],TCX=px(TIRLL[0]),TCZ=pz(TIRLL[1]),TCY=Math.max(0,demLL(...TIRLL))*VEX+.03;
-const CU={uP:{value:0},uB:{value:0},uH:{value:-1}};
+const CU={uP:{value:0},uB:{value:0},uH:{value:-1},uN:{value:0},uYr:{value:2026}};
 /* paleta: fachadas pintadas de Tirana (ilustrativa), comercio, instituciones, culto, torres de cristal */
-const PAINT=[0xeee5d0,0xebe1cb,0xe6ddcc,0xe2a95c,0xd97c5c,0x7fb8a0,0xab95c9,0x86acd6,0xd98b85,0xe8c464,0xc2d27e,0xeaa877,0xe9dcc0];
-const CCOL=[0xeee5d0,0xc9d3de,0xdcbf88,0xe8cf8f,0x5a82aa];
+const PAINT=[0xf1ead9,0xf1ead9,0xece4d2,0xe6dfd2,0xe9c27c,0xe39a74,0x9fcbb8,0xc6b3da,0xa9c6e2,0xe7aaa2,0xf0d79a,0xd9e3a6,0xf3c6a0];
+const CCOL=[0xf1ead9,0xd3dbe4,0xe4cb9b,0xecd7a3,0x35597d];
 let city=null,cityReq=null,cityPh=0,cityTgt=0,cityLast=0;
 const cityG=new THREE.Group();cityG.visible=false;scene.add(cityG);scene.add(sun.target);
 const SUN0=sun.position.clone(),SUNC=new THREE.Vector3(-18,13,14).multiplyScalar(.8);
@@ -2414,11 +2445,11 @@ function makeEnv(){if(envTex)return envTex;const c=document.createElement('canva
   try{const pm=new THREE.PMREMGenerator(renderer);envTex=pm.fromEquirectangular(t).texture;pm.dispose();}catch(e){envTex=null;}return envTex;}
 function cityShader(mat,kind){mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,CU);
   const B=kind==='b';
-  const v=B?'attribute float aDel;attribute float aWin;attribute float aId;attribute float aGl;attribute float aU;uniform float uP;varying float vY;varying float vWall;varying float vWin;varying float vId;varying float vGl;varying float vU;':'attribute float aDel;uniform float uP;';
-  const g='float gk=clamp((uP-aDel*.7)/.3,0.,1.);gk=1.-pow(1.-gk,3.);'+(B?'vY=position.y;vWall=1.-abs(normal.y);vWin=aWin;vId=aId;vGl=aGl;vU=aU;transformed.y*=max(gk,.002);':'transformed*=max(gk,.002);');
+  const v=B?'attribute float aDel;attribute float aWin;attribute float aId;attribute float aGl;attribute float aU;attribute float aYr;uniform float uP;uniform float uYr;varying float vY;varying float vWall;varying float vWin;varying float vId;varying float vGl;varying float vU;':'attribute float aDel;uniform float uP;';
+  const g='float gk=clamp((uP-aDel*.7)/.3,0.,1.);gk=1.-pow(1.-gk,3.);'+(B?'vY=position.y;vWall=1.-abs(normal.y);vWin=aWin;vId=aId;vGl=aGl;vU=aU;float yk=aYr<1.?1.:clamp(uYr-aYr+1.,0.,1.);yk=yk*yk*(3.-2.*yk);transformed.y*=max(gk*yk,.002);':'transformed*=max(gk,.002);');
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\n'+v).replace('#include <begin_vertex>','#include <begin_vertex>\n'+g);
   if(B){const FH=(3.2*CS).toFixed(5),BW=(3.4*CS).toFixed(5),MW=(1.6*CS).toFixed(5);
-    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uB;uniform float uH;varying float vY;varying float vWall;varying float vWin;varying float vId;varying float vGl;varying float vU;')
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uB;uniform float uH;uniform float uN;varying float vY;varying float vWall;varying float vWin;varying float vId;varying float vGl;varying float vU;')
     .replace('#include <color_fragment>',`#include <color_fragment>
 {float fl=fract(vY/${FH});float bandY=smoothstep(.28,.36,fl)*(1.-smoothstep(.80,.88,fl));
  float fu=fract(vU/${BW});float bandX=smoothstep(.12,.2,fu)*(1.-smoothstep(.8,.88,fu));
@@ -2430,9 +2461,18 @@ function cityShader(mat,kind){mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms
  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.7,.78),vGl*vWall*mull*(.25+.55*uB));
  float ao=mix(.6,1.,smoothstep(0.,${(5*CS).toFixed(5)},vY));diffuseColor.rgb*=mix(1.,ao,vWall);
  if(abs(vId-uH)<.5)diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.894,.118,.125),.6);}`)
-    .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.1,vGl*vWall);')
-    .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=mix(metalnessFactor,.55,vGl*vWall);');}};
-  mat.customProgramCacheKey=()=>'city2'+kind;}
+    .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+{float fl=fract(vY/${FH}),fu=fract(vU/${BW});float rnd=fract(sin(floor(vY/${FH})*12.9898+floor(vU/${BW})*78.233+vId*37.719)*43758.5453);
+ float rf=fract(sin(floor(vY/${FH})*7.13+vId*19.31)*1913.7);
+ float wy=smoothstep(.28,.36,fl)*(1.-smoothstep(.80,.88,fl)),wx=smoothstep(.12,.2,fu)*(1.-smoothstep(.8,.88,fu));
+ float br=fract(sin(vId*91.7)*4375.85),nr=clamp(uB*1.6,0.,1.);
+ float lit=mix(.16+.3*br,step(.45,rnd)*wy*wx,nr);
+ vec3 wc=mix(vec3(1.,.64,.3),vec3(.82,.9,1.),step(.86,rnd));
+ float tg=mix(.3+.35*br,step(.32,rf)*wy,nr);
+ totalEmissiveRadiance+=uN*vWall*(wc*lit*vWin*1.45+vec3(.78,.88,1.)*tg*vGl*1.25);}`)
+    .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.07,vGl*vWall);')
+    .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=mix(metalnessFactor,.82,vGl*vWall);');}};
+  mat.customProgramCacheKey=()=>'city3'+kind;}
 /* ortofoto (Esri World Imagery) recortada al tablero; si falla, el tablero se queda con su color */
 function loadOrtho(D,mat,done){
   const R=111320,cl=Math.cos(TIRLL[1]*Math.PI/180),[X0,Y0,X1,Y1]=D.box,lon=x=>TIRLL[0]+x/(R*cl),lat=y=>TIRLL[1]-y/R;
@@ -2470,9 +2510,9 @@ function buildCity(D){
    roads=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0xe7e2d6,roughness:1}));roads.receiveShadow=true;cityG.add(roads);}
   loadOrtho(D,gm,()=>{roads.visible=false;city&&(city.ortho=true);});
   /* edificios */
-  const P=[],N=[],C=[],DL=[],WN=[],ID=[],GL=[],UU=[],triB=[],info=[],wc=new THREE.Color(),rc=new THREE.Color(),v3=new THREE.Vector3(),u3=new THREE.Vector3(),w3=new THREE.Vector3();
+  const P=[],N=[],C=[],DL=[],WN=[],ID=[],GL=[],UU=[],YR=[],triB=[],info=[],wc=new THREE.Color(),rc=new THREE.Color(),v3=new THREE.Vector3(),u3=new THREE.Vector3(),w3=new THREE.Vector3();
   const WIN=[.9,.95,.8,.35,0],cranes=[];
-  D.b.forEach((b,bi)=>{const[cat,hd,est,roof,ni,lv,typ,f,holes]=b,h=hd/10*CS,nm=(D.names[ni]||[''])[0],cons=typ==='construction';
+  D.b.forEach((b,bi)=>{const[cat,hd,est,roof,ni,lv,typ,f,holes,yr]=b,h=hd/10*CS,nm=(D.names[ni]||[''])[0],cons=typ==='construction';
     const ring=[];for(let i=0;i<f.length;i+=2)ring.push(L(f[i],f[i+1]));
     const hs=holes.map(q=>{const r=[];for(let i=0;i<q.length;i+=2)r.push(L(q[i],q[i+1]));return r;});
     const sa=r=>{let s=0;for(let i=0;i<r.length;i++){const a=r[i],c=r[(i+1)%r.length];s+=a[0]*c[1]-c[0]*a[1];}return s/2;};
@@ -2482,13 +2522,13 @@ function buildCity(D){
     /* colores de muro y cubierta */
     if(cat===0)wc.setHex(PAINT[Math.floor(r1*PAINT.length)]);else wc.setHex(CCOL[cat]);
     if(cons&&cat!==4)wc.setHex(0xb9b6ae);
-    wc.offsetHSL(0,0,(r0-.5)*.05);wc.multiplyScalar(.86);
+    wc.offsetHSL(0,0,(r0-.5)*.05);
     const gl=cat===4&&!cons?1:0;
     if(cat===4&&cons)wc.setHex(0x9aa3ab);
-    rc.setHex(cat===4?0x5f6c7a:0xb9b2a6).offsetHSL(0,0,(r1-.5)*.08);
+    rc.setHex(cat===4?0x6f7c8a:0xcdc6ba).offsetHSL(0,0,(r1-.5)*.08);
     if(/Piramida/.test(nm))rc.setHex(0xe9e6df);
     const del=Math.min(1,Math.hypot((cx/CS+bx),(cz/CS+by))/1250)*.92+r0*.08,win=cons?0:WIN[cat]*(h>4.5*CS?1:0);
-    const push=(a,bb,c,nx,ny,nz,col,u0,u1,u2)=>{P.push(...a,...bb,...c);const us=[u0,u1,u2];for(let k=0;k<3;k++){N.push(nx,ny,nz);C.push(col.r,col.g,col.b);DL.push(del);WN.push(win);ID.push(bi);GL.push(gl);UU.push(us[k]||0);}triB.push(bi);};
+    const push=(a,bb,c,nx,ny,nz,col,u0,u1,u2)=>{P.push(...a,...bb,...c);const us=[u0,u1,u2];for(let k=0;k<3;k++){N.push(nx,ny,nz);C.push(col.r,col.g,col.b);DL.push(del);WN.push(win);ID.push(bi);GL.push(gl);UU.push(us[k]||0);YR.push(yr||0);}triB.push(bi);};
     const face=(a,bb,c,col)=>{v3.set(...bb).sub(u3.set(...a));w3.set(...c).sub(u3.set(...a));v3.cross(w3).normalize();if(v3.y<-.001)push(a,c,bb,-v3.x,-v3.y,-v3.z,col);else push(a,bb,c,v3.x,v3.y,v3.z,col);};
     /* muros, con coordenada a lo largo de la fachada para dibujar ventanas */
     [ring,...hs].forEach(r=>{let u=0;for(let i=0;i<r.length;i++){const[a0,a1]=r[i],[b0,b1]=r[(i+1)%r.length],dx=b0-a0,dz=b1-a1,l=Math.hypot(dx,dz);if(l<1e-6)continue;const nx=dz/l,nz=-dx/l;
@@ -2502,27 +2542,52 @@ function buildCity(D){
       if(roof===2){const R=Math.min(13,Math.max(3,Math.sqrt(areaM)*.33))*CS,LA=7,LO=20,dc=new THREE.Color(0x8299b0);top+=R;
         for(let i=0;i<LA;i++)for(let j=0;j<LO;j++){const p=(t,s)=>{const th=t/LA*Math.PI/2,ph=s/LO*Math.PI*2;return[cx+R*Math.cos(th)*Math.cos(ph),h+R*Math.sin(th),cz+R*Math.cos(th)*Math.sin(ph)];};
           const a=p(i,j),bb=p(i,j+1),c=p(i+1,j+1),d=p(i+1,j);face(a,bb,c,dc);if(i<LA-1)face(a,c,d,dc);}}}
-    if(cons&&hd/10>=60)cranes.push({x:cx,z:cz,h,s:Math.sqrt(areaM)*CS});
-    info.push({cat,h:hd/10,est,ni,lv,typ,cx,cz,top});});
+    if(cons&&hd/10>=60)cranes.push({x:cx,z:cz,h,s:Math.sqrt(areaM)*CS,yr:yr||2026});
+    info.push({cat,h:hd/10,est,ni,lv,typ,cx,cz,top,yr:yr||0});});
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));
   g.setAttribute('aDel',new THREE.Float32BufferAttribute(DL,1));g.setAttribute('aWin',new THREE.Float32BufferAttribute(WN,1));g.setAttribute('aId',new THREE.Float32BufferAttribute(ID,1));
-  g.setAttribute('aGl',new THREE.Float32BufferAttribute(GL,1));g.setAttribute('aU',new THREE.Float32BufferAttribute(UU,1));g.computeBoundingSphere();
-  const bm=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.86,metalness:0,envMap:env,envMapIntensity:.32});cityShader(bm,'b');
+  g.setAttribute('aGl',new THREE.Float32BufferAttribute(GL,1));g.setAttribute('aU',new THREE.Float32BufferAttribute(UU,1));g.setAttribute('aYr',new THREE.Float32BufferAttribute(YR,1));g.computeBoundingSphere();
+  const bm=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.86,metalness:0,envMap:env,envMapIntensity:.55});cityShader(bm,'b');
   const bmesh=new THREE.Mesh(g,bm);bmesh.castShadow=true;bmesh.receiveShadow=true;cityG.add(bmesh);
   /* grúas en las torres en obra */
   const craneG=new THREE.Group(),ym=new THREE.MeshStandardMaterial({color:0xf2b230,roughness:.5}),cw=new THREE.MeshStandardMaterial({color:0x5b6068,roughness:.6});
   cranes.forEach(c=>{const mh=c.h+18*CS,mx0=c.x+c.s*.55,mz0=c.z-c.s*.2;
-    const mast=new THREE.Mesh(new THREE.BoxGeometry(2.2*CS,mh,2.2*CS).translate(0,mh/2,0),ym);mast.position.set(mx0,0,mz0);
+    const cg=new THREE.Group();cg.userData.yr=c.yr;craneG.add(cg);const mast=new THREE.Mesh(new THREE.BoxGeometry(2.2*CS,mh,2.2*CS).translate(0,mh/2,0),ym);mast.position.set(mx0,0,mz0);
     const jib=new THREE.Mesh(new THREE.BoxGeometry(48*CS,1.5*CS,1.5*CS).translate(14*CS,0,0),ym);jib.position.set(mx0,mh,mz0);jib.rotation.y=.7;
     const cab=new THREE.Mesh(new THREE.BoxGeometry(4*CS,4*CS,4*CS),cw);cab.position.set(mx0-9*CS*Math.cos(.7),mh,mz0+9*CS*Math.sin(.7));
-    [mast,jib,cab].forEach(m=>{m.castShadow=true;craneG.add(m);});});
+    [mast,jib,cab].forEach(m=>{m.castShadow=true;cg.add(m);});});
   craneG.visible=false;cityG.add(craneG);
   /* árboles: copas de dos tonos */
+  const tc0=new THREE.Color();
   const nT=D.t.length/2,tg=new THREE.IcosahedronGeometry(1,1),tm=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.85,flatShading:true});cityShader(tm,'t');
   const trees=new THREE.InstancedMesh(tg,tm,nT),dl=new Float32Array(nT),mx=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new THREE.Vector3(),ps=new THREE.Vector3(),tc=new THREE.Color();
   for(let i=0;i<nT;i++){const[x,z]=L(D.t[2*i],D.t[2*i+1]),r=hsh('t'+i),s=(2.7+r*1.9)*CS;ps.set(x,s*1.1,z);sc.set(s,s*1.2,s);q.setFromAxisAngle(new THREE.Vector3(0,1,0),r*6.28);mx.compose(ps,q,sc);trees.setMatrixAt(i,mx);
     tc.setHSL(.25+r*.08,.42+r*.14,.30+r*.1);trees.setColorAt(i,tc);dl[i]=Math.min(1,Math.hypot(D.t[2*i]/10,D.t[2*i+1]/10)/1250)*.92+r*.08;}
   tg.setAttribute('aDel',new THREE.InstancedBufferAttribute(dl,1));trees.castShadow=true;trees.receiveShadow=true;cityG.add(trees);
+  /* farolas: puntos de luz cálida a ambos lados de las calles y del bulevar */
+  const glowT=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,235,190,.85)');g.addColorStop(1,'rgba(255,200,120,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);})();
+  const LP=[];D.r.forEach(([w,f])=>{if(w<7)return;const pts=[];for(let i=0;i<f.length;i+=2)pts.push(L(f[i],f[i+1]));let acc=0;
+    for(let i=0;i<pts.length-1;i++){const[a0,a1]=pts[i],[b0,b1]=pts[i+1],dx=b0-a0,dz=b1-a1,l=Math.hypot(dx,dz);if(l<1e-6)continue;const nx=-dz/l,nz=dx/l,o=(w/2+1.5)*CS;
+      for(let d=(22*CS-acc);d<l;d+=22*CS){const x=a0+dx*d/l,z=a1+dz*d/l;LP.push(x+nx*o,7*CS,z+nz*o,x-nx*o,7*CS,z-nz*o);}acc=(acc+l)%(22*CS);}});
+  {const k=(70-15.2)/(412-160.8);for(let y=175;y<=1090;y+=20){if(y>392&&y<432)continue;const cx=15.2+k*(y-160.8),uy=1/Math.hypot(1,k),ux=k*uy;for(const sd of[-1,1]){const[x,z]=L((cx+sd*13*uy)*10,(y-sd*13*ux)*10);LP.push(x,7*CS,z);}}}
+  const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(LP,3));
+  const pools=new THREE.Points(lg,new THREE.PointsMaterial({map:glowT,size:.42,sizeAttenuation:true,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,color:0xff9d45,fog:false}));pools.visible=false;pools.position.y=-6.6*CS;cityG.add(pools);
+  const lamps=new THREE.Points(lg,new THREE.PointsMaterial({map:glowT,size:.12,sizeAttenuation:true,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,color:0xffd79a,fog:false}));lamps.visible=false;cityG.add(lamps);
+  /* tráfico: coches que recorren las calles principales en ambos sentidos */
+  const paths=[];D.r.forEach(([w,f])=>{if(w<9)return;const pts=[];for(let i=0;i<f.length;i+=2)pts.push(L(f[i],f[i+1]));const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));if(cum[cum.length-1]>.15)paths.push({pts,cum,len:cum[cum.length-1],w});});
+  const totalL=paths.reduce((a,p)=>a+p.len,0),nC=Math.min(260,Math.round(totalL/(38*CS)));
+  const carG=new THREE.BoxGeometry(4.4*CS,1.5*CS,1.9*CS).translate(0,.75*CS,0),carM=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.35,metalness:.3,emissive:0x000000});
+  const cars=new THREE.InstancedMesh(carG,carM,nC),CAR=[],CCL=[0xe9e9ea,0x1c1f24,0x8a8f96,0xb3262a,0x2f5fa7,0xd8d4c8,0x3b3f45,0xf0f0f0,0x6d7781];
+  for(let i=0;i<nC;i++){let r=hsh('car'+i)*totalL,pi=0;while(pi<paths.length-1&&r>paths[pi].len){r-=paths[pi].len;pi++;}const dir=hsh('d'+i)<.5?1:-1;
+    CAR.push({p:paths[pi],s:r,dir,v:(9+hsh('v'+i)*6)*CS,lane:(paths[pi].w/4)*CS});tc0.setHex(CCL[Math.floor(hsh('k'+i)*CCL.length)]);cars.setColorAt(i,tc0);}
+  cars.castShadow=true;cars.visible=false;cityG.add(cars);
+  /* fuente del parque Rinia (Taivani): lámina de agua y chorros */
+  let fount=null;if(D.f&&D.f.length>=6){const ring=[];for(let i=0;i<D.f.length;i+=2)ring.push(L(D.f[i],D.f[i+1]));let fx=0,fz=0;ring.forEach(p=>{fx+=p[0]/ring.length;fz+=p[1]/ring.length;});
+    const sh=new THREE.Shape(ring.map(p=>new THREE.Vector2(p[0],-p[1])));const wg=new THREE.ShapeGeometry(sh);wg.rotateX(-Math.PI/2);
+    const wmM=new THREE.MeshStandardMaterial({color:0x3f97c9,roughness:.08,metalness:.2,envMap:env,envMapIntensity:1.1,emissive:0x1d6fb0,emissiveIntensity:0});const wm=new THREE.Mesh(wg,wmM);wm.position.y=.0022;wm.receiveShadow=true;cityG.add(wm);
+    const NJ=140,jp=new Float32Array(NJ*3),jd=[];for(let i=0;i<NJ;i++){const a=hsh('j'+i)*6.283,r=hsh('r'+i)*6*CS;jd.push({x:fx+Math.cos(a)*r,z:fz+Math.sin(a)*r,ph:hsh('p'+i),hm:(4+hsh('h'+i)*5)*CS,dx:Math.cos(a)*1.5*CS,dz:Math.sin(a)*1.5*CS});}
+    const jg=new THREE.BufferGeometry();jg.setAttribute('position',new THREE.BufferAttribute(jp,3));
+    const jets=new THREE.Points(jg,new THREE.PointsMaterial({map:glowT,size:.022,transparent:true,opacity:.85,depthWrite:false,color:0xdff3ff,fog:false}));cityG.add(jets);fount={jets,jp,jd,wmM};}
   /* haz de luz entre Tirana en el mapa y la maqueta */
   const beamM=new THREE.MeshBasicMaterial({color:0xffe08a,transparent:true,opacity:.5,depthWrite:false,blending:THREE.AdditiveBlending,fog:false});
   const beam=new THREE.Mesh(new THREE.CylinderGeometry(.03,.09,1,16,1,true).translate(0,.5,0),beamM);scene.add(beam);
@@ -2530,34 +2595,105 @@ function buildCity(D){
   /* etiquetas de monumentos */
   const LMK=[['sq',null],['pyr',/Piramida/],['eth',/Et'hem/],['clk',/Kulla e Sahatit/],['opera',/Pallati i Kultur/],['dt1',/Downtown One/],['alb',/Alban Tower/],['ic',/InterContinental/],['gm',/Namazgj/],['cat',/Ngjallja/],['mar',/Marriott/],['st',/Air Albania/],['pm',/Kryeministria/]];
   const lms=[];LMK.forEach(([k,re])=>{let best=null;if(!re)best={cx:(0-bx)*CS,cz:(0-by)*CS,top:.02};else info.forEach(it=>{const n=(D.names[it.ni]||[''])[0];if(re.test(n)&&(!best||it.top>best.top))best=it;});
-    if(!best)return;const d=document.createElement('div');d.className='lbl3 cty3'+(k==='sq'?' sq':'');stage.appendChild(d);lms.push({k,d,v:new THREE.Vector3(best.cx,best.top+.02,best.cz)});});
+    if(!best)return;const yrL=best.yr||0;const d=document.createElement('div');d.className='lbl3 cty3'+(k==='sq'?' sq':'');stage.appendChild(d);lms.push({k,d,yr:yrL,v:new THREE.Vector3(best.cx,best.top+.02,best.cz)});});
   const north=document.createElement('div');north.className='lbl3 cty3 nth';north.textContent='N';stage.appendChild(north);
-  return {D,bmesh,trees,craneG,triB,info,beam,pinRing,lms,north,nv:new THREE.Vector3(0,.02,-DP/2-.12),W,DP,ortho:false};
+  return {D,bmesh,trees,craneG,lamps,pools,bm,cars,CAR,fount,triB,info,beam,pinRing,lms,north,nv:new THREE.Vector3(0,.02,-DP/2-.12),W,DP,ortho:false};
 }
 function cityLoad(){if(cityReq)return cityReq;cityReq=fetch('data/tirana.json').then(r=>r.ok?r.json():Promise.reject()).then(D=>{city=buildCity(D);cityRelang();}).catch(()=>{cityReq=null;});return cityReq;}
-function cityRelang(){if(!city)return;const t=tx();city.lms.forEach(l=>l.d.textContent=t.lm[l.k]);}
+function cityRelang(){cityUiText();if(!city)return;const t=tx();city.lms.forEach(l=>l.d.textContent=t.lm[l.k]);}
 function cityTip(i){const t=tx(),it=city.info[i],nm=city.D.names[it.ni];const h=it.h.toLocaleString(LOC[lang()],{maximumFractionDigits:it.h>=20?0:1});
-  return `<h4>${nm?esc3(nm[0]):t.cUn}</h4>${nm&&nm[1]&&nm[1]!==nm[0]?`<div class="m">${esc3(nm[1])}</div>`:''}<div><span class="m">${t.cCat[it.cat]}</span>${it.typ==='construction'?' · '+t.cCons:''}</div><div><span class="m">${t.tH}:</span> ${h} m${it.est?' <span class="m">('+t.tEst+')</span>':''}</div>${it.lv?`<div><span class="m">${t.tLv}:</span> ${it.lv}</div>`:''}`;}
+  return `<h4>${nm?esc3(nm[0]):t.cUn}</h4>${nm&&nm[1]&&nm[1]!==nm[0]?`<div class="m">${esc3(nm[1])}</div>`:''}<div><span class="m">${t.cCat[it.cat]}</span>${it.typ==='construction'?' · '+t.cCons:''}</div><div><span class="m">${t.tH}:</span> ${h} m${it.est?' <span class="m">('+t.tEst+')</span>':''}</div>${it.lv?`<div><span class="m">${t.tLv}:</span> ${it.lv}</div>`:''}${it.yr?`<div><span class="m">${t.cYr}:</span> ${it.yr}</div>`:''}`;}
 const esc3=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function cityGo(s){cityTgt=s.city?1:0;if(s.city)cityLoad();}
+function cityGo(s){cityTgt=s.city?1:0;if(s.city){cityLoad();cityHint=0;}controls.enablePan=!!s.city;}
 setTimeout(()=>cityLoad(),2500);
 const CB=new THREE.Vector3(TCX,CITY_Y,TCZ),lmV=new THREE.Vector3();
+/* ---- luz según la hora: día, atardecer y noche (solo en este paso; fuera de él, la luz de siempre) ---- */
+const LB={sunC:sun.color.clone(),sunI:sun.intensity,hemI:hemi.intensity,hemS:hemi.color.clone(),hemG:hemi.groundColor.clone(),rimI:rim.intensity,hz:new THREE.Color(HZ),
+  top:sky.material.uniforms.top.value.clone(),mid:sky.material.uniforms.mid.value.clone(),sd:sky.material.uniforms.sd.value.clone()};
+const NI={hz:new THREE.Color(0x0b1529),top:new THREE.Color(0x02050e),mid:new THREE.Color(0x0c1a36),hemS:new THREE.Color(0x30447a),hemG:new THREE.Color(0x06070a),moon:new THREE.Color(0xa9bdff)};
+const DU={hz:new THREE.Color(0xeaa57a),top:new THREE.Color(0x2d3f7a),mid:new THREE.Color(0xe48c66),sun:new THREE.Color(0xffa458)};
+const MOON=new THREE.Vector3(-.35,.85,-.4).normalize(),DOWN=new THREE.Vector3(0,-1,0),qa=new THREE.Color(),qb=new THREE.Color(),qd=new THREE.Vector3();
+let cityHour=16.5,cityHourT=16.5,cityYr=2026,cityYrT=2026,yrPlay=0,cityHint=0,cityTouched=false,lastAppliedA=-1,lastAppliedH=-1;
+function lightAt(h){const a=(h-6.5)/13.5;const s=(a>=0&&a<=1)?Math.sin(Math.PI*a)*.85:-.3*Math.min(1,(a<0?-a:a-1)*13.5/1.2);
+  const day=Math.max(0,Math.min(1,(s+.08)/.2)),gold=day*(1-Math.max(0,Math.min(1,(s-.03)/.36)));
+  const ph=Math.PI*Math.max(0,Math.min(1,a)),dir=new THREE.Vector3(Math.cos(ph),Math.max(s,.05)*1.5,.55*Math.sin(ph)+.15).normalize();
+  if(day<1)dir.lerp(MOON,1-day).normalize();return {s,day,gold,dir};}
+const SUNTMP=new THREE.Vector3();
+function applyLight(A){if(Math.abs(A-lastAppliedA)<1e-4&&Math.abs(cityHour-lastAppliedH)<1e-4)return;lastAppliedA=A;lastAppliedH=cityHour;
+  const L=lightAt(cityHour),n=1-L.day;CU.uN.value=n*A;
+  qa.copy(LB.sunC).lerp(DU.sun,L.gold);if(L.day<1)qa.lerp(NI.moon,n);sun.color.copy(LB.sunC).lerp(qa,A);
+  const si=.95*L.day+.15*n;sun.intensity=LB.sunI+(si-LB.sunI)*A;SUNTMP.copy(L.dir);
+  hemi.intensity=LB.hemI+((.1+.5*L.day)-LB.hemI)*A;
+  hemi.color.copy(LB.hemS).lerp(qa.copy(NI.hemS).lerp(LB.hemS,L.day),A);hemi.groundColor.copy(LB.hemG).lerp(qa.copy(NI.hemG).lerp(LB.hemG,L.day),A);
+  rim.intensity=LB.rimI+((.08+.22*L.day)-LB.rimI)*A;
+  qb.copy(LB.hz).lerp(DU.hz,L.gold);qa.copy(NI.hz).lerp(qb,L.day);scene.background.copy(LB.hz).lerp(qa,A);scene.fog.color.copy(scene.background);
+  const U=sky.material.uniforms;U.hor.value.copy(scene.background);
+  qb.copy(LB.top).lerp(DU.top,L.gold);qa.copy(NI.top).lerp(qb,L.day);U.top.value.copy(LB.top).lerp(qa,A);
+  qb.copy(LB.mid).lerp(DU.mid,L.gold);qa.copy(NI.mid).lerp(qb,L.day);U.mid.value.copy(LB.mid).lerp(qa,A);
+  qd.copy(L.s>-.04?L.dir:DOWN);U.sd.value.copy(LB.sd).lerp(qd,A).normalize();
+  clouds.forEach(c=>{c.material.opacity=.75*(1-A+A*(.12+.88*L.day));});
+  stars.material.opacity=n*A;stars.visible=n*A>.01;}
+/* estrellas */
+const stars=(()=>{const N=1400,p=new Float32Array(N*3);for(let i=0;i<N;i++){const u=Math.random(),v=Math.random()*.9+.06,th=u*Math.PI*2,ph=Math.asin(v);p[i*3]=Math.cos(th)*Math.cos(ph)*175;p[i*3+1]=Math.sin(ph)*175;p[i*3+2]=Math.sin(th)*Math.cos(ph)*175;}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));
+  const m=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:1.6,sizeAttenuation:false,transparent:true,opacity:0,depthWrite:false,fog:false}));m.visible=false;scene.add(m);return m;})();
+/* ---- panel: día/noche, hora y año; aviso de cómo moverse ---- */
+const cui=document.createElement('div');cui.className='cityui';cui.innerHTML=`<div class="cu-r"><div class="cu-seg"><button type="button" data-h="13" class="cu-day"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span></span></button><button type="button" data-h="22" class="cu-night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span></span></button></div>
+ <label class="cu-l"><span class="cu-t"></span><input type="range" id="cuH" min="5" max="23.5" step="0.25" value="16.5"></label><output id="cuHo">16:30</output></div>
+ <div class="cu-r"><button type="button" class="cu-play" id="cuPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><label class="cu-l"><span class="cu-t"></span><input type="range" id="cuY" min="2005" max="2026" step="1" value="2026"></label><output id="cuYo">2026</output></div>
+ <p class="cu-n"></p>`;
+stage.appendChild(cui);
+const hint=document.createElement('div');hint.className='cityhint';hint.setAttribute('aria-live','polite');stage.appendChild(hint);
+const cuH=cui.querySelector('#cuH'),cuY=cui.querySelector('#cuY'),cuHo=cui.querySelector('#cuHo'),cuYo=cui.querySelector('#cuYo'),cuPlay=cui.querySelector('#cuPlay');
+const hhmm=h=>{const m=Math.round(h*60)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');};
+cuH.addEventListener('input',()=>{cityHourT=+cuH.value;});
+cui.querySelectorAll('[data-h]').forEach(b=>b.addEventListener('click',()=>{cityHourT=+b.dataset.h;cuH.value=cityHourT;}));
+cuY.addEventListener('input',()=>{yrPlay=0;cityYrT=+cuY.value;cuPlay.classList.remove('on');});
+cuPlay.addEventListener('click',()=>{if(yrPlay){yrPlay=0;cuPlay.classList.remove('on');return;}yrPlay=1;cuPlay.classList.add('on');if(cityYrT>=2026){cityYr=cityYrT=2005;cuY.value=2005;CU.uYr.value=2005;}});
+function cityUiText(){const t=tx(),touch=matchMedia('(pointer:coarse)').matches;cui.querySelector('.cu-day span').textContent=t.cuDay;cui.querySelector('.cu-night span').textContent=t.cuNight;
+  const ts=cui.querySelectorAll('.cu-t');ts[0].textContent=t.cuHour;ts[1].textContent=t.cuYear;cuH.setAttribute('aria-label',t.cuHour);cuY.setAttribute('aria-label',t.cuYear);cuPlay.setAttribute('aria-label',t.cuPlay);cui.querySelector('.cu-n').textContent=t.cuNote;
+  hint.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true">${touch?'<path class="hh" d="M20 30V14a3 3 0 0 1 6 0v9l7 1.5a3.5 3.5 0 0 1 2.7 4l-1.4 8.5H22l-6-7.5a2.6 2.6 0 0 1 4-3.3z"/>':'<rect class="hm" x="15" y="8" width="18" height="30" rx="9"/><path class="hw" d="M24 8v9"/>'}<path class="ha" d="M6 24c0-5 3-9 7-11M42 24c0-5-3-9-7-11M10 13l3 0 0 3M38 13l-3 0 0 3"/></svg><div><b>${touch?t.hintT1:t.hintM1}</b><span>${touch?t.hintT2:t.hintM2}</span></div>`;}
+cityUiText();
+canvas.addEventListener('pointerdown',()=>{if(cur===CITY_STEP){cityTouched=true;hint.classList.remove('show');controls.autoRotate=false;}});
 function cityFrame(t){const dt=Math.min(.1,(t-(cityLast||t))/1000);cityLast=t;
-  if(!city){cityG.visible=false;return 0;}
+  if(!city){cityG.visible=false;cui.classList.remove('on');return 0;}
   cityPh=cityTgt?Math.min(3.6,cityPh+dt):Math.max(0,cityPh-dt*3);
   const A=ease(cityPh/1.3),G=Math.max(0,Math.min(1,(cityPh-.9)/2.4));
   cityG.visible=cityPh>.001;city.beam.visible=city.pinRing.visible=cityG.visible;
+  /* hora y año */
+  cityHour+=(cityHourT-cityHour)*Math.min(1,dt*2.6);if(Math.abs(cityHourT-cityHour)<.002)cityHour=cityHourT;cuHo.textContent=hhmm(cityHour);
+  if(yrPlay&&cityPh>3){cityYrT=Math.min(2026,cityYrT+dt*2.6);cuY.value=Math.floor(cityYrT);if(cityYrT>=2026){yrPlay=0;cuPlay.classList.remove('on');}}
+  cityYr+=(cityYrT-cityYr)*Math.min(1,dt*4);CU.uYr.value=cityYr;cuYo.textContent=Math.floor(cityYrT+1e-6);
+  applyLight(cityG.visible?A:0);
   if(cityG.visible){const s=.04+.96*A;cityG.scale.set(s,s,s);cityG.position.set(TCX,TCY+(CITY_Y-TCY)*A,TCZ);cityG.rotation.y=(1-A)*-.6;cityG.updateMatrixWorld();
-    CU.uP.value=G;city.bmesh.castShadow=city.trees.castShadow=G>.98;city.craneG.visible=G>.97;
+    CU.uP.value=G;city.bmesh.castShadow=city.trees.castShadow=G>.98;
+    city.craneG.visible=G>.97;city.craneG.children.forEach(c=>c.visible=cityYr>=c.userData.yr-.5);
     const bot=cityG.position.y-.17*s;city.beam.position.set(TCX,TCY,TCZ);city.beam.scale.set(1,Math.max(.001,bot-TCY),1);city.beam.material.opacity=.45*A;
     city.pinRing.material.opacity=.9*A;const pr=1+.25*Math.sin(t/420);city.pinRing.scale.set(pr,pr,pr);
     const d=camera.position.distanceTo(controls.target);CU.uB.value=Math.max(0,Math.min(1,(9.5-d)/3.5));
-    sun.target.position.copy(CB);sun.position.copy(CB).add(SUNC);Object.assign(sun.shadow.camera,{left:-5.6,right:5.6,top:5.6,bottom:-5.6,near:1,far:70});}
+    sun.target.position.copy(CB);sun.position.copy(CB).add(SUNTMP.clone().multiplyScalar(24*A)).add(SUN0.clone().multiplyScalar(1-A));
+    Object.assign(sun.shadow.camera,{left:-5.6,right:5.6,top:5.6,bottom:-5.6,near:1,far:70});
+    /* farolas, tráfico y fuente */
+    const N=CU.uN.value;city.lamps.visible=city.pools.visible=N>.02&&G>.9;city.lamps.material.opacity=Math.min(1,N*1.3);city.pools.material.opacity=N*.5;
+    city.bm.envMapIntensity=.32*(1-.9*N);if(city.fount){city.fount.wmM.envMapIntensity=1.1*(1-.85*N);city.fount.wmM.emissiveIntensity=.55*N;}
+    const carsOn=G>.97;city.cars.visible=carsOn;
+    if(carsOn){city.cars.material.emissive.setRGB(1,.86,.6).multiplyScalar(N*1.6);const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),Y=new THREE.Vector3(0,1,0),sc=new THREE.Vector3(1,1,1),ps=new THREE.Vector3();
+      city.CAR.forEach((c,i)=>{const P=c.p;c.s=(c.s+c.dir*c.v*dt+P.len)%P.len;let k=1;while(k<P.cum.length-1&&P.cum[k]<c.s)k++;const a=P.pts[k-1],b=P.pts[k],l=(P.cum[k]-P.cum[k-1])||1e-6,f=(c.s-P.cum[k-1])/l;
+        const dx=(b[0]-a[0])/l,dz=(b[1]-a[1])/l;const ox=-dz*c.lane*c.dir,oz=dx*c.lane*c.dir;ps.set(a[0]+(b[0]-a[0])*f+ox,0,a[1]+(b[1]-a[1])*f+oz);
+        const edge=Math.min(c.s,P.len-c.s)/(8*CS);const e=Math.max(.001,Math.min(1,edge));sc.set(e,e,e);q.setFromAxisAngle(Y,Math.atan2(-dz*c.dir,dx*c.dir));m4.compose(ps,q,sc);city.cars.setMatrixAt(i,m4);});
+      city.cars.instanceMatrix.needsUpdate=true;}
+    if(city.fount){const F=city.fount,tt=t/1000;F.jd.forEach((j,i)=>{const ph=(tt*.55+j.ph)%1,y=4*j.hm*ph*(1-ph);F.jp[i*3]=j.x+j.dx*ph;F.jp[i*3+1]=y+.003;F.jp[i*3+2]=j.z+j.dz*ph;});F.jets.geometry.attributes.position.needsUpdate=true;F.jets.visible=G>.9;}
+    /* límites al desplazar con el botón derecho */
+    if(cur===CITY_STEP){const tg=controls.target;tg.x=Math.max(TCX-3.4,Math.min(TCX+3.4,tg.x));tg.z=Math.max(TCZ-3.6,Math.min(TCZ+3.6,tg.z));tg.y=Math.max(CITY_Y-.2,Math.min(CITY_Y+.9,tg.y));}}
   else{sun.target.position.set(0,0,0);sun.position.copy(SUN0);Object.assign(sun.shadow.camera,{left:-22,right:22,top:22,bottom:-22,near:1,far:90});}
   sun.shadow.camera.updateProjectionMatrix();
+  /* panel y aviso */
+  const uiOn=cur===CITY_STEP&&cityPh>2.6;cui.classList.toggle('on',uiOn);
+  if(uiOn&&!cityHint&&!cityTouched){cityHint=1;hint.classList.add('show');setTimeout(()=>hint.classList.remove('show'),5200);}
+  if(!uiOn)hint.classList.remove('show');
   /* etiquetas */
   const lvOn=G>.92&&cur===CITY_STEP;const boxes=[];
-  city.lms.forEach(l=>{if(!lvOn){l.d.style.opacity=0;return;}lmV.copy(l.v).applyMatrix4(cityG.matrixWorld);if(!place(l.d,lmV))return;
+  city.lms.forEach(l=>{if(!lvOn||(l.yr&&cityYr<l.yr-.3)){l.d.style.opacity=0;return;}lmV.copy(l.v).applyMatrix4(cityG.matrixWorld);if(!place(l.d,lmV))return;
     const x=parseFloat(l.d.style.left),y=parseFloat(l.d.style.top),w=l.d.offsetWidth||80,h=l.d.offsetHeight||22;
     if(boxes.some(b=>Math.abs(b[0]-x)<(b[2]+w)/2+4&&Math.abs(b[1]-y)<(b[3]+h)/2+2)){l.d.style.opacity=0;return;}boxes.push([x,y,w,h]);});
   if(lvOn){lmV.copy(city.nv).applyMatrix4(cityG.matrixWorld);if(place(city.north,lmV)){const x=parseFloat(city.north.style.left),y=parseFloat(city.north.style.top);if(boxes.some(b=>Math.abs(b[0]-x)<b[2]/2+12&&Math.abs(b[1]-y)<b[3]+14))city.north.style.opacity=0;}}else city.north.style.opacity=0;
@@ -2587,7 +2723,7 @@ function frame(t){requestAnimationFrame(frame);if(!vis)return;now=t;
      if(boxes.some(b=>Math.abs(b[0]-x)<(b[2]+w)/2&&Math.abs(b[1]-y)<(b[3]+h)/2))l.d.style.opacity=0;});}
   seaU.uT.value=t;clouds.forEach(c=>{const a=c.userData.a+t*.0000035;c.position.x=Math.cos(a)*c.userData.r;c.position.z=Math.sin(a)*c.userData.r;});
   ray.setFromCamera(mouse,camera);
-  if(city&&cur===CITY_STEP&&cph>3){const ch=ray.intersectObject(city.bmesh)[0],nb=ch?city.triB[ch.faceIndex]:-1;if(hov!==-1){hov=-1;}
+  if(city&&cur===CITY_STEP&&cph>3){const ch=ray.intersectObject(city.bmesh)[0];let nb=ch?city.triB[ch.faceIndex]:-1;if(nb>=0&&city.info[nb].yr&&cityYr<city.info[nb].yr-.5)nb=-1;if(hov!==-1){hov=-1;}
     if(nb!==CU.uH.value){CU.uH.value=nb;tip.style.opacity=nb>=0?1:0;if(nb>=0)tip.innerHTML=cityTip(nb);}}
   else{if(CU.uH.value!==-1){CU.uH.value=-1;tip.style.opacity=0;}
   const hit=cph>.2?null:ray.intersectObject(terrain)[0];const nh=hit?tris[hit.faceIndex].p:-1;
