@@ -212,6 +212,13 @@ button:active{transform:scale(.95)}
 .lbl3.big b{font-size:15px}
 .lbl3.ctry3{font-size:13px;color:#b7c0cf;font-weight:600}
 .lbl3.sea3{font-size:13px;color:#86a9cb;font-style:italic}
+.lbl3.cty3{transform:translate(-50%,calc(-100% - 10px));font:600 12px/1.2 Inter,sans-serif;color:#fff;background:rgba(13,17,25,.78);border:1px solid rgba(255,255,255,.18);padding:4px 9px;border-radius:99px;text-shadow:none;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:opacity .35s}
+.lbl3.cty3::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:10px;background:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,0))}
+.lbl3.cty3.sq{background:#E41E20;border-color:#E41E20}
+.lbl3.cty3.nth{background:none;border:0;box-shadow:none;font:800 13px Archivo,sans-serif;color:#1d2128;padding:0;transform:translate(-50%,-50%)}
+.lbl3.cty3.nth::after{display:none}
+.leg3 .csrc{font-size:12px;line-height:1.45;color:#aeb8c7;margin-top:10px}
+.leg3 .csrc a{color:#d6e2ff}
 .tip3{position:absolute;pointer-events:none;background:#121a28;-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);border:1px solid #33415a;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5;width:230px;opacity:0;color:#f3f1ea;z-index:2}
 .tip3 h4{margin:0 0 4px;font-size:15px}
 .tip3 .m{color:#a3aab6}
@@ -914,7 +921,7 @@ es:{brand:'ALBANIA <b>·</b> UE',nav:[['#mapa','Mapa'],['#tresd','3D'],['#ind','
  sec:['Agricultura','Industria y construcción','Comercio, transporte y hostelería','Resto de servicios'],
  d3H:'Albania en 3D: territorio, renta y sectores',d3Lede:'Cuatro escenas sobre las 12 prefecturas. Arrastra para girar el modelo y pasa el cursor (o toca) una prefectura para ver sus datos.',
  d3Gate:'Usa la tarjeta gráfica del dispositivo. En móviles antiguos puede ir lento.',
- d3Src:'Datos: INSTAT, Gross Domestic Product by Statistical Regions 2023. Relieve y fondo marino: SRTM y ETOPO1 (Terrain Tiles, AWS Open Data), con exageración vertical. Límites, lagos y ríos: Highcharts Map Collection y Natural Earth.',
+ d3Src:'Datos: INSTAT, Gross Domestic Product by Statistical Regions 2023. Relieve y fondo marino: SRTM y ETOPO1 (Terrain Tiles, AWS Open Data), con exageración vertical. Límites, lagos y ríos: Highcharts Map Collection y Natural Earth. Maqueta de Tirana: © colaboradores de OpenStreetMap (ODbL).',
  indH:'Indicadores nacionales clave', figs:[['8,4 %','Remesas sobre el PIB (2025)','2.560 M$ recibidos; UE-27: 0,8 %','Banco Mundial'],['12,5 M','Entradas de extranjeros (2025)','Un 6,6 % más que en 2024: más de cinco por habitante','INSTAT'],['43','PIB per cápita en PPA (UE-27 = 100, 2025)','Era 30 en 2014; Montenegro, 54','Eurostat'],['0,81','Índice de Desarrollo Humano (2023)','UE-27: 0,915 (media simple)','PNUD'],['39,4 %','Riesgo de pobreza o exclusión (AROPE, 2025)','Casi el doble que la UE-27 (20,9 %)','Eurostat, EU-SILC'],['105,2 %','Electricidad renovable sobre el consumo (2024)','UE-27: 49,9 %. Casi toda hidroeléctrica','Eurostat'],['57,0 %','Peso de la UE en el comercio de bienes de Albania (2025)','La UE compra el 68,6 % de sus exportaciones y le vende el 51,9 % de sus importaciones','Comisión Europea'],['30,6 %','Empleo en la agricultura (2024)','UE-27: 4,0 %','Eurostat']],
  adhH:'Proceso de adhesión: los seis clusters, abiertos en 13 meses',adhLede:'Del Acuerdo de Estabilización y Asociación a los primeros cierres provisionales de capítulos.',
  cl:['Fundamentos','Relaciones exteriores','Mercado interior','Competitividad y crecimiento inclusivo','Agenda verde y conectividad sostenible','Recursos, agricultura y cohesión'],opened:'Abierto el',
@@ -938,7 +945,7 @@ en:{brand:'ALBANIA <b>·</b> EU',nav:[['#mapa','Map'],['#tresd','3D'],['#ind','I
  sec:['Agriculture','Industry and construction','Trade, transport and hospitality','Other services'],
  d3H:'Albania in 3D: land, income and sectors',d3Lede:'Four scenes on the 12 prefectures. Drag to rotate the model and hover over (or tap) a prefecture to see its data.',
  d3Gate:'Uses the device’s graphics card. It may be slow on older phones.',
- d3Src:'Data: INSTAT, Gross Domestic Product by Statistical Regions 2023. Relief and seabed: SRTM and ETOPO1 (Terrain Tiles, AWS Open Data), vertically exaggerated. Boundaries, lakes and rivers: Highcharts Map Collection and Natural Earth.',
+ d3Src:'Data: INSTAT, Gross Domestic Product by Statistical Regions 2023. Relief and seabed: SRTM and ETOPO1 (Terrain Tiles, AWS Open Data), vertically exaggerated. Boundaries, lakes and rivers: Highcharts Map Collection and Natural Earth. Tirana model: © OpenStreetMap contributors (ODbL).',
  indH:'Key national indicators', figs:[['8.4%','Remittances, share of GDP (2025)','US$2.56 bn received; EU-27: 0.8%','World Bank'],['12.5 M','Foreign arrivals (2025)','Up 6.6% on 2024: more than five per inhabitant','INSTAT'],['43','GDP per capita in PPS (EU-27 = 100, 2025)','It was 30 in 2014; Montenegro, 54','Eurostat'],['0.81','Human Development Index (2023)','EU-27: 0.915 (simple average)','UNDP'],['39.4%','At risk of poverty or social exclusion (AROPE, 2025)','Almost twice the EU-27 (20.9%)','Eurostat, EU-SILC'],['105.2%','Renewable electricity relative to consumption (2024)','EU-27: 49.9%. Almost all hydropower','Eurostat'],['57.0%','EU share of Albania’s trade in goods (2025)','The EU buys 68.6% of its exports and supplies 51.9% of its imports','European Commission'],['30.6%','Employment in agriculture (2024)','EU-27: 4.0%','Eurostat']],
  adhH:'Accession: all six clusters opened in 13 months',adhLede:'From the Stabilisation and Association Agreement to the first provisionally closed chapters.',
  cl:['Fundamentals','External relations','Internal market','Competitiveness and inclusive growth','Green agenda and sustainable connectivity','Resources, agriculture and cohesion'],opened:'Opened',
@@ -962,7 +969,7 @@ fr:{brand:'ALBANIE <b>·</b> UE',nav:[['#mapa','Carte'],['#tresd','3D'],['#ind',
  sec:['Agriculture','Industrie et construction','Commerce, transport et hôtellerie','Autres services'],
  d3H:'L’Albanie en 3D : territoire, revenus et secteurs',d3Lede:'Quatre scènes sur les 12 préfectures. Faites glisser pour tourner le modèle et survolez (ou touchez) une préfecture pour voir ses données.',
  d3Gate:'Utilise la carte graphique de l’appareil. Peut être lent sur les téléphones anciens.',
- d3Src:'Données : INSTAT, Gross Domestic Product by Statistical Regions 2023. Relief et fonds marins : SRTM et ETOPO1 (Terrain Tiles, AWS Open Data), avec exagération verticale. Limites, lacs et fleuves : Highcharts Map Collection et Natural Earth.',
+ d3Src:'Données : INSTAT, Gross Domestic Product by Statistical Regions 2023. Relief et fonds marins : SRTM et ETOPO1 (Terrain Tiles, AWS Open Data), avec exagération verticale. Limites, lacs et fleuves : Highcharts Map Collection et Natural Earth. Maquette de Tirana : © contributeurs d’OpenStreetMap (ODbL).',
  indH:'Indicateurs nationaux clés', figs:[['8,4 %','Envois de fonds, part du PIB (2025)','2,56 Md$ reçus ; UE-27 : 0,8 %','Banque mondiale'],['12,5 M','Entrées d’étrangers (2025)','6,6 % de plus qu’en 2024 : plus de cinq par habitant','INSTAT'],['43','PIB par habitant en SPA (UE-27 = 100, 2025)','Il était de 30 en 2014 ; Monténégro, 54','Eurostat'],['0,81','Indice de développement humain (2023)','UE-27 : 0,915 (moyenne simple)','PNUD'],['39,4 %','Risque de pauvreté ou d’exclusion (AROPE, 2025)','Près du double de l’UE-27 (20,9 %)','Eurostat, EU-SILC'],['105,2 %','Électricité renouvelable rapportée à la consommation (2024)','UE-27 : 49,9 %. Presque entièrement hydraulique','Eurostat'],['57,0 %','Part de l’UE dans le commerce de biens de l’Albanie (2025)','L’UE achète 68,6 % de ses exportations et fournit 51,9 % de ses importations','Commission européenne'],['30,6 %','Emploi dans l’agriculture (2024)','UE-27 : 4,0 %','Eurostat']],
  adhH:'Adhésion : les six groupes de chapitres ouverts en 13 mois',adhLede:'De l’accord de stabilisation et d’association aux premiers chapitres provisoirement clôturés.',
  cl:['Fondamentaux','Relations extérieures','Marché intérieur','Compétitivité et croissance inclusive','Programme vert et connectivité durable','Ressources, agriculture et cohésion'],opened:'Ouvert le',
@@ -986,7 +993,7 @@ ro:{brand:'ALBANIA <b>·</b> UE',nav:[['#mapa','Hartă'],['#tresd','3D'],['#ind'
  sec:['Agricultură','Industrie și construcții','Comerț, transport și ospitalitate','Alte servicii'],
  d3H:'Albania în 3D: teritoriu, venituri și sectoare',d3Lede:'Patru scene despre cele 12 prefecturi.',
  d3Gate:'Folosește placa grafică a dispozitivului. Poate funcționa lent pe telefoanele mai vechi.',
- d3Src:'Date: INSTAT, Gross Domestic Product by Statistical Regions 2023. Relief și fund marin: SRTM și ETOPO1 (Terrain Tiles, AWS Open Data), cu exagerare verticală. Limite, lacuri și râuri: Highcharts Map Collection și Natural Earth.',
+ d3Src:'Date: INSTAT, Gross Domestic Product by Statistical Regions 2023. Relief și fund marin: SRTM și ETOPO1 (Terrain Tiles, AWS Open Data), cu exagerare verticală. Limite, lacuri și râuri: Highcharts Map Collection și Natural Earth. Macheta Tiranei: © contribuitorii OpenStreetMap (ODbL).',
  indH:'Indicatori naționali-cheie', figs:[['8,4 %','Remitențe, pondere în PIB (2025)','2,56 mld. $ primite; UE-27: 0,8 %','Banca Mondială'],['12,5 mil.','Intrări de străini (2025)','Cu 6,6 % mai mult decât în 2024: peste cinci pe locuitor','INSTAT'],['43','PIB pe locuitor în SPC (UE-27 = 100, 2025)','Era 30 în 2014; Muntenegru, 54','Eurostat'],['0,81','Indicele dezvoltării umane (2023)','UE-27: 0,915 (medie simplă)','PNUD'],['39,4 %','Risc de sărăcie sau excluziune socială (AROPE, 2025)','Aproape dublu față de UE-27 (20,9 %)','Eurostat, EU-SILC'],['105,2 %','Electricitate regenerabilă raportată la consum (2024)','UE-27: 49,9 %. Aproape toată hidro','Eurostat'],['57,0 %','Ponderea UE în comerțul cu bunuri al Albaniei (2025)','UE cumpără 68,6 % din exporturi și furnizează 51,9 % din importuri','Comisia Europeană'],['30,6 %','Ocuparea în agricultură (2024)','UE-27: 4,0 %','Eurostat']],
  adhH:'Aderarea: toate cele șase clustere, deschise în 13 luni',adhLede:'De la Acordul de stabilizare și de asociere la primele capitole închise provizoriu.',
  cl:['Elemente fundamentale','Relații externe','Piața internă','Competitivitate și creștere favorabilă incluziunii','Agenda verde și conectivitate durabilă','Resurse, agricultură și coeziune'],opened:'Deschis la',
@@ -1010,7 +1017,7 @@ it:{brand:'ALBANIA <b>·</b> UE',nav:[['#mapa','Mappa'],['#tresd','3D'],['#ind',
  sec:['Agricoltura','Industria e costruzioni','Commercio, trasporti e ospitalità','Altri servizi'],
  d3H:'L’Albania in 3D: territorio, reddito e settori',d3Lede:'Quattro scene sulle 12 prefetture. Trascina per ruotare il modello e passa il cursore (o tocca) una prefettura per vederne i dati.',
  d3Gate:'Usa la scheda grafica del dispositivo. Può essere lento sui telefoni meno recenti.',
- d3Src:'Dati: INSTAT, Gross Domestic Product by Statistical Regions 2023. Rilievo e fondale: SRTM e ETOPO1 (Terrain Tiles, AWS Open Data), con esagerazione verticale. Confini, laghi e fiumi: Highcharts Map Collection e Natural Earth.',
+ d3Src:'Dati: INSTAT, Gross Domestic Product by Statistical Regions 2023. Rilievo e fondale: SRTM e ETOPO1 (Terrain Tiles, AWS Open Data), con esagerazione verticale. Confini, laghi e fiumi: Highcharts Map Collection e Natural Earth. Plastico di Tirana: © contributori di OpenStreetMap (ODbL).',
  indH:'Indicatori nazionali chiave', figs:[['8,4 %','Rimesse in rapporto al PIL (2025)','2,56 mld $ ricevuti; UE-27: 0,8 %','Banca mondiale'],['12,5 mln','Ingressi di stranieri (2025)','Il 6,6 % in più rispetto al 2024: più di cinque per abitante','INSTAT'],['43','PIL pro capite in SPA (UE-27 = 100, 2025)','Era 30 nel 2014; Montenegro, 54','Eurostat'],['0,81','Indice di sviluppo umano (2023)','UE-27: 0,915 (media semplice)','UNDP'],['39,4 %','Rischio di povertà o esclusione sociale (AROPE, 2025)','Quasi il doppio dell’UE-27 (20,9 %)','Eurostat, EU-SILC'],['105,2 %','Elettricità rinnovabile rispetto ai consumi (2024)','UE-27: 49,9 %. Quasi tutta idroelettrica','Eurostat'],['57,0 %','Peso dell’UE nel commercio di beni dell’Albania (2025)','L’UE acquista il 68,6 % delle sue esportazioni e fornisce il 51,9 % delle importazioni','Commissione europea'],['30,6 %','Occupati in agricoltura (2024)','UE-27: 4,0 %','Eurostat']],
  adhH:'Adesione: tutti e sei i cluster aperti in 13 mesi',adhLede:'Dall’Accordo di stabilizzazione e associazione alle prime chiusure provvisorie dei capitoli.',
  cl:['Elementi fondamentali','Relazioni esterne','Mercato interno','Competitività e crescita inclusiva','Agenda verde e connettività sostenibile','Risorse, agricoltura e coesione'],opened:'Aperto il',
@@ -2097,7 +2104,7 @@ es:{btn:['1 · Territorio','2 · Renta','3 · Peso y sectores','4 · Agricultura
   ['05 · Dos Albanias','Peso de la agricultura en el VAB de cada prefectura','Del 2 % en Tiranë a más del 40 % en Berat, Fier y Dibër. Un centro metropolitano y terciario frente a una periferia con fuerte base agraria.'],
   ['06 · El paro','Desempleo por prefectura, media 2024-2025','Altura y color: tasa de paro. El anillo blanco marca la media del país (8,4 %). Lezhë (17,8 %), Elbasan (14,9 %) y Dibër (12,1 %) lo superan con creces; Gjirokastër (3,2 %), Fier (4,3 %) y Berat (4,9 %) quedan muy por debajo. Este mapa no coincide con el de la renta.'],
   ['07 · Un país que se vacía','Variación de la población, 2012-2023','El terreno se vuelve transparente: las columnas rojas se hunden donde se pierde población; solo crecen Tiranë (+18,5 %) y Durrës (+6,6 %). Gjirokastër (−29,9 %), Dibër (−24,5 %) y Berat (−24,1 %) pierden casi un cuarto de sus habitantes o más.'],
-  ['08 · Dónde vive la gente','Población frente a PIB por prefectura','Azul: % de la población (2025). Rojo: % del PIB (2023). Tiranë reúne el 32,2 % de los habitantes y genera el 43,9 % del PIB; el eje Tirana-Durrës concentra el 41,6 % de la población en el 8,4 % del territorio.']]},
+  ['08 · Dónde vive la gente','Población frente a PIB por prefectura','Azul: % de la población (2025). Rojo: % del PIB (2023). Tiranë reúne el 32,2 % de los habitantes y genera el 43,9 % del PIB; el eje Tirana-Durrës concentra el 41,6 % de la población en el 8,4 % del territorio.'],['09 · La capital, de cerca','Tirana, edificio a edificio','Una maqueta del centro: 1,4 × 1,5 km alrededor de la plaza Skanderbeg, con los 1.308 edificios que recoge OpenStreetMap a su altura. La prefectura de Tirana reúne el 32 % de la población y el 44 % del PIB del país, y el horizonte lo refleja: las torres de más de 100 metros son de los últimos años y varias siguen en obra.']],cCat:['Viviendas y otros','Comercio, oficinas y hoteles','Instituciones, cultura y educación','Lugares de culto','Torres de más de 60 m'],cHint:'Pasa el ratón o toca un edificio para ver su ficha; acércate con + para ver las plantas.',cSrc:'Edificios, calles y árboles: OpenStreetMap (ODbL), septiembre de 2026. Sin altura registrada, se estima por tipo de edificio.',cUn:'Edificio sin nombre',cCons:'en construcción',tH:'Altura',tEst:'estimada',tLv:'Plantas',lm:{sq:'Plaza Skanderbeg',pyr:'Pirámide de Tirana',eth:'Mezquita de Et’hem Bey',clk:'Torre del Reloj',opera:'Palacio de la Cultura',dt1:'Downtown One',alb:'Alban Tower',ic:'InterContinental (en obra)',gm:'Gran Mezquita',cat:'Catedral ortodoxa',mar:'Torre Marriott',st:'Estadio Air Albania',pm:'Sede del Gobierno'}},
 en:{btn:['1 · Land','2 · Income','3 · Share & sectors','4 · Agriculture'],load:'Load the 3D model',loading:'Loading 3D engine…',fail:'Could not load. Try again',err:'3D failed to start. Try again',zin:'Zoom in',zout:'Zoom out',
  places:['Montenegro','Kosovo','North Macedonia','Greece','Italy','Adriatic Sea','Ionian Sea'],
  sec:['Agriculture, forestry and fishing','Industry and construction','Trade, transport and hospitality','Other services'],ab:['Agr.','Ind.','Trade/hosp.','Serv.'],
@@ -2108,7 +2115,7 @@ en:{btn:['1 · Land','2 · Income','3 · Share & sectors','4 · Agriculture'],lo
   ['05 · Two Albanias','Agriculture’s share of GVA in each prefecture','From 2% in Tiranë to over 40% in Berat, Fier and Dibër: a metropolitan, service-based centre against a periphery with a strong farming base.'],
   ['06 · Unemployment','Unemployment by prefecture, 2024-2025 average','Height and colour: unemployment rate. The white ring marks the national average (8.4%). Lezhë (17.8%), Elbasan (14.9%) and Dibër (12.1%) are well above it; Gjirokastër (3.2%), Fier (4.3%) and Berat (4.9%) are far below. This map does not match the income map.'],
   ['07 · A country emptying out','Population change, 2012-2023','The ground turns transparent: red columns sink where population is lost; only Tiranë (+18.5%) and Durrës (+6.6%) grow. Gjirokastër (−29.9%), Dibër (−24.5%) and Berat (−24.1%) lose a quarter of their inhabitants or more.'],
-  ['08 · Where people live','Population versus GDP by prefecture','Blue: % of the population (2025). Red: % of GDP (2023). Tiranë has 32.2% of the inhabitants and produces 43.9% of GDP; the Tirana-Durrës axis holds 41.6% of the population on 8.4% of the land.']]},
+  ['08 · Where people live','Population versus GDP by prefecture','Blue: % of the population (2025). Red: % of GDP (2023). Tiranë has 32.2% of the inhabitants and produces 43.9% of GDP; the Tirana-Durrës axis holds 41.6% of the population on 8.4% of the land.'],['09 · The capital, up close','Tirana, building by building','A scale model of the centre: 1.4 × 1.5 km around Skanderbeg Square, with the 1,308 buildings mapped in OpenStreetMap at their height. Tirana prefecture holds 32% of the population and 44% of the country’s GDP, and the skyline shows it: the towers above 100 metres are all recent, and several are still being built.']],cCat:['Housing and other','Shops, offices and hotels','Institutions, culture and education','Places of worship','Towers above 60 m'],cHint:'Hover over or tap a building to see its details; zoom in with + to see the floors.',cSrc:'Buildings, streets and trees: OpenStreetMap (ODbL), September 2026. Where no height is mapped, it is estimated from the building type.',cUn:'Unnamed building',cCons:'under construction',tH:'Height',tEst:'estimated',tLv:'Floors',lm:{sq:'Skanderbeg Square',pyr:'Pyramid of Tirana',eth:'Et’hem Bey Mosque',clk:'Clock Tower',opera:'Palace of Culture',dt1:'Downtown One',alb:'Alban Tower',ic:'InterContinental (under construction)',gm:'Great Mosque',cat:'Orthodox Cathedral',mar:'Marriott Tower',st:'Air Albania Stadium',pm:'Prime Minister’s Office'}},
 fr:{btn:['1 · Territoire','2 · Revenus','3 · Part et secteurs','4 · Agriculture'],load:'Charger le modèle 3D',loading:'Chargement du moteur 3D…',fail:'Échec du chargement. Réessayer',err:'Erreur au démarrage de la 3D. Réessayer',zin:'Zoomer',zout:'Dézoomer',
  places:['Monténégro','Kosovo','Macédoine du Nord','Grèce','Italie','Mer Adriatique','Mer Ionienne'],
  sec:['Agriculture, sylviculture et pêche','Industrie et construction','Commerce, transport et hôtellerie','Autres services'],ab:['Agr.','Ind.','Com./hôt.','Serv.'],
@@ -2119,7 +2126,7 @@ fr:{btn:['1 · Territoire','2 · Revenus','3 · Part et secteurs','4 · Agricult
   ['05 · Deux Albanie','Part de l’agriculture dans la VAB de chaque préfecture','De 2 % à Tiranë à plus de 40 % à Berat, Fier et Dibër : un centre métropolitain et tertiaire face à une périphérie fortement agricole.'],
   ['06 · Le chômage','Chômage par préfecture, moyenne 2024-2025','Hauteur et couleur : taux de chômage. L’anneau blanc marque la moyenne nationale (8,4 %). Lezhë (17,8 %), Elbasan (14,9 %) et Dibër (12,1 %) la dépassent largement ; Gjirokastër (3,2 %), Fier (4,3 %) et Berat (4,9 %) restent bien en dessous. Cette carte ne coïncide pas avec celle du revenu.'],
   ['07 · Un pays qui se vide','Variation de la population, 2012-2023','Le relief devient transparent : les colonnes rouges s’enfoncent là où la population diminue ; seules Tiranë (+18,5 %) et Durrës (+6,6 %) progressent. Gjirokastër (−29,9 %), Dibër (−24,5 %) et Berat (−24,1 %) perdent un quart de leurs habitants ou plus.'],
-  ['08 · Où vivent les gens','Population et PIB par préfecture','Bleu : % de la population (2025). Rouge : % du PIB (2023). Tiranë réunit 32,2 % des habitants et produit 43,9 % du PIB ; l’axe Tirana-Durrës concentre 41,6 % de la population sur 8,4 % du territoire.']]},
+  ['08 · Où vivent les gens','Population et PIB par préfecture','Bleu : % de la population (2025). Rouge : % du PIB (2023). Tiranë réunit 32,2 % des habitants et produit 43,9 % du PIB ; l’axe Tirana-Durrës concentre 41,6 % de la population sur 8,4 % du territoire.'],['09 · La capitale de près','Tirana, bâtiment par bâtiment','Une maquette du centre : 1,4 × 1,5 km autour de la place Skanderbeg, avec les 1 308 bâtiments recensés par OpenStreetMap à leur hauteur. La préfecture de Tirana concentre 32 % de la population et 44 % du PIB du pays, et sa silhouette le montre : les tours de plus de 100 mètres sont toutes récentes et plusieurs sont encore en chantier.']],cCat:['Logements et autres','Commerces, bureaux et hôtels','Institutions, culture et enseignement','Lieux de culte','Tours de plus de 60 m'],cHint:'Survolez ou touchez un bâtiment pour voir sa fiche ; zoomez avec + pour voir les étages.',cSrc:'Bâtiments, rues et arbres : OpenStreetMap (ODbL), septembre 2026. Sans hauteur renseignée, elle est estimée selon le type de bâtiment.',cUn:'Bâtiment sans nom',cCons:'en chantier',tH:'Hauteur',tEst:'estimée',tLv:'Étages',lm:{sq:'Place Skanderbeg',pyr:'Pyramide de Tirana',eth:'Mosquée Et’hem Bey',clk:'Tour de l’Horloge',opera:'Palais de la Culture',dt1:'Downtown One',alb:'Alban Tower',ic:'InterContinental (en chantier)',gm:'Grande Mosquée',cat:'Cathédrale orthodoxe',mar:'Tour Marriott',st:'Stade Air Albania',pm:'Siège du gouvernement'}},
 ro:{btn:['1 · Teritoriu','2 · Venituri','3 · Pondere și sectoare','4 · Agricultură'],load:'Încarcă modelul 3D',loading:'Se încarcă motorul 3D…',fail:'Nu s-a putut încărca. Încearcă din nou',err:'Eroare la pornirea 3D. Încearcă din nou',zin:'Apropie',zout:'Depărtează',
  places:['Muntenegru','Kosovo','Macedonia de Nord','Grecia','Italia','Marea Adriatică','Marea Ionică'],
  sec:['Agricultură, silvicultură și pescuit','Industrie și construcții','Comerț, transport și ospitalitate','Alte servicii'],ab:['Agr.','Ind.','Com./osp.','Serv.'],
@@ -2130,7 +2137,7 @@ ro:{btn:['1 · Teritoriu','2 · Venituri','3 · Pondere și sectoare','4 · Agri
   ['05 · Două Albanii','Ponderea agriculturii în VAB-ul fiecărei prefecturi','De la 2 % în Tiranë la peste 40 % în Berat, Fier și Dibër: un centru metropolitan, axat pe servicii, față de o periferie cu o puternică bază agricolă.'],
   ['06 · Șomajul','Șomajul pe prefecturi, media 2024-2025','Înălțime și culoare: rata șomajului. Inelul alb marchează media națională (8,4 %). Lezhë (17,8 %), Elbasan (14,9 %) și Dibër (12,1 %) o depășesc cu mult; Gjirokastër (3,2 %), Fier (4,3 %) și Berat (4,9 %) rămân mult sub ea. Această hartă nu coincide cu cea a veniturilor.'],
   ['07 · O țară care se golește','Variația populației, 2012-2023','Relieful devine transparent: coloanele roșii coboară acolo unde populația scade; cresc doar Tiranë (+18,5 %) și Durrës (+6,6 %). Gjirokastër (−29,9 %), Dibër (−24,5 %) și Berat (−24,1 %) pierd un sfert din locuitori sau mai mult.'],
-  ['08 · Unde trăiesc oamenii','Populație și PIB pe prefecturi','Albastru: % din populație (2025). Roșu: % din PIB (2023). Tiranë are 32,2 % din locuitori și produce 43,9 % din PIB; axa Tirana-Durrës concentrează 41,6 % din populație pe 8,4 % din teritoriu.']]},
+  ['08 · Unde trăiesc oamenii','Populație și PIB pe prefecturi','Albastru: % din populație (2025). Roșu: % din PIB (2023). Tiranë are 32,2 % din locuitori și produce 43,9 % din PIB; axa Tirana-Durrës concentrează 41,6 % din populație pe 8,4 % din teritoriu.'],['09 · Capitala, de aproape','Tirana, clădire cu clădire','O machetă a centrului: 1,4 × 1,5 km în jurul pieței Skanderbeg, cu cele 1.308 clădiri cartografiate în OpenStreetMap, la înălțimea lor. Prefectura Tirana concentrează 32 % din populație și 44 % din PIB-ul țării, iar orizontul o arată: turnurile de peste 100 de metri sunt toate recente, iar mai multe sunt încă în construcție.']],cCat:['Locuințe și altele','Comerț, birouri și hoteluri','Instituții, cultură și educație','Lăcașuri de cult','Turnuri de peste 60 m'],cHint:'Treci cu mouse-ul sau atinge o clădire ca să-i vezi fișa; apropie-te cu + ca să vezi etajele.',cSrc:'Clădiri, străzi și copaci: OpenStreetMap (ODbL), septembrie 2026. Unde înălțimea nu e cartografiată, e estimată după tipul clădirii.',cUn:'Clădire fără nume',cCons:'în construcție',tH:'Înălțime',tEst:'estimată',tLv:'Etaje',lm:{sq:'Piața Skanderbeg',pyr:'Piramida din Tirana',eth:'Moscheea Et’hem Bey',clk:'Turnul cu Ceas',opera:'Palatul Culturii',dt1:'Downtown One',alb:'Alban Tower',ic:'InterContinental (în construcție)',gm:'Marea Moschee',cat:'Catedrala ortodoxă',mar:'Turnul Marriott',st:'Stadionul Air Albania',pm:'Sediul Guvernului'}},
 it:{btn:['1 · Territorio','2 · Reddito','3 · Peso e settori','4 · Agricoltura'],load:'Carica il modello 3D',loading:'Caricamento del motore 3D…',fail:'Impossibile caricare. Riprova',err:'Il 3D non si è avviato. Riprova',zin:'Ingrandisci',zout:'Riduci',
  places:['Montenegro','Kosovo','Macedonia del Nord','Grecia','Italia','Mare Adriatico','Mar Ionio'],
  sec:['Agricoltura, silvicoltura e pesca','Industria e costruzioni','Commercio, trasporti e ospitalità','Altri servizi'],ab:['Agr.','Ind.','Comm./osp.','Serv.'],
@@ -2141,7 +2148,7 @@ it:{btn:['1 · Territorio','2 · Reddito','3 · Peso e settori','4 · Agricoltur
   ['05 · Due Albanie','Peso dell’agricoltura sul VAL di ogni prefettura','Dal 2 % di Tirana a oltre il 40 % di Berat, Fier e Dibër: un centro metropolitano e terziario contro una periferia con una forte base agricola.'],
   ['06 · La disoccupazione','Disoccupazione per prefettura, media 2024-2025','Altezza e colore: tasso di disoccupazione. L’anello bianco indica la media nazionale (8,4 %). Lezhë (17,8 %), Elbasan (14,9 %) e Dibër (12,1 %) la superano di molto; Gjirokastër (3,2 %), Fier (4,3 %) e Berat (4,9 %) restano molto al di sotto. Questa mappa non coincide con quella del reddito.'],
   ['07 · Un paese che si svuota','Variazione della popolazione, 2012-2023','Il rilievo diventa trasparente: le colonne rosse sprofondano dove la popolazione cala; crescono solo Tirana (+18,5 %) e Durazzo (+6,6 %). Gjirokastër (−29,9 %), Dibër (−24,5 %) e Berat (−24,1 %) perdono un quarto degli abitanti o più.'],
-  ['08 · Dove vive la gente','Popolazione e PIL per prefettura','Blu: % della popolazione (2025). Rosso: % del PIL (2023). Tirana riunisce il 32,2 % degli abitanti e produce il 43,9 % del PIL; l’asse Tirana-Durazzo concentra il 41,6 % della popolazione sull’8,4 % del territorio.']]}
+  ['08 · Dove vive la gente','Popolazione e PIL per prefettura','Blu: % della popolazione (2025). Rosso: % del PIL (2023). Tirana riunisce il 32,2 % degli abitanti e produce il 43,9 % del PIL; l’asse Tirana-Durazzo concentra il 41,6 % della popolazione sull’8,4 % del territorio.'],['09 · La capitale da vicino','Tirana, edificio per edificio','Un plastico del centro: 1,4 × 1,5 km intorno a piazza Skanderbeg, con i 1.308 edifici mappati in OpenStreetMap alla loro altezza. La prefettura di Tirana concentra il 32 % della popolazione e il 44 % del PIL del paese, e lo skyline lo racconta: le torri oltre i 100 metri sono tutte recenti e diverse sono ancora in costruzione.']],cCat:['Abitazioni e altro','Negozi, uffici e hotel','Istituzioni, cultura e istruzione','Luoghi di culto','Torri oltre i 60 m'],cHint:'Passa il mouse o tocca un edificio per vederne la scheda; avvicinati con + per vedere i piani.',cSrc:'Edifici, strade e alberi: OpenStreetMap (ODbL), settembre 2026. Dove l’altezza non è mappata, è stimata in base al tipo di edificio.',cUn:'Edificio senza nome',cCons:'in costruzione',tH:'Altezza',tEst:'stimata',tLv:'Piani',lm:{sq:'Piazza Skanderbeg',pyr:'Piramide di Tirana',eth:'Moschea di Et’hem Bey',clk:'Torre dell’Orologio',opera:'Palazzo della Cultura',dt1:'Downtown One',alb:'Alban Tower',ic:'InterContinental (in costruzione)',gm:'Grande Moschea',cat:'Cattedrale ortodossa',mar:'Torre Marriott',st:'Stadio Air Albania',pm:'Sede del Governo'}}
 };
 const LOC={es:'es-ES',en:'en-GB',fr:'fr-FR',ro:'ro-RO',it:'it-IT'};
 const lang=()=> (window.ALB&&TX[window.ALB.lang])?window.ALB.lang:'es';
@@ -2170,7 +2177,9 @@ const S=[
  {cam:[-17,5.5,21],tgt:[0.5,-1.4,0],mode:'grey',ghost:1,bar:p=>p.dpop*.12,barC:p=>p.dpop>=0?ramp(p.dpop/19,0x9cc7e4,0x2c6e96,0x14456a):ramp(-p.dpop/30,0xf2b8a8,0xc0392b,0x5c0a10),stack:0,lab:p=>`<b>${p.n}</b>${sg(p.dpop)} %`,
   leg:()=>`<div>${tx().lPop}</div><div class="ramp" style="background:linear-gradient(90deg,#5c0a10,#c0392b,#f2b8a8,#9cc7e4,#2c6e96)"></div><div class="rl"><span>−29,9</span><span>0</span><span>+18,5</span></div>`},
  {cam:[-26,15,8],tgt:[0,3.2,0],mode:'grey',bar:p=>p.popsh*.13,barC:p=>new THREE.Color(0x3a7fc1),bar2:p=>p.share*.13,stack:0,lab:p=>`<b>${p.n}</b><span style="color:#8fc4ff">${pc1(p.popsh)}</span> · <span style="color:#ff8a80">${pc1(p.share)}</span>`,
-  leg:()=>`<div class="row"><i style="background:#3a7fc1"></i>${tx().lPopSh}</div><div class="row"><i style="background:#e0675f"></i>${tx().lGdpSh}</div>`}
+  leg:()=>`<div class="row"><i style="background:#3a7fc1"></i>${tx().lPopSh}</div><div class="row"><i style="background:#e0675f"></i>${tx().lGdpSh}</div>`},
+ {city:1,cam:[-8.3,7.3,11.2],tgt:[0,0,0],mode:'relief',bar:null,stack:0,lab:p=>'',
+  leg:()=>{const t=tx();return ['#e8e2d5','#cdd7e2','#e0c591','#e3b445','#7aa3cd'].map((c,i)=>`<div class="row"><i style="background:${c}"></i>${t.cCat[i]}</div>`).join('')+`<div class="csrc">${t.cHint}<br>${t.cSrc} <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>`;}}
 ];
 let ramp=null, api=null, pending=0, curS=0, gateState='loading';
 const stepsEl=document.getElementById('steps');
@@ -2366,9 +2375,11 @@ function go(n){cur=n;const s=S[n];
   cols.forEach((c,k)=>{const p=P[k];c.b0=c.b;c.b1=s.bar?s.bar(p):0;c.bc0.copy(c.bc);if(s.bar)c.bc1.copy(s.barC(p));c.s0=c.s;c.s1=s.stack;c.t0=now+700+(p.z-zmin)*60;
     c.c20=c.c2;c.c21=s.bar2?s.bar2(p):0;c.r0=c.ring.material.opacity;c.r1=s.ring?.9:0;if(s.ring)c.ry=s.ring;});
   gh0=gh;gh1=s.ghost?.28:1;ght0=now;
-  const f=fit();camT={t0:now,d:2400,p0:camera.position.clone(),p1:new THREE.Vector3(s.cam[0]*f,s.cam[1]*f,s.cam[2]*f),q0:controls.target.clone(),q1:new THREE.Vector3(...s.tgt)};
+  const f=fit();cityGo(s);
+  if(s.city){const q1=new THREE.Vector3(TCX,CITY_Y+.22,TCZ),fc=camera.aspect<.8?1.7:camera.aspect<1.2?1.35:1;camT={t0:now,d:2800,p0:camera.position.clone(),p1:q1.clone().add(new THREE.Vector3(...s.cam).multiplyScalar(fc)),q0:controls.target.clone(),q1};}
+  else camT={t0:now,d:2400,p0:camera.position.clone(),p1:new THREE.Vector3(s.cam[0]*f,s.cam[1]*f,s.cam[2]*f),q0:controls.target.clone(),q1:new THREE.Vector3(...s.tgt)};
   controls.autoRotate=false;}
-function zoom(fac){camT=null;const t=controls.target,off=camera.position.clone().sub(t);const L=off.length()*fac;if(L<12||L>80)return;camera.position.copy(t.clone().add(off.setLength(L)));}
+function zoom(fac){camT=null;const t=controls.target,off=camera.position.clone().sub(t);const L=off.length()*fac,lim=S[cur].city?[3.2,30]:[12,80];if(L<lim[0]||L>lim[1])return;camera.position.copy(t.clone().add(off.setLength(L)));}
 document.getElementById('zin').onclick=()=>zoom(.82);document.getElementById('zout').onclick=()=>zoom(1.22);
 function resize(){CW=stage.clientWidth;CH=stage.clientHeight;renderer.setSize(CW,CH,false);camera.aspect=CW/CH;if(innerWidth>860){const sh=Math.round(Math.min(410,CW*.38)*.5);camera.setViewOffset(CW,CH,-sh,0,CW,CH);}else camera.clearViewOffset();camera.updateProjectionMatrix();}
 const ro=new ResizeObserver(resize);ro.observe(stage);resize();
@@ -2384,9 +2395,118 @@ const tv=new THREE.Vector3(),hl=new THREE.Color(),red=new THREE.Color(0xE41E20);
 function place(el,v){tv.copy(v).project(camera);if(tv.z>1||Math.abs(tv.x)>1.1||Math.abs(tv.y)>1.1){el.style.opacity=0;return false;}
   el.style.opacity=1;el.style.left=((tv.x+1)/2*CW)+'px';el.style.top=((1-tv.y)/2*CH)+'px';return true;}
 const lv=new THREE.Vector3();
+const CITY_STEP=8;
+/* ---------- 09 · Tirana: maqueta del centro (© OpenStreetMap contributors, ODbL) ---------- */
+const CS=.005,CITY_Y=1.25,TIRLL=[19.8188,41.3275],TCX=px(TIRLL[0]),TCZ=pz(TIRLL[1]),TCY=Math.max(0,demLL(...TIRLL))*VEX+.03;
+const CU={uP:{value:0},uB:{value:0},uH:{value:-1}};
+const CCOL=[0xe8e2d5,0xcdd7e2,0xe0c591,0xe3b445,0x7aa3cd];
+let city=null,cityReq=null,cityPh=0,cityTgt=0,cityLast=0;
+const cityG=new THREE.Group();cityG.visible=false;scene.add(cityG);scene.add(sun.target);
+const SUN0=sun.position.clone();
+function cityShader(mat,kind){mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,CU);
+  const v=kind==='b'?'attribute float aDel;attribute float aWin;attribute float aId;uniform float uP;varying float vY;varying float vWall;varying float vWin;varying float vId;':'attribute float aDel;uniform float uP;';
+  const g='float gk=clamp((uP-aDel*.7)/.3,0.,1.);gk=1.-pow(1.-gk,3.);'+(kind==='b'?'vY=position.y;vWall=1.-abs(normal.y);vWin=aWin;vId=aId;transformed.y*=max(gk,.002);':'transformed*=max(gk,.002);');
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\n'+v).replace('#include <begin_vertex>','#include <begin_vertex>\n'+g);
+  if(kind==='b')sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uB;uniform float uH;varying float vY;varying float vWall;varying float vWin;varying float vId;')
+    .replace('#include <color_fragment>','#include <color_fragment>\n{float fl=fract(vY/'+(3.2*CS).toFixed(5)+');float w=smoothstep(.30,.40,fl)*(1.-smoothstep(.78,.88,fl));diffuseColor.rgb*=1.-w*vWin*vWall*uB;if(abs(vId-uH)<.5)diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.894,.118,.125),.55);}');};
+  mat.customProgramCacheKey=()=>'city'+kind;}
+function buildCity(D){
+  const[X0,Y0,X1,Y1]=D.box,bx=(X0+X1)/2,by=(Y0+Y1)/2,W=(X1-X0)*CS,DP=(Y1-Y0)*CS,L=(x,y)=>[(x/10-bx)*CS,(y/10-by)*CS];
+  const hsh=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0)/4294967296;};
+  /* tablero: base oscura, filete rojo y papel */
+  const base=new THREE.Mesh(new THREE.BoxGeometry(W+.18,.16,DP+.18).translate(0,-.085,0),new THREE.MeshStandardMaterial({color:0x1d2128,roughness:.55,metalness:.1}));base.castShadow=true;base.receiveShadow=true;cityG.add(base);
+  const band=new THREE.Mesh(new THREE.BoxGeometry(W+.19,.026,DP+.19).translate(0,-.02,0),new THREE.MeshStandardMaterial({color:0xE41E20,roughness:.5}));cityG.add(band);
+  const paper=new THREE.Mesh(new THREE.PlaneGeometry(W,DP).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:0xb4ad9e,roughness:1}));paper.position.y=.0005;paper.receiveShadow=true;cityG.add(paper);
+  /* calles */
+  {const P=[],N=[],y=.0016;const tri=(a,b,c)=>{if((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])>0){const t=b;b=c;c=t;}P.push(a[0],y,a[1],b[0],y,b[1],c[0],y,c[1]);N.push(0,1,0,0,1,0,0,1,0);};
+   D.r.forEach(([w,f])=>{const hw=w*CS/2,pts=[];for(let i=0;i<f.length;i+=2)pts.push(L(f[i],f[i+1]));
+     for(let i=0;i<pts.length-1;i++){const[a0,a1]=pts[i],[b0,b1]=pts[i+1],dx=b0-a0,dz=b1-a1,l=Math.hypot(dx,dz)||1,nx=-dz/l*hw,nz=dx/l*hw;
+       const A=[a0+nx,a1+nz],B=[b0+nx,b1+nz],C=[b0-nx,b1-nz],E=[a0-nx,a1-nz];tri(A,C,B);tri(A,E,C);}
+     pts.forEach(([cx,cz],k)=>{if(k===0||k===pts.length-1)return;for(let s=0;s<8;s++){const a=s/8*Math.PI*2,b=(s+1)/8*Math.PI*2;tri([cx,cz],[cx+Math.cos(b)*hw,cz+Math.sin(b)*hw],[cx+Math.cos(a)*hw,cz+Math.sin(a)*hw]);}});});
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));
+   const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0xe7e2d6,roughness:1}));m.receiveShadow=true;cityG.add(m);}
+  /* edificios: muros, cubiertas planas, a cuatro aguas y cúpulas */
+  const P=[],N=[],C=[],DL=[],WN=[],ID=[],triB=[],info=[],col=new THREE.Color(),v3=new THREE.Vector3(),u3=new THREE.Vector3(),w3=new THREE.Vector3();
+  const WIN=[.16,.2,.12,0,.32];
+  D.b.forEach((b,bi)=>{const[cat,hd,est,roof,ni,lv,typ,f,holes]=b,h=hd/10*CS;
+    const ring=[];for(let i=0;i<f.length;i+=2)ring.push(L(f[i],f[i+1]));
+    const hs=holes.map(q=>{const r=[];for(let i=0;i<q.length;i+=2)r.push(L(q[i],q[i+1]));return r;});
+    const sa=r=>{let s=0;for(let i=0;i<r.length;i++){const a=r[i],c=r[(i+1)%r.length];s+=a[0]*c[1]-c[0]*a[1];}return s/2;};
+    if(sa(ring)<0)ring.reverse();hs.forEach(r=>{if(sa(r)>0)r.reverse();});
+    let cx=0,cz=0;ring.forEach(p=>{cx+=p[0]/ring.length;cz+=p[1]/ring.length;});
+    const areaM=Math.abs(sa(ring))/(CS*CS),r0=hsh(String(bi));
+    col.setHex(CCOL[cat]);col.offsetHSL(0,0,(r0-.5)*.06);
+    const del=Math.min(1,Math.hypot((cx/CS+bx),(cz/CS+by))/1250)*.92+r0*.08,win=WIN[cat];
+    const push=(a,bb,c,nx,ny,nz,shade)=>{P.push(...a,...bb,...c);for(let k=0;k<3;k++){N.push(nx,ny,nz);C.push(col.r*shade,col.g*shade,col.b*shade);DL.push(del);WN.push(win);ID.push(bi);}triB.push(bi);};
+    const face=(a,bb,c,shade)=>{v3.set(...bb).sub(u3.set(...a));w3.set(...c).sub(u3.set(...a));v3.cross(w3).normalize();if(v3.y<-.001){push(a,c,bb,-v3.x,-v3.y,-v3.z,shade);}else push(a,bb,c,v3.x,v3.y,v3.z,shade);};
+    /* muros */
+    [ring,...hs].forEach(r=>{for(let i=0;i<r.length;i++){const[a0,a1]=r[i],[b0,b1]=r[(i+1)%r.length],dx=b0-a0,dz=b1-a1,l=Math.hypot(dx,dz);if(l<1e-6)continue;const nx=dz/l,nz=-dx/l;
+      const A0=[a0,0,a1],B0=[b0,0,b1],A1=[a0,h,a1],B1=[b0,h,b1];push(A0,B1,B0,nx,0,nz,.93);push(A0,A1,B1,nx,0,nz,.93);}});
+    /* cubierta */
+    if(roof===1&&!hs.length){const rh=(/Piramida/.test((D.names[ni]||[''])[0])?14:Math.max(1.5,Math.min(8,Math.sqrt(areaM)*.3)))*CS,ap=[cx,h+rh,cz];
+      for(let i=0;i<ring.length;i++){const[a0,a1]=ring[i],[b0,b1]=ring[(i+1)%ring.length];face([a0,h,a1],[b0,h,b1],ap,1.02);}}
+    else{const tri=THREE.ShapeUtils.triangulateShape(ring.map(p=>new THREE.Vector2(p[0],p[1])),hs.map(r=>r.map(p=>new THREE.Vector2(p[0],p[1]))));const all=[ring,...hs].flat();
+      tri.forEach(([i,j,k])=>{if(!all[i]||!all[j]||!all[k])return;face([all[i][0],h,all[i][1]],[all[j][0],h,all[j][1]],[all[k][0],h,all[k][1]],1.04);});
+      if(roof===2){const R=Math.min(13,Math.max(3,Math.sqrt(areaM)*.33))*CS,LA=6,LO=18;
+        for(let i=0;i<LA;i++)for(let j=0;j<LO;j++){const p=(t,s)=>{const th=t/LA*Math.PI/2,ph=s/LO*Math.PI*2;return[cx+R*Math.cos(th)*Math.cos(ph),h+R*Math.sin(th),cz+R*Math.cos(th)*Math.sin(ph)];};
+          const a=p(i,j),bb=p(i,j+1),c=p(i+1,j+1),d=p(i+1,j);face(a,bb,c,1.06);if(i<LA-1)face(a,c,d,1.06);}}}
+    let top=h;if(roof===1)top+=(/Piramida/.test((D.names[ni]||[''])[0])?14:3)*CS;if(roof===2)top+=Math.min(13,Math.max(3,Math.sqrt(areaM)*.33))*CS;
+    info.push({cat,h:hd/10,est,ni,lv,typ,cx,cz,top});});
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));
+  g.setAttribute('aDel',new THREE.Float32BufferAttribute(DL,1));g.setAttribute('aWin',new THREE.Float32BufferAttribute(WN,1));g.setAttribute('aId',new THREE.Float32BufferAttribute(ID,1));
+  g.computeBoundingSphere();
+  const bm=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.82,metalness:0});cityShader(bm,'b');
+  const bmesh=new THREE.Mesh(g,bm);bmesh.castShadow=true;bmesh.receiveShadow=true;cityG.add(bmesh);
+  /* árboles */
+  const nT=D.t.length/2,tg=new THREE.IcosahedronGeometry(1,1),tm=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.9,flatShading:true});cityShader(tm,'t');
+  const trees=new THREE.InstancedMesh(tg,tm,nT),dl=new Float32Array(nT),mx=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new THREE.Vector3(),ps=new THREE.Vector3(),tc=new THREE.Color();
+  for(let i=0;i<nT;i++){const[x,z]=L(D.t[2*i],D.t[2*i+1]),r=hsh('t'+i),s=(2.6+r*1.8)*CS;ps.set(x,s*1.05,z);sc.set(s,s*1.15,s);mx.compose(ps,q,sc);trees.setMatrixAt(i,mx);
+    tc.setHSL(.24+r*.07,.38+r*.12,.33+r*.08);trees.setColorAt(i,tc);dl[i]=Math.min(1,Math.hypot(D.t[2*i]/10,D.t[2*i+1]/10)/1250)*.92+r*.08;}
+  tg.setAttribute('aDel',new THREE.InstancedBufferAttribute(dl,1));trees.castShadow=true;trees.receiveShadow=true;cityG.add(trees);
+  /* haz de luz entre Tirana en el mapa y la maqueta */
+  const beamM=new THREE.MeshBasicMaterial({color:0xffe08a,transparent:true,opacity:.5,depthWrite:false,blending:THREE.AdditiveBlending,fog:false});
+  const beam=new THREE.Mesh(new THREE.CylinderGeometry(.03,.09,1,16,1,true).translate(0,.5,0),beamM);scene.add(beam);
+  const pinRing=new THREE.Mesh(new THREE.TorusGeometry(.22,.022,8,48),new THREE.MeshBasicMaterial({color:0xffe08a,transparent:true,opacity:.9,fog:false}));pinRing.rotation.x=Math.PI/2;pinRing.position.set(TCX,TCY+.02,TCZ);scene.add(pinRing);
+  /* etiquetas de monumentos */
+  const LMK=[['sq',null],['pyr',/Piramida/],['eth',/Et'hem/],['clk',/Kulla e Sahatit/],['opera',/Pallati i Kultur/],['dt1',/Downtown One/],['alb',/Alban Tower/],['ic',/InterContinental/],['gm',/Namazgj/],['cat',/Ngjallja/],['mar',/Marriott/],['st',/Air Albania/],['pm',/Kryeministria/]];
+  const lms=[];LMK.forEach(([k,re])=>{let best=null;if(!re)best={cx:(0-bx)*CS,cz:(0-by)*CS,top:.02};else info.forEach(it=>{const n=(D.names[it.ni]||[''])[0];if(re.test(n)&&(!best||it.top>best.top))best=it;});
+    if(!best)return;const d=document.createElement('div');d.className='lbl3 cty3'+(k==='sq'?' sq':'');stage.appendChild(d);lms.push({k,d,v:new THREE.Vector3(best.cx,best.top+.02,best.cz)});});
+  const north=document.createElement('div');north.className='lbl3 cty3 nth';north.textContent='N';stage.appendChild(north);
+  return {D,bmesh,trees,triB,info,beam,pinRing,lms,north,nv:new THREE.Vector3(0,.02,-DP/2-.12),W,DP};
+}
+function cityLoad(){if(cityReq)return cityReq;cityReq=fetch('data/tirana.json').then(r=>r.ok?r.json():Promise.reject()).then(D=>{city=buildCity(D);cityRelang();}).catch(()=>{cityReq=null;});return cityReq;}
+function cityRelang(){if(!city)return;const t=tx();city.lms.forEach(l=>l.d.textContent=t.lm[l.k]);}
+function cityTip(i){const t=tx(),it=city.info[i],nm=city.D.names[it.ni];const h=it.h.toLocaleString(LOC[lang()],{maximumFractionDigits:it.h>=20?0:1});
+  return `<h4>${nm?esc3(nm[0]):t.cUn}</h4>${nm&&nm[1]&&nm[1]!==nm[0]?`<div class="m">${esc3(nm[1])}</div>`:''}<div><span class="m">${t.cCat[it.cat]}</span>${it.typ==='construction'?' · '+t.cCons:''}</div><div><span class="m">${t.tH}:</span> ${h} m${it.est?' <span class="m">('+t.tEst+')</span>':''}</div>${it.lv?`<div><span class="m">${t.tLv}:</span> ${it.lv}</div>`:''}`;}
+const esc3=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function cityGo(s){cityTgt=s.city?1:0;if(s.city)cityLoad();}
+setTimeout(()=>cityLoad(),2500);
+const CB=new THREE.Vector3(TCX,CITY_Y,TCZ),lmV=new THREE.Vector3();
+function cityFrame(t){const dt=Math.min(.1,(t-(cityLast||t))/1000);cityLast=t;
+  if(!city){cityG.visible=false;return 0;}
+  cityPh=cityTgt?Math.min(3.6,cityPh+dt):Math.max(0,cityPh-dt*3);
+  const A=ease(cityPh/1.3),G=Math.max(0,Math.min(1,(cityPh-.9)/2.4));
+  cityG.visible=cityPh>.001;city.beam.visible=city.pinRing.visible=cityG.visible;
+  if(cityG.visible){const s=.04+.96*A;cityG.scale.set(s,s,s);cityG.position.set(TCX,TCY+(CITY_Y-TCY)*A,TCZ);cityG.rotation.y=(1-A)*-.6;cityG.updateMatrixWorld();
+    CU.uP.value=G;city.bmesh.castShadow=city.trees.castShadow=G>.98;
+    const bot=cityG.position.y-.17*s;city.beam.position.set(TCX,TCY,TCZ);city.beam.scale.set(1,Math.max(.001,bot-TCY),1);city.beam.material.opacity=.45*A;
+    city.pinRing.material.opacity=.9*A;const pr=1+.25*Math.sin(t/420);city.pinRing.scale.set(pr,pr,pr);
+    const d=camera.position.distanceTo(controls.target);CU.uB.value=Math.max(0,Math.min(1,(8.5-d)/3))*.9;
+    sun.target.position.copy(CB);sun.position.copy(CB).add(SUN0.clone().multiplyScalar(.8));Object.assign(sun.shadow.camera,{left:-5.6,right:5.6,top:5.6,bottom:-5.6,near:1,far:70});}
+  else{sun.target.position.set(0,0,0);sun.position.copy(SUN0);Object.assign(sun.shadow.camera,{left:-22,right:22,top:22,bottom:-22,near:1,far:90});}
+  sun.shadow.camera.updateProjectionMatrix();
+  /* etiquetas */
+  const lvOn=G>.92&&cur===CITY_STEP;const boxes=[];
+  city.lms.forEach(l=>{if(!lvOn){l.d.style.opacity=0;return;}lmV.copy(l.v).applyMatrix4(cityG.matrixWorld);if(!place(l.d,lmV))return;
+    const x=parseFloat(l.d.style.left),y=parseFloat(l.d.style.top),w=l.d.offsetWidth||80,h=l.d.offsetHeight||22;
+    if(boxes.some(b=>Math.abs(b[0]-x)<(b[2]+w)/2+4&&Math.abs(b[1]-y)<(b[3]+h)/2+2)){l.d.style.opacity=0;return;}boxes.push([x,y,w,h]);});
+  if(lvOn){lmV.copy(city.nv).applyMatrix4(cityG.matrixWorld);if(place(city.north,lmV)){const x=parseFloat(city.north.style.left),y=parseFloat(city.north.style.top);if(boxes.some(b=>Math.abs(b[0]-x)<b[2]/2+12&&Math.abs(b[1]-y)<b[3]+14))city.north.style.opacity=0;}}else city.north.style.opacity=0;
+  return cityPh;}
+
 function frame(t){requestAnimationFrame(frame);if(!vis)return;now=t;
   if(camT){const k=eio(Math.min(1,(t-camT.t0)/camT.d));camera.position.lerpVectors(camT.p0,camT.p1,k);controls.target.lerpVectors(camT.q0,camT.q1,k);if(k>=1){camT=null;controls.autoRotate=true;controls.autoRotateSpeed=.3;}}
   controls.update();
+  const cph=cityFrame(t);
   {const k=ease((t-ght0)/1200);gh=gh0+(gh1-gh0)*k;for(const m of [terrain.material,sea.material,seaMesh&&seaMesh.material]){if(!m)continue;m.transparent=gh<.999;m.opacity=m===terrain.material?gh:Math.max(.12,gh*.9);m.depthWrite=gh>.6;}}
   let dirty=hov!==lastHov;
   for(let i=0;i<tris.length;i++){const tr=tris[i],k=ease((t-tr.t0)/1200);if(k<1||dirty||tr._k!==1){tr.col.copy(tr.c0).lerp(tr.c1,k);tr._k=k;hl.copy(tr.col);if(tr.p===hov)hl.lerp(red,.35);
@@ -2404,14 +2524,18 @@ function frame(t){requestAnimationFrame(frame);if(!vis)return;now=t;
    order.forEach(k=>{const el=labels[k];if(el.style.opacity==='0'||!el._h)return;const w=el.offsetWidth||60,h=el.offsetHeight||30;let x=parseFloat(el.style.left),y=parseFloat(el.style.top),dy=0;
      for(let tries=0;tries<4;tries++){const hit=boxes.some(b=>Math.abs(b[0]-x)<(b[2]+w)/2-2&&Math.abs(b[1]-(y-dy))<(b[3]+h)/2-2);if(!hit)break;dy+=h*.75;}
      if(dy>h*2.5){el.style.opacity=.0;return;}el.style.top=(y-dy)+'px';boxes.push([x,y-dy,w,h]);});
-   plabels.forEach(l=>{if(!place(l.d,l.v))return;const x=parseFloat(l.d.style.left),y=parseFloat(l.d.style.top),w=l.d.offsetWidth||60,h=l.d.offsetHeight||16;
+   plabels.forEach(l=>{if(cph>.2){l.d.style.opacity=0;return;}if(!place(l.d,l.v))return;const x=parseFloat(l.d.style.left),y=parseFloat(l.d.style.top),w=l.d.offsetWidth||60,h=l.d.offsetHeight||16;
      if(boxes.some(b=>Math.abs(b[0]-x)<(b[2]+w)/2&&Math.abs(b[1]-y)<(b[3]+h)/2))l.d.style.opacity=0;});}
   seaU.uT.value=t;clouds.forEach(c=>{const a=c.userData.a+t*.0000035;c.position.x=Math.cos(a)*c.userData.r;c.position.z=Math.sin(a)*c.userData.r;});
-  ray.setFromCamera(mouse,camera);const hit=ray.intersectObject(terrain)[0];const nh=hit?tris[hit.faceIndex].p:-1;
-  if(nh!==hov){hov=nh;tip.style.opacity=hov>=0?1:0;if(hov>=0)tip.innerHTML=tipHtml(P[hov]);}
+  ray.setFromCamera(mouse,camera);
+  if(city&&cur===CITY_STEP&&cph>3){const ch=ray.intersectObject(city.bmesh)[0],nb=ch?city.triB[ch.faceIndex]:-1;if(hov!==-1){hov=-1;}
+    if(nb!==CU.uH.value){CU.uH.value=nb;tip.style.opacity=nb>=0?1:0;if(nb>=0)tip.innerHTML=cityTip(nb);}}
+  else{if(CU.uH.value!==-1){CU.uH.value=-1;tip.style.opacity=0;}
+  const hit=cph>.2?null:ray.intersectObject(terrain)[0];const nh=hit?tris[hit.faceIndex].p:-1;
+  if(nh!==hov){hov=nh;tip.style.opacity=hov>=0?1:0;if(hov>=0)tip.innerHTML=tipHtml(P[hov]);}}
   renderer.render(scene,camera);}
 requestAnimationFrame(frame);
-return {go,relang:()=>{plabels.forEach((l,i)=>l.d.textContent=tx().places[i]);labels.forEach(l=>l._h=null);if(hov>=0)tip.innerHTML=tipHtml(P[hov]);}};
+return {go,relang:()=>{cityRelang();if(CU.uH.value>=0)tip.innerHTML=cityTip(CU.uH.value);plabels.forEach((l,i)=>l.d.textContent=tx().places[i]);labels.forEach(l=>l._h=null);if(hov>=0)tip.innerHTML=tipHtml(P[hov]);}};
 }
 }
 </script>
