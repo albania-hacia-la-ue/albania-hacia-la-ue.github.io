@@ -1736,7 +1736,7 @@ function viz(id){
     return `<div style="width:100%"><div class="share"><i style="width:${ti.share}%;background:#E41E20"></i>${rest.map((p,i)=>`<i style="width:${p.share}%;background:${['#F0B9B3','#EFE7E6'][i%2]}"></i>`).join('')}</div>
       <div class="hb" style="margin-top:14px">${s.slice(0,5).map(p=>`<div class="r"><span>${p.n}</span><i style="width:${p.share/44*100}%;background:${p===ti?'#E41E20':'#F0B9B3'}"></i><b>${pct(p.share)}</b></div>`).join('')}<div class="r"><span>…</span><i style="width:0"></i><b></b></div></div></div>`; }
   if (id==='tour') return `<div class="cols"><div class="c"><b>${fmtFig(11.7,1,'M')}</b><i style="height:${11.7/12.5*80}%;background:#e8c98c"></i>2024</div><div class="c"><b>${fmtFig(12.5,1,'M')}</b><i style="height:80%;background:#B8862B"></i>2025</div></div>`;
-  if (id==='hdi') return `<div class="cols"><div class="c"><b>${num(0.81,3)}</b><i style="height:${0.81/0.915*85}%;background:#E41E20"></i>${L==='fr'?'Albanie':'Albania'}</div><div class="c"><b>${num(0.915,3)}</b><i style="height:85%;background:#003399"></i>${L==='en'?'EU-27':'UE-27'}</div></div>`;
+  if (id==='hdi') return `<div class="cols"><div class="c"><b>${num(0.864,3)}</b><i style="height:${0.864/0.920*85}%;background:#E41E20"></i>${L==='fr'?'Albanie':'Albania'}</div><div class="c"><b>${num(0.920,3)}</b><i style="height:85%;background:#003399"></i>${L==='en'?'EU-27':'UE-27'}</div></div>`;
   if (id==='gdp') return `<div class="cols"><div class="c"><b>30</b><i style="height:${30*.85}%;background:#F0B9B3"></i>${L==='fr'?'Albanie':'Albania'} · 2014</div><div class="c"><b>43</b><i style="height:${43*.85}%;background:#E41E20"></i>${L==='fr'?'Albanie':'Albania'} · 2025</div><div class="c"><b>100</b><i style="height:85%;background:#003399"></i>${L==='en'?'EU-27':'UE-27'}</div></div>`;
   if (id==='ch') { const C = 2*Math.PI*70, f = 4/33;
     return `<svg class="donut" viewBox="0 0 180 180"><circle cx="90" cy="90" r="70" fill="none" stroke="#dbe2f5" stroke-width="22"/><circle class="dn" cx="90" cy="90" r="70" fill="none" stroke="#FFCC00" stroke-width="22" pathLength="100" stroke-dasharray="${f*100} 100" transform="rotate(-90 90 90)"/><text x="90" y="98" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="40" fill="var(--ink)">4/33</text></svg>`; }
@@ -1767,7 +1767,7 @@ const CC = {al:'#E41E20',me:'#2A7AB0',rs:'#E0A040',mk:'#5F9A4A',ba:'#8456C8',xk:
 const CI = [
  {k:'pps',d:0,v:{al:43,me:54,rs:52,mk:43,ba:36,eu:100},src:'Eurostat, tec00114 · 2025'},
  {k:'gdp',d:0,v:{al:142,me:139,rs:136,mk:133,ba:137,xk:156,eu:120},src:'Eurostat, tec00115 · 2013 = 100 → 2024'},
- {k:'hdi',d:3,v:{al:.810,me:.862,rs:.833,mk:.815,ba:.804,eu:.915},src:'PNUD, IDH 2025 · 2023'},
+ {k:'hdi',d:3,v:{al:.864,me:.872,rs:.842,mk:.826,ba:.822,eu:.920},src:'PNUD, IDH 2026 · 2025'},
  {k:'une',d:1,v:{al:10.7,me:13.2,rs:7.2,mk:12.3,ba:10.7,eu:5.9},src:'Banco Mundial (OIT) · 2024'},
  {k:'yun',d:1,v:{al:25.6,me:23.9,rs:21.4,mk:28.7,ba:27.3,eu:16.2},src:'Banco Mundial (OIT) · 2024'},
  {k:'rem',d:1,v:{al:8.4,me:9.7,rs:6.6,mk:2.4,ba:10.7,xk:17.3,eu:0.8},src:'Banco Mundial (WDI) · último dato disponible (AL: 2024)'},
@@ -1873,7 +1873,7 @@ const cvYears = (a, e, T) => { const d = (a - e)/100; if (CVV0 >= T) return 0; i
 
 /* ---------- metodología y fuentes: qué mide cada indicador y sus límites ---------- */
 const MEU = {pps:'https://ec.europa.eu/eurostat/databrowser/view/tec00114/default/table',gdp:'https://ec.europa.eu/eurostat/databrowser/view/tec00115/default/table',hdi:'https://hdr.undp.org/data-center/human-development-index',une:'https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS',yun:'https://data.worldbank.org/indicator/SL.UEM.1524.ZS',rem:'https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS',ren:'https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ren/default/table',ghg:'https://data.worldbank.org/indicator/EN.GHG.ALL.PC.CE.AR5',reg:'https://www.instat.gov.al/media/tvwlva5r/regional-gdp-2023-english_press-release.pdf'};
-const MEC = {pps:'tec00114',gdp:'tec00115',hdi:'HDR 2025',une:'SL.UEM.TOTL.ZS',yun:'SL.UEM.1524.ZS',rem:'BX.TRF.PWKR.DT.GD.ZS',ren:'nrg_ind_ren',ghg:'EN.GHG.ALL.PC.CE.AR5',reg:'INSTAT'};
+const MEC = {pps:'tec00114',gdp:'tec00115',hdi:'HDR 2026',une:'SL.UEM.TOTL.ZS',yun:'SL.UEM.1524.ZS',rem:'BX.TRF.PWKR.DT.GD.ZS',ren:'nrg_ind_ren',ghg:'EN.GHG.ALL.PC.CE.AR5',reg:'INSTAT'};
 const MET = {
  es:{h:'Metodología y fuentes',l:'Qué mide cada indicador, de dónde sale y qué no puede decirnos. Todas las cifras proceden de fuentes oficiales; las cifras de la web son las últimas publicadas cuando preparamos el trabajo (2026) y pueden revisarse.',
   m:'Qué mide',x:'Límites',
