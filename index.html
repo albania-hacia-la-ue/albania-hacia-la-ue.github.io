@@ -1770,14 +1770,14 @@ const CI = [
  {k:'hdi',d:3,v:{al:.810,me:.862,rs:.833,mk:.815,ba:.804,eu:.915},src:'PNUD, IDH 2025 · 2023'},
  {k:'une',d:1,v:{al:10.7,me:13.2,rs:7.2,mk:12.3,ba:10.7,eu:5.9},src:'Banco Mundial (OIT) · 2024'},
  {k:'yun',d:1,v:{al:25.6,me:23.9,rs:21.4,mk:28.7,ba:27.3,eu:16.2},src:'Banco Mundial (OIT) · 2024'},
- {k:'rem',d:1,v:{al:8.4,me:9.7,rs:6.6,mk:2.4,ba:10.7,xk:17.3,eu:0.8},src:'Banco Mundial (WDI) · 2025'},
- {k:'ren',d:1,v:{al:43.1,me:39.8,rs:25.9,mk:21.8,ba:38.5,xk:18.0,eu:26.2},src:'Eurostat, nrg_ind_ren · 2024 (ME y UE: 2025)'},
+ {k:'rem',d:1,v:{al:8.4,me:9.7,rs:6.6,mk:2.4,ba:10.7,xk:17.3,eu:0.8},src:'Banco Mundial (WDI) · último dato disponible (AL: 2024)'},
+ {k:'ren',d:1,v:{al:43.1,me:40.8,rs:25.9,mk:21.8,ba:40.0,xk:18.0,eu:25.2},src:'Eurostat, nrg_ind_ren · 2024 (BA: 2023)'},
  {k:'ghg',d:1,v:{al:3.0,mk:5.4,ba:8.7,eu:7.0},src:'Banco Mundial (EDGAR) · 2024'}
 ];
-const SRCL = {en:[['Banco Mundial','World Bank'],['PNUD','UNDP'],['OIT','ILO'],['IDH','HDI'],['ME y UE','ME and EU']],
- fr:[['Banco Mundial','Banque mondiale'],['ME y UE','ME et UE']],
- ro:[['Banco Mundial','Banca Mondială'],['OIT','OIM'],['IDH','IDU'],['ME y UE','ME și UE']],
- it:[['Banco Mundial','Banca mondiale'],['PNUD','UNDP'],['OIT','OIL'],['IDH','ISU'],['ME y UE','ME e UE']]};
+const SRCL = {en:[['Banco Mundial','World Bank'],['PNUD','UNDP'],['OIT','ILO'],['IDH','HDI'],['ME y UE','ME and EU'],['último dato disponible','latest available']],
+ fr:[['Banco Mundial','Banque mondiale'],['ME y UE','ME et UE'],['último dato disponible','dernière donnée disponible']],
+ ro:[['Banco Mundial','Banca Mondială'],['OIT','OIM'],['IDH','IDU'],['ME y UE','ME și UE'],['último dato disponible','ultimul an disponibil']],
+ it:[['Banco Mundial','Banca mondiale'],['PNUD','UNDP'],['OIT','OIL'],['IDH','ISU'],['ME y UE','ME e UE'],['último dato disponible','ultimo dato disponibile']]};
 const srcL = t => (SRCL[L] || []).reduce((a, [x, y]) => a.split(x).join(y), t);
 const CX = {
  es:{cmpH:'Albania frente a sus vecinos',cmpLede:'Elige un país de los Balcanes Occidentales y compáralo con Albania y la media de la UE-27.',cmpNote:'Datos de nuestros gráficos (véase la Galería); cada indicador indica su fuente y año. «Sin dato»: la fuente no publica ese país.',na:'Sin dato',eu:'UE-27',
