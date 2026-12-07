@@ -2605,12 +2605,17 @@ function buildCity(D){
   const lamps=new THREE.Points(lg,new THREE.PointsMaterial({map:glowT,size:.12,sizeAttenuation:true,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,color:0xffd79a,fog:false}));lamps.visible=false;cityG.add(lamps);
   /* tráfico: coches que recorren las calles principales en ambos sentidos */
   const paths=[];D.r.forEach(([w,f])=>{if(w<9)return;const pts=[];for(let i=0;i<f.length;i+=2)pts.push(L(f[i],f[i+1]));const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));if(cum[cum.length-1]>.15)paths.push({pts,cum,len:cum[cum.length-1],w});});
-  const totalL=paths.reduce((a,p)=>a+p.len,0),nC=Math.min(260,Math.round(totalL/(38*CS)));
-  const carG=new THREE.BoxGeometry(4.4*CS,1.5*CS,1.9*CS).translate(0,.75*CS,0),carM=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.35,metalness:.3,emissive:0x000000});
+  const totalL=paths.reduce((a,p)=>a+p.len,0),nC=Math.min(900,Math.round(totalL/(9*CS)));
+  const carG=new THREE.BoxGeometry(5.4*CS,1.8*CS,2.3*CS).translate(0,.9*CS,0),carM=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.35,metalness:.3,emissive:0x000000});
   const cars=new THREE.InstancedMesh(carG,carM,nC),CAR=[],CCL=[0xe9e9ea,0x1c1f24,0x8a8f96,0xb3262a,0x2f5fa7,0xd8d4c8,0x3b3f45,0xf0f0f0,0x6d7781];
   for(let i=0;i<nC;i++){let r=hsh('car'+i)*totalL,pi=0;while(pi<paths.length-1&&r>paths[pi].len){r-=paths[pi].len;pi++;}const dir=hsh('d'+i)<.5?1:-1;
     CAR.push({p:paths[pi],s:r,dir,v:(9+hsh('v'+i)*6)*CS,lane:(paths[pi].w/4)*CS});tc0.setHex(CCL[Math.floor(hsh('k'+i)*CCL.length)]);cars.setColorAt(i,tc0);}
   cars.castShadow=true;cars.visible=false;cityG.add(cars);
+  /* luces de los coches: pilotos rojos detrás y faros blancos delante */
+  const clP=new Float32Array(nC*2*3),clC=new Float32Array(nC*2*3);for(let i=0;i<nC;i++){clC.set([1,.96,.86],i*6);clC.set([1,.05,.02],i*6+3);}
+  const clG=new THREE.BufferGeometry();clG.setAttribute('position',new THREE.BufferAttribute(clP,3));clG.setAttribute('color',new THREE.BufferAttribute(clC,3));
+  const carLights=new THREE.Points(clG,new THREE.PointsMaterial({map:glowT,size:.055,vertexColors:true,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));carLights.visible=false;cityG.add(carLights);
+  const tailG=new THREE.BoxGeometry(.6*CS,.7*CS,2.1*CS).translate(-2.72*CS,1.15*CS,0),tails=new THREE.InstancedMesh(tailG,new THREE.MeshBasicMaterial({color:0xff2a1a}),nC);tails.visible=false;cityG.add(tails);
   /* fuente del parque Rinia (Taivani): lámina de agua y chorros */
   let fount=null;if(D.f&&D.f.length>=6){const ring=[];for(let i=0;i<D.f.length;i+=2)ring.push(L(D.f[i],D.f[i+1]));let fx=0,fz=0;ring.forEach(p=>{fx+=p[0]/ring.length;fz+=p[1]/ring.length;});
     const sh=new THREE.Shape(ring.map(p=>new THREE.Vector2(p[0],-p[1])));const wg=new THREE.ShapeGeometry(sh);wg.rotateX(-Math.PI/2);
@@ -2627,7 +2632,7 @@ function buildCity(D){
   const lms=[];LMK.forEach(([k,re])=>{let best=null;if(!re)best={cx:(0-bx)*CS,cz:(0-by)*CS,top:.02};else info.forEach(it=>{const n=(D.names[it.ni]||[''])[0];if(re.test(n)&&(!best||it.top>best.top))best=it;});
     if(!best)return;const yrL=best.yr||0;const d=document.createElement('div');d.className='lbl3 cty3'+(k==='sq'?' sq':'');stage.appendChild(d);lms.push({k,d,yr:yrL,v:new THREE.Vector3(best.cx,best.top+.02,best.cz)});});
   const north=document.createElement('div');north.className='lbl3 cty3 nth';north.textContent='N';stage.appendChild(north);
-  return {D,bmesh,trees,craneG,lamps,pools,bm,cars,CAR,fount,triB,info,beam,pinRing,lms,north,nv:new THREE.Vector3(0,.02,-DP/2-.12),W,DP,ortho:false};
+  return {D,bmesh,trees,craneG,lamps,pools,bm,cars,carLights,tails,CAR,fount,triB,info,beam,pinRing,lms,north,nv:new THREE.Vector3(0,.02,-DP/2-.12),W,DP,ortho:false};
 }
 function cityLoad(){if(cityReq)return cityReq;cityReq=fetch('data/tirana.json').then(r=>r.ok?r.json():Promise.reject()).then(D=>{city=buildCity(D);cityRelang();}).catch(()=>{cityReq=null;});return cityReq;}
 function cityRelang(){cityUiText();if(!city)return;const t=tx();city.lms.forEach(l=>l.d.textContent=t.lm[l.k]);}
@@ -2707,12 +2712,13 @@ function cityFrame(t){const dt=Math.min(.1,(t-(cityLast||t))/1000);cityLast=t;
     /* farolas, tráfico y fuente */
     const N=CU.uN.value;city.lamps.visible=city.pools.visible=N>.02&&G>.9;city.lamps.material.opacity=Math.min(1,N*1.3);city.pools.material.opacity=N*.5;
     city.bm.envMapIntensity=.32*(1-.9*N);if(city.fount){city.fount.wmM.envMapIntensity=1.1*(1-.85*N);city.fount.wmM.emissiveIntensity=.55*N;}
-    const carsOn=G>.97;city.cars.visible=carsOn;
+    const carsOn=G>.97;city.cars.visible=city.tails.visible=carsOn;city.carLights.visible=carsOn&&N>.03;city.carLights.material.opacity=Math.min(1,N*1.25);
     if(carsOn){city.cars.material.emissive.setRGB(1,.86,.6).multiplyScalar(N*1.6);const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),Y=new THREE.Vector3(0,1,0),sc=new THREE.Vector3(1,1,1),ps=new THREE.Vector3();
       city.CAR.forEach((c,i)=>{const P=c.p;c.s=(c.s+c.dir*c.v*dt+P.len)%P.len;let k=1;while(k<P.cum.length-1&&P.cum[k]<c.s)k++;const a=P.pts[k-1],b=P.pts[k],l=(P.cum[k]-P.cum[k-1])||1e-6,f=(c.s-P.cum[k-1])/l;
         const dx=(b[0]-a[0])/l,dz=(b[1]-a[1])/l;const ox=-dz*c.lane*c.dir,oz=dx*c.lane*c.dir;ps.set(a[0]+(b[0]-a[0])*f+ox,0,a[1]+(b[1]-a[1])*f+oz);
-        const edge=Math.min(c.s,P.len-c.s)/(8*CS);const e=Math.max(.001,Math.min(1,edge));sc.set(e,e,e);q.setFromAxisAngle(Y,Math.atan2(-dz*c.dir,dx*c.dir));m4.compose(ps,q,sc);city.cars.setMatrixAt(i,m4);});
-      city.cars.instanceMatrix.needsUpdate=true;}
+        const edge=Math.min(c.s,P.len-c.s)/(8*CS);const e=Math.max(.001,Math.min(1,edge));sc.set(e,e,e);q.setFromAxisAngle(Y,Math.atan2(-dz*c.dir,dx*c.dir));m4.compose(ps,q,sc);city.cars.setMatrixAt(i,m4);city.tails.setMatrixAt(i,m4);
+        const hx=dx*c.dir*2.9*CS*e,hz=dz*c.dir*2.9*CS*e,L=city.carLights.geometry.attributes.position.array,y=.9*CS*e;L[i*6]=ps.x+hx;L[i*6+1]=y;L[i*6+2]=ps.z+hz;L[i*6+3]=ps.x-hx;L[i*6+4]=y;L[i*6+5]=ps.z-hz;});
+      city.cars.instanceMatrix.needsUpdate=true;city.tails.instanceMatrix.needsUpdate=true;city.carLights.geometry.attributes.position.needsUpdate=true;}
     if(city.fount){const F=city.fount,tt=t/1000;F.jd.forEach((j,i)=>{const ph=(tt*.55+j.ph)%1,y=4*j.hm*ph*(1-ph);F.jp[i*3]=j.x+j.dx*ph;F.jp[i*3+1]=y+.003;F.jp[i*3+2]=j.z+j.dz*ph;});F.jets.geometry.attributes.position.needsUpdate=true;F.jets.visible=G>.9;}
     /* límites al desplazar con el botón derecho */
     if(cur===CITY_STEP){const tg=controls.target;tg.x=Math.max(TCX-3.4,Math.min(TCX+3.4,tg.x));tg.z=Math.max(TCZ-3.6,Math.min(TCZ+3.6,tg.z));tg.y=Math.max(CITY_Y-.2,Math.min(CITY_Y+.9,tg.y));}}
