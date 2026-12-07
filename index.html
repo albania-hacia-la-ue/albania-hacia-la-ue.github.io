@@ -2459,7 +2459,7 @@ const lv=new THREE.Vector3();
 const CITY_STEP=8;
 /* ---------- 09 · Tirana: maqueta del centro (© OpenStreetMap contributors, ODbL; ortofoto Esri) ---------- */
 const CS=.005,CITY_Y=1.25,TIRLL=[19.8188,41.3275],TCX=px(TIRLL[0]),TCZ=pz(TIRLL[1]),TCY=Math.max(0,demLL(...TIRLL))*VEX+.03;
-const CU={uP:{value:0},uB:{value:0},uH:{value:-1},uN:{value:0},uYr:{value:2026}};
+const CU={uP:{value:0},uB:{value:0},uH:{value:-1},uN:{value:0},uYr:{value:2026},uWm:{value:1}};
 /* paleta: fachadas pintadas de Tirana (ilustrativa), comercio, instituciones, culto, torres de cristal */
 const PAINT=[0xf1ead9,0xf1ead9,0xece4d2,0xe6dfd2,0xe9c27c,0xe39a74,0x9fcbb8,0xc6b3da,0xa9c6e2,0xe7aaa2,0xf0d79a,0xd9e3a6,0xf3c6a0];
 const CCOL=[0xf1ead9,0xd3dbe4,0xe4cb9b,0xecd7a3,0x35597d];
@@ -2479,7 +2479,7 @@ function cityShader(mat,kind){mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms
   const g='float gk=clamp((uP-aDel*.7)/.3,0.,1.);gk=1.-pow(1.-gk,3.);'+(B?'vY=position.y;vWall=1.-abs(normal.y);vWin=aWin;vId=aId;vGl=aGl;vU=aU;float yk=aYr<1.?1.:clamp(uYr-aYr+1.,0.,1.);yk=yk*yk*(3.-2.*yk);transformed.y*=max(gk*yk,.002);':'transformed*=max(gk,.002);');
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\n'+v).replace('#include <begin_vertex>','#include <begin_vertex>\n'+g);
   if(B){const FH=(3.2*CS).toFixed(5),BW=(3.4*CS).toFixed(5),MW=(1.6*CS).toFixed(5);
-    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uB;uniform float uH;uniform float uN;varying float vY;varying float vWall;varying float vWin;varying float vId;varying float vGl;varying float vU;')
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uB;uniform float uH;uniform float uN;uniform float uWm;varying float vY;varying float vWall;varying float vWin;varying float vId;varying float vGl;varying float vU;')
     .replace('#include <color_fragment>',`#include <color_fragment>
 {float fl=fract(vY/${FH});float bandY=smoothstep(.28,.36,fl)*(1.-smoothstep(.80,.88,fl));
  float fu=fract(vU/${BW});float bandX=smoothstep(.12,.2,fu)*(1.-smoothstep(.8,.88,fu));
@@ -2492,17 +2492,17 @@ function cityShader(mat,kind){mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms
  float ao=mix(.6,1.,smoothstep(0.,${(5*CS).toFixed(5)},vY));diffuseColor.rgb*=mix(1.,ao,vWall);
  if(abs(vId-uH)<.5)diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.894,.118,.125),.6);}`)
     .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
-{float fl=fract(vY/${FH}),fu=fract(vU/${BW});float rnd=fract(sin(floor(vY/${FH})*12.9898+floor(vU/${BW})*78.233+vId*37.719)*43758.5453);
- float rf=fract(sin(floor(vY/${FH})*7.13+vId*19.31)*1913.7);
- float wy=smoothstep(.28,.36,fl)*(1.-smoothstep(.80,.88,fl)),wx=smoothstep(.12,.2,fu)*(1.-smoothstep(.8,.88,fu));
- float br=fract(sin(vId*91.7)*4375.85),nr=clamp(uB*1.6,0.,1.);
- float lit=mix(.16+.3*br,step(.45,rnd)*wy*wx,nr);
+{float FHm=${FH}*uWm,BWm=${BW}*uWm;float fl=fract(vY/FHm),fu=fract(vU/BWm),cy=floor(vY/FHm),cx=floor(vU/BWm);
+ float rnd=fract(sin(cy*12.9898+cx*78.233+vId*37.719)*43758.5453),rf=fract(sin(cy*7.13+vId*19.31)*1913.7);
+ float wy=smoothstep(.22,.32,fl)*(1.-smoothstep(.78,.88,fl)),wx=smoothstep(.12,.22,fu)*(1.-smoothstep(.78,.88,fu));
+ float br=fract(sin(vId*91.7)*4375.85);
+ float lit=.06+step(.45,rnd)*wy*wx*(.85+.3*br);
  vec3 wc=mix(vec3(1.,.64,.3),vec3(.82,.9,1.),step(.86,rnd));
- float tg=mix(.3+.35*br,step(.32,rf)*wy,nr);
- totalEmissiveRadiance+=uN*vWall*(wc*lit*vWin*1.45+vec3(.78,.88,1.)*tg*vGl*1.25);}`)
+ float tg=.08+step(.32,rf)*wy*.95;
+ totalEmissiveRadiance+=uN*vWall*(wc*lit*vWin*1.6+vec3(.78,.88,1.)*tg*vGl*1.3);}`)
     .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.07,vGl*vWall);')
     .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=mix(metalnessFactor,.82,vGl*vWall);');}};
-  mat.customProgramCacheKey=()=>'city3'+kind;}
+  mat.customProgramCacheKey=()=>'city4'+kind;}
 /* ortofoto (Esri World Imagery) recortada al tablero; si falla, el tablero se queda con su color */
 function loadOrtho(D,mat,done){
   const R=111320,cl=Math.cos(TIRLL[1]*Math.PI/180),[X0,Y0,X1,Y1]=D.box,lon=x=>TIRLL[0]+x/(R*cl),lat=y=>TIRLL[1]-y/R;
@@ -2701,6 +2701,7 @@ function cityFrame(t){const dt=Math.min(.1,(t-(cityLast||t))/1000);cityLast=t;
     const bot=cityG.position.y-.17*s;city.beam.position.set(TCX,TCY,TCZ);city.beam.scale.set(1,Math.max(.001,bot-TCY),1);city.beam.material.opacity=.45*A;
     city.pinRing.material.opacity=.9*A;const pr=1+.25*Math.sin(t/420);city.pinRing.scale.set(pr,pr,pr);
     const d=camera.position.distanceTo(controls.target);CU.uB.value=Math.max(0,Math.min(1,(9.5-d)/3.5));
+    {const ppu=(renderer.domElement.clientHeight||600)/(2*d*Math.tan(camera.fov*Math.PI/360)),wpx=3.2*CS*ppu*cityG.scale.y;CU.uWm.value=Math.min(4,Math.max(1,Math.ceil(4.5/Math.max(wpx,.01))));}
     sun.target.position.copy(CB);sun.position.copy(CB).add(SUNTMP.clone().multiplyScalar(24*A)).add(SUN0.clone().multiplyScalar(1-A));
     Object.assign(sun.shadow.camera,{left:-5.6,right:5.6,top:5.6,bottom:-5.6,near:1,far:70});
     /* farolas, tráfico y fuente */
