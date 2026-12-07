@@ -407,6 +407,17 @@ h2:hover .shr.sec,h2 .shr.sec:focus-visible{opacity:.8}
 :where(a,button,input,select,summary,[tabindex]):focus-visible{outline:2px solid #E0A040;outline-offset:2px}
 .rdoc{display:inline-flex;gap:4px;margin-top:8px;font:600 12.5px/1 Inter,sans-serif;color:#003399;background:light-dark(#eef2fb,#1b2540);padding:6px 10px;border-radius:99px;text-decoration:none}.rdoc:hover{background:light-dark(#dfe7fa,#24325a)}
 .leaflet-control-scale-line{background:rgba(255,255,255,.7)!important;border-color:#1a1a1a!important;font:600 11px/1.4 Inter,sans-serif!important;color:#111!important;border-radius:0 0 4px 4px}
+.more3{display:none}
+@media(min-width:861px){
+ .stagew{display:flex;flex-direction:column;gap:10px}
+ .stagew>.stage{flex:1;height:auto;min-height:0}
+ .more3{display:flex;align-items:center;justify-content:center;gap:10px;flex:none;height:34px;align-self:center;padding:0 16px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#e6ecf8;font:600 13px/1 Inter,sans-serif;transition:opacity .4s,transform .4s}
+ .more3 .m3n{font-variant-numeric:tabular-nums;opacity:.6;font-weight:500}
+ .more3 svg{color:#FFCC00;animation:m3b 1.6s ease-in-out infinite}
+ .more3.done{opacity:0;transform:translateY(6px)}
+}
+@keyframes m3b{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce){.more3 svg{animation:none}}
 .met{background:light-dark(#fbfaf7,#101216)}
 .met .lede{max-width:820px}
 .megrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-top:22px}
@@ -958,7 +969,7 @@ footer b{color:#fff}
       <div class="tip3 glass" id="tip3"></div>
       <div class="zm"><button id="zin" class="glass lens" data-lens="30" type="button">+</button><button id="zout" class="glass lens" data-lens="30" type="button">−</button></div>
       <div class="gate3" id="gate3"><div><button id="load3d" type="button"></button><p data-t="d3Gate"></p></div></div>
-    </div></div>
+    </div><div class="more3" id="more3" aria-hidden="true"><span class="m3t"></span><span class="m3n"></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div></div>
     <div class="steps" id="steps"></div>
   </div>
   <p class="src3" data-t="d3Src"></p><p class="src3 xm-src" data-t="d3Xm" hidden></p>
@@ -2788,6 +2799,9 @@ it:{tk:[null,null,'Ogni tacca sulla colonna: 25 punti di indice','Ogni tacca: 5 
 };
 const LOC={es:'es-ES',en:'en-GB',fr:'fr-FR',ro:'ro-RO',it:'it-IT'};
 const lang=()=> (window.ALB&&TX[window.ALB.lang])?window.ALB.lang:'es';
+/* aviso bajo el mapa 3D: «sigue bajando» hasta el último paso (solo en ordenador) */
+const M3T={es:'Sigue bajando para ver más indicadores',en:'Keep scrolling for more indicators',fr:'Continuez à faire défiler pour voir plus d’indicateurs',ro:'Derulează în continuare pentru mai mulți indicatori',it:'Continua a scorrere per altri indicatori'};
+window.more3=()=>{const el=document.getElementById('more3');if(!el)return;const n=document.querySelectorAll('#steps .step').length||1;el.querySelector('.m3t').textContent=M3T[lang()]||M3T.es;el.querySelector('.m3n').textContent=(curS+1)+' / '+n;el.classList.toggle('done',curS>=n-1);};
 const tx=()=>TX[lang()];
 const hex=c=>'#'+c.toString(16).padStart(6,'0');
 const f1=v=>v.toLocaleString(LOC[lang()],{minimumFractionDigits:1,maximumFractionDigits:1});
@@ -2819,12 +2833,12 @@ const S=[
 ];
 let ramp=null, api=null, pending=0, curS=0, gateState='loading';
 const stepsEl=document.getElementById('steps');
-function renderSteps(){setTimeout(()=>window.__xmcSync&&window.__xmcSync(),0);const t=tx();window.lensScan&&setTimeout(window.lensScan,0);stepsEl.innerHTML=t.sc.map((c,i)=>`<article class="step${i===curS?' on':''}" data-s="${i}"><div class="sc glass lens" data-lens="40"><div class="k"><span class="sn">${i+1}</span>${c[0].replace(/^0\d · /,'')}<span class="dots">${t.sc.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</span><button type="button" class="shr st" data-h="#tresd-${i+1}" aria-label="${window.shText?window.shText().step:''}" title="${window.shText?window.shText().step:''}">${window.SH_ICON||''}</button></div><h3>${c[1]}</h3><p>${c[2]}</p><div class="leg3">${S[i].leg()}${S[i].tick&&t.tk&&t.tk[i]?`<div class="tk3"><i></i>${t.tk[i]}</div>`:''}</div></div></article>`).join('');observeSteps();window.applyGloss&&setTimeout(window.applyGloss,30);}
+function renderSteps(){setTimeout(()=>{window.__xmcSync&&window.__xmcSync();window.more3&&window.more3();},0);const t=tx();window.lensScan&&setTimeout(window.lensScan,0);stepsEl.innerHTML=t.sc.map((c,i)=>`<article class="step${i===curS?' on':''}" data-s="${i}"><div class="sc glass lens" data-lens="40"><div class="k"><span class="sn">${i+1}</span>${c[0].replace(/^0\d · /,'')}<span class="dots">${t.sc.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</span><button type="button" class="shr st" data-h="#tresd-${i+1}" aria-label="${window.shText?window.shText().step:''}" title="${window.shText?window.shText().step:''}">${window.SH_ICON||''}</button></div><h3>${c[1]}</h3><p>${c[2]}</p><div class="leg3">${S[i].leg()}${S[i].tick&&t.tk&&t.tk[i]?`<div class="tk3"><i></i>${t.tk[i]}</div>`:''}</div></div></article>`).join('');observeSteps();window.applyGloss&&setTimeout(window.applyGloss,30);}
 let stIO=null;
 function observeSteps(){if(stIO)stIO.disconnect();const mob=matchMedia('(max-width:860px)').matches;
   stIO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setStep(+e.target.dataset.s);});},{rootMargin:mob?'-58% 0px -30% 0px':'-45% 0px -45% 0px'});
   stepsEl.querySelectorAll('.step').forEach(s=>stIO.observe(s));}
-function setStep(n){if(n===curS&&api)return;curS=n;stepsEl.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));if(api)api.go(n);else pending=n;}
+function setStep(n){if(n===curS&&api)return;curS=n;window.more3&&window.more3();stepsEl.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));if(api)api.go(n);else pending=n;}
 function texts(){renderSteps();const t=tx();const btn=document.getElementById('load3d');btn.textContent=t[gateState];
   document.getElementById('zin').setAttribute('aria-label',t.zin);document.getElementById('zout').setAttribute('aria-label',t.zout);if(api)api.relang();}
 window.addEventListener('alb:lang',texts);
