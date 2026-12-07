@@ -386,6 +386,25 @@ h2:hover .shr.sec,h2 .shr.sec:focus-visible{opacity:.8}
 @media(max-width:760px){.copg{grid-template-columns:minmax(0,1fr)}}
 /* conclusions */
 .concl{background:light-dark(#f4f1ea,#16140f)}
+.met{background:light-dark(#fbfaf7,#101216)}
+.met .lede{max-width:820px}
+.megrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-top:22px}
+.mec{background:light-dark(#fff,#171a20);border:1px solid light-dark(#e6e1d6,#2a2f38);border-radius:14px;padding:16px 18px;min-width:0}
+.mec header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.mec h3{margin:0;font:700 16px/1.25 Inter,sans-serif;letter-spacing:-.01em}
+.mecode{font:600 11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#003399;background:light-dark(#eef2fb,#1b2540);border-radius:6px;padding:1px 7px;text-decoration:none;white-space:nowrap}
+.mecode:hover{background:light-dark(#dfe7fa,#24325a)}
+.mec dl{margin:0;display:grid;gap:3px}
+.mec dt{font:700 10.5px/1.4 Inter,sans-serif;text-transform:uppercase;letter-spacing:.07em;color:light-dark(#8a8578,#8f97a6);margin-top:6px}
+.mec dt:nth-of-type(2){color:#c8171a}
+.mec dd{margin:0;font-size:14px;line-height:1.5;color:light-dark(#33312b,#d4d8e0)}
+.meblk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}
+.meb{border-radius:14px;padding:16px 18px;background:light-dark(#f1efe8,#1a1d24);border-left:4px solid #003399;min-width:0}
+.meb1{border-left-color:#E0A040}.meb2{border-left-color:#E41E20}
+.meb h3{margin:0 0 6px;font:700 16px/1.25 Inter,sans-serif}
+.meb p{margin:0;font-size:14px;line-height:1.55;color:light-dark(#33312b,#d4d8e0)}
+.met .src{margin-top:16px}
+
 .cgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:12px}
 .dist{background:var(--bg);border-radius:16px;padding:16px 18px}
 .dist h3{font:700 17px/1.2 Archivo,sans-serif;font-stretch:80%;margin:0 0 2px}
@@ -997,6 +1016,14 @@ footer b{color:#fff}
   <div class="closeq" id="closeq"></div>
 </div></section>
 
+<section class="band met" id="metodo"><div class="in">
+  <h2 id="meH"></h2>
+  <p class="lede" id="meL"></p>
+  <div class="megrid" id="meInd"></div>
+  <div class="meblk" id="meBlk"></div>
+  <p class="src" id="meNote"></p>
+</div></section>
+
 <section class="band mas" id="mas"><div class="in">
   <h2 id="masH"></h2>
   <p class="lede" id="masL"></p>
@@ -1576,11 +1603,11 @@ it:{galH:'Galleria di mappe e grafici',galLede:'Tocca una scheda per vederla in 
 };
 Object.keys(GX).forEach(l => Object.assign(I[l], GX[l]));
 Object.assign(I.es,{rankOn:'Ver como ranking',rankOff:'Volver al mapa'});Object.assign(I.en,{rankOn:'Show as ranking',rankOff:'Back to the map'});Object.assign(I.fr,{rankOn:'Voir le classement',rankOff:'Revenir à la carte'});Object.assign(I.ro,{rankOn:'Vezi ca clasament',rankOff:'Înapoi la hartă'});Object.assign(I.it,{rankOn:'Vedi la classifica',rankOff:'Torna alla mappa'});
-I.es.nav = [['#mapa','Mapa'],['#tresd','3D'],['#obra','Galería'],['#ind','Indicadores'],['#tur','Turismo'],['#comp','Comparar'],['#conv','Simulador'],['#ruta','Cronología'],['#adh','Adhesión'],['#concl','Conclusiones'],['#mas','Saber más']];
-I.en.nav = [['#mapa','Map'],['#tresd','3D'],['#obra','Gallery'],['#ind','Indicators'],['#tur','Tourism'],['#comp','Compare'],['#conv','Simulator'],['#ruta','Timeline'],['#adh','Accession'],['#concl','Conclusions'],['#mas','More']];
-I.fr.nav = [['#mapa','Carte'],['#tresd','3D'],['#obra','Galerie'],['#ind','Indicateurs'],['#tur','Tourisme'],['#comp','Comparer'],['#conv','Simulateur'],['#ruta','Chronologie'],['#adh','Adhésion'],['#concl','Conclusions'],['#mas','En savoir plus']];
-I.ro.nav = [['#mapa','Hartă'],['#tresd','3D'],['#obra','Galerie'],['#ind','Indicatori'],['#tur','Turism'],['#comp','Compară'],['#conv','Simulator'],['#ruta','Cronologie'],['#adh','Aderare'],['#concl','Concluzii'],['#mas','Mai multe']];
-I.it.nav = [['#mapa','Mappa'],['#tresd','3D'],['#obra','Galleria'],['#ind','Indicatori'],['#tur','Turismo'],['#comp','Confronta'],['#conv','Simulatore'],['#ruta','Cronologia'],['#adh','Adesione'],['#concl','Conclusioni'],['#mas','Saperne di più']];
+I.es.nav = [['#mapa','Mapa'],['#tresd','3D'],['#obra','Galería'],['#ind','Indicadores'],['#tur','Turismo'],['#comp','Comparar'],['#conv','Simulador'],['#ruta','Cronología'],['#adh','Adhesión'],['#concl','Conclusiones'],['#metodo','Método'],['#mas','Saber más']];
+I.en.nav = [['#mapa','Map'],['#tresd','3D'],['#obra','Gallery'],['#ind','Indicators'],['#tur','Tourism'],['#comp','Compare'],['#conv','Simulator'],['#ruta','Timeline'],['#adh','Accession'],['#concl','Conclusions'],['#metodo','Methods'],['#mas','More']];
+I.fr.nav = [['#mapa','Carte'],['#tresd','3D'],['#obra','Galerie'],['#ind','Indicateurs'],['#tur','Tourisme'],['#comp','Comparer'],['#conv','Simulateur'],['#ruta','Chronologie'],['#adh','Adhésion'],['#concl','Conclusions'],['#metodo','Méthode'],['#mas','En savoir plus']];
+I.ro.nav = [['#mapa','Hartă'],['#tresd','3D'],['#obra','Galerie'],['#ind','Indicatori'],['#tur','Turism'],['#comp','Compară'],['#conv','Simulator'],['#ruta','Cronologie'],['#adh','Aderare'],['#concl','Concluzii'],['#metodo','Metodă'],['#mas','Mai multe']];
+I.it.nav = [['#mapa','Mappa'],['#tresd','3D'],['#obra','Galleria'],['#ind','Indicatori'],['#tur','Turismo'],['#comp','Confronta'],['#conv','Simulatore'],['#ruta','Cronologia'],['#adh','Adesione'],['#concl','Conclusioni'],['#metodo','Metodo'],['#mas','Saperne di più']];
 
 /* photo + credit slots: fill in the GitHub version, e.g. {photo:'img/2022-igc.jpg', credit:'© European Union, 2022. Photo: …'} */
 const MS = [
@@ -1780,6 +1807,94 @@ const CVT = {
 };
 let cvA = 3.3, cvE = 1.8, cvShown = null, cvAnim = 0;
 const cvYears = (a, e, T) => { const d = (a - e)/100; if (CVV0 >= T) return 0; if (d <= 0) return Infinity; return Math.log(T/CVV0)/Math.log(1 + d); };
+
+/* ---------- metodología y fuentes: qué mide cada indicador y sus límites ---------- */
+const MEU = {pps:'https://ec.europa.eu/eurostat/databrowser/view/tec00114/default/table',gdp:'https://ec.europa.eu/eurostat/databrowser/view/tec00115/default/table',hdi:'https://hdr.undp.org/data-center/human-development-index',une:'https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS',yun:'https://data.worldbank.org/indicator/SL.UEM.1524.ZS',rem:'https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS',ren:'https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ren/default/table',ghg:'https://data.worldbank.org/indicator/EN.GHG.ALL.PC.CE.AR5',reg:'https://www.instat.gov.al/media/tvwlva5r/regional-gdp-2023-english_press-release.pdf'};
+const MEC = {pps:'tec00114',gdp:'tec00115',hdi:'HDR 2025',une:'SL.UEM.TOTL.ZS',yun:'SL.UEM.1524.ZS',rem:'BX.TRF.PWKR.DT.GD.ZS',ren:'nrg_ind_ren',ghg:'EN.GHG.ALL.PC.CE.AR5',reg:'INSTAT'};
+const MET = {
+ es:{h:'Metodología y fuentes',l:'Qué mide cada indicador, de dónde sale y qué no puede decirnos. Todas las cifras proceden de fuentes oficiales; las cifras de la web son las últimas publicadas cuando preparamos el trabajo (2026) y pueden revisarse.',
+  m:'Qué mide',x:'Límites',
+  ind:{pps:['PIB per cápita en PPS','Volumen de PIB por habitante corregido por el nivel de precios de cada país, con la media de la UE-27 = 100. Fuente: Eurostat.','Eurostat advierte que este índice sirve para comparar países, no para seguir su evolución en el tiempo; el simulador lo usa así solo como aproximación. Además, se divide por la población residente: si emigra gente, el índice sube aunque la economía no crezca.'],
+   gdp:['Crecimiento real acumulado','Tasas anuales de variación del PIB en volumen (sin inflación), que encadenamos con 2013 = 100. Fuente: Eurostat.','Mide el crecimiento total, no por habitante, y las tasas de los últimos años suelen revisarse.'],
+   hdi:['Índice de Desarrollo Humano','Media geométrica de tres dimensiones: esperanza de vida, años de escolarización (esperados y medios) y renta nacional bruta per cápita en paridad de poder adquisitivo. Fuente: PNUD.','Es un promedio nacional: no recoge la desigualdad ni las diferencias entre regiones, y los datos llegan con unos dos años de retraso.'],
+   une:['Tasa de paro','Porcentaje de la población activa sin trabajo, disponible y buscando empleo, según la definición de la OIT. Estimación modelada de la OIT publicada por el Banco Mundial.','Son estimaciones armonizadas para comparar países y pueden diferir de la Encuesta de Población Activa de INSTAT. La emigración y el empleo informal rebajan el paro medido.'],
+   yun:['Paro juvenil (15-24 años)','Mismo concepto aplicado a los jóvenes de 15 a 24 años. Estimación modelada de la OIT (Banco Mundial).','Con pocos jóvenes activos, pequeñas variaciones mueven mucho la tasa; además, muchos jóvenes estudian o han emigrado.'],
+   rem:['Remesas recibidas','Transferencias personales y remuneración de trabajadores desde el extranjero, en % del PIB, según la balanza de pagos (FMI) y estimaciones del Banco Mundial.','Solo recogen los canales oficiales: el dinero que llega en mano o por vías informales no aparece, así que el peso real probablemente es mayor.'],
+   ren:['Energía renovable','Porcentaje del consumo final bruto de energía que procede de fuentes renovables, según la metodología de la Directiva de energías renovables. Fuente: Eurostat.','En Albania depende sobre todo de la hidroeléctrica, de modo que cambia mucho con las lluvias de cada año.'],
+   ghg:['Emisiones de gases de efecto invernadero','Toneladas de CO₂ equivalente por habitante, sin contar el uso del suelo y los bosques. Banco Mundial a partir de la base EDGAR (Centro Común de Investigación de la Comisión).','Es una estimación de una base mundial, no el inventario oficial del país, y excluye la absorción de los bosques.'],
+   reg:['PIB por prefectura','Cuentas regionales de INSTAT para las 12 prefecturas (qarqe), base de los mapas y de las columnas 3D.','El PIB se asigna donde se produce, no donde vive la gente: Tirana concentra sedes de empresas y Administración, lo que agranda la brecha territorial.']},
+  b:[['Cartografía y 3D','El mapa 3D usa una proyección plana sencilla centrada en los 41° N, suficiente para un país pequeño. El relieve procede de SRTM y ETOPO1 (malla de 0,02°) y está exagerado unas 7 veces en vertical para que se aprecie. Los límites son simplificados y no oficiales. La maqueta de Tirana, en cambio, tiene la misma escala en planta y en altura: los edificios no están exagerados.'],
+   ['Simulador de convergencia','Parte del último dato de Eurostat y aplica cada año la diferencia entre el crecimiento de Albania y el de la UE: índice × (1 + (a − e) / 100). Supone ritmos constantes y no tiene en cuenta cambios de población ni revisiones de los datos. Es un ejercicio de escenarios, no una previsión.'],
+   ['Evaluación de la Comisión','Los informes anuales valoran cada capítulo con dos escalas cualitativas: el nivel de preparación (fase inicial, cierto nivel, moderadamente preparado, buen nivel, muy avanzado) y el progreso del último año (retroceso, ninguno, limitado, cierto, bueno, muy bueno). Situarlas en un gráfico es una simplificación nuestra: la Comisión no da puntuaciones numéricas.']],
+  note:'Enlaces a cada fuente en las etiquetas de código. Si detectas un error, el repositorio está abierto en GitHub.'},
+ en:{h:'Methods and sources',l:'What each indicator measures, where it comes from and what it cannot tell us. All figures come from official sources; the figures on this site are the latest published when we prepared the work (2026) and may be revised.',
+  m:'What it measures',x:'Limitations',
+  ind:{pps:['GDP per capita in PPS','Volume of GDP per inhabitant adjusted for each country’s price level, with the EU-27 average = 100. Source: Eurostat.','Eurostat warns that this index is meant for comparisons between countries, not over time; the simulator uses it that way only as an approximation. It is also divided by the resident population: if people emigrate, the index rises even if the economy does not grow.'],
+   gdp:['Cumulative real growth','Annual growth rates of GDP in volume (net of inflation), which we chain with 2013 = 100. Source: Eurostat.','It measures total growth, not per inhabitant, and the most recent rates are often revised.'],
+   hdi:['Human Development Index','Geometric mean of three dimensions: life expectancy, years of schooling (expected and mean) and gross national income per capita at purchasing power parity. Source: UNDP.','It is a national average: it does not capture inequality or regional differences, and the data arrive with a lag of about two years.'],
+   une:['Unemployment rate','Share of the labour force without work, available and looking for a job, as defined by the ILO. Modelled ILO estimate published by the World Bank.','These are harmonised estimates for comparing countries and may differ from INSTAT’s Labour Force Survey. Emigration and informal work lower measured unemployment.'],
+   yun:['Youth unemployment (15-24)','The same concept applied to young people aged 15 to 24. Modelled ILO estimate (World Bank).','With few young people in the labour force, small changes move the rate a lot; many young people are also studying or have emigrated.'],
+   rem:['Remittances received','Personal transfers and compensation of employees from abroad, as % of GDP, based on the balance of payments (IMF) and World Bank estimates.','They only capture official channels: cash carried by hand or sent informally is missing, so their real weight is probably higher.'],
+   ren:['Renewable energy','Share of gross final energy consumption coming from renewable sources, following the Renewable Energy Directive methodology. Source: Eurostat.','In Albania it depends mostly on hydropower, so it varies a lot with each year’s rainfall.'],
+   ghg:['Greenhouse gas emissions','Tonnes of CO₂ equivalent per inhabitant, excluding land use and forestry. World Bank, based on the EDGAR database (European Commission Joint Research Centre).','It is an estimate from a global database, not the country’s official inventory, and it leaves out absorption by forests.'],
+   reg:['GDP by prefecture','INSTAT regional accounts for the 12 prefectures (qarqe), the basis of the maps and 3D columns.','GDP is assigned where it is produced, not where people live: Tirana hosts company and government headquarters, which widens the territorial gap.']},
+  b:[['Cartography and 3D','The 3D map uses a simple flat projection centred on 41° N, adequate for a small country. Relief comes from SRTM and ETOPO1 (0.02° grid) and is exaggerated about 7 times vertically so that it can be seen. Boundaries are simplified and unofficial. The Tirana model, by contrast, has the same scale in plan and in height: buildings are not exaggerated.'],
+   ['Convergence simulator','It starts from the latest Eurostat figure and each year applies the difference between Albania’s and the EU’s growth: index × (1 + (a − e) / 100). It assumes constant rates and ignores population changes and data revisions. It is a scenario exercise, not a forecast.'],
+   ['The Commission’s assessment','The annual reports rate each chapter on two qualitative scales: level of preparation (early stage, some level, moderately prepared, good level, well advanced) and progress over the past year (backsliding, no progress, limited, some, good, very good). Placing them on a chart is our own simplification: the Commission gives no numerical scores.']],
+  note:'Links to each source are in the code labels. If you spot an error, the repository is open on GitHub.'},
+ fr:{h:'Méthode et sources',l:'Ce que mesure chaque indicateur, d’où il vient et ce qu’il ne peut pas nous dire. Tous les chiffres proviennent de sources officielles ; ceux du site sont les derniers publiés lors de la préparation du travail (2026) et peuvent être révisés.',
+  m:'Ce qu’il mesure',x:'Limites',
+  ind:{pps:['PIB par habitant en SPA','Volume de PIB par habitant corrigé du niveau des prix de chaque pays, la moyenne de l’UE-27 = 100. Source : Eurostat.','Eurostat précise que cet indice sert à comparer les pays, non à suivre leur évolution dans le temps ; le simulateur l’utilise ainsi seulement comme approximation. Il est en outre rapporté à la population résidente : si des habitants émigrent, l’indice monte même sans croissance de l’économie.'],
+   gdp:['Croissance réelle cumulée','Taux annuels de variation du PIB en volume (hors inflation), que nous enchaînons avec 2013 = 100. Source : Eurostat.','Il mesure la croissance totale, non par habitant, et les taux les plus récents sont souvent révisés.'],
+   hdi:['Indice de développement humain','Moyenne géométrique de trois dimensions : espérance de vie, années de scolarisation (attendues et moyennes) et revenu national brut par habitant en parité de pouvoir d’achat. Source : PNUD.','C’est une moyenne nationale : il ne reflète ni les inégalités ni les écarts régionaux, et les données arrivent avec environ deux ans de retard.'],
+   une:['Taux de chômage','Part de la population active sans emploi, disponible et en recherche d’emploi, selon la définition de l’OIT. Estimation modélisée de l’OIT publiée par la Banque mondiale.','Ce sont des estimations harmonisées pour comparer les pays, qui peuvent différer de l’enquête sur les forces de travail de l’INSTAT. L’émigration et l’emploi informel réduisent le chômage mesuré.'],
+   yun:['Chômage des jeunes (15-24 ans)','Même notion appliquée aux 15-24 ans. Estimation modélisée de l’OIT (Banque mondiale).','Avec peu de jeunes actifs, de petites variations font beaucoup bouger le taux ; beaucoup de jeunes étudient ou ont émigré.'],
+   rem:['Envois de fonds reçus','Transferts personnels et rémunération des salariés en provenance de l’étranger, en % du PIB, d’après la balance des paiements (FMI) et les estimations de la Banque mondiale.','Ils ne couvrent que les canaux officiels : l’argent apporté en main propre ou envoyé de façon informelle n’apparaît pas, leur poids réel est donc sans doute plus élevé.'],
+   ren:['Énergies renouvelables','Part de la consommation finale brute d’énergie issue de sources renouvelables, selon la méthode de la directive sur les énergies renouvelables. Source : Eurostat.','En Albanie, elle dépend surtout de l’hydroélectricité et varie donc beaucoup avec les pluies de chaque année.'],
+   ghg:['Émissions de gaz à effet de serre','Tonnes d’équivalent CO₂ par habitant, hors utilisation des terres et forêts. Banque mondiale, d’après la base EDGAR (Centre commun de recherche de la Commission).','C’est une estimation issue d’une base mondiale, non l’inventaire officiel du pays, et elle exclut l’absorption par les forêts.'],
+   reg:['PIB par préfecture','Comptes régionaux de l’INSTAT pour les 12 préfectures (qarqe), base des cartes et des colonnes 3D.','Le PIB est attribué là où il est produit, non là où vivent les habitants : Tirana concentre les sièges d’entreprises et d’administrations, ce qui creuse l’écart territorial.']},
+  b:[['Cartographie et 3D','La carte 3D utilise une projection plane simple centrée sur 41° N, suffisante pour un petit pays. Le relief provient de SRTM et ETOPO1 (maille de 0,02°) et il est exagéré environ 7 fois verticalement pour être visible. Les limites sont simplifiées et non officielles. La maquette de Tirana, elle, a la même échelle en plan et en hauteur : les bâtiments ne sont pas exagérés.'],
+   ['Simulateur de convergence','Il part du dernier chiffre d’Eurostat et applique chaque année l’écart entre la croissance de l’Albanie et celle de l’UE : indice × (1 + (a − e) / 100). Il suppose des rythmes constants et ignore les changements de population et les révisions des données. C’est un exercice de scénarios, pas une prévision.'],
+   ['L’évaluation de la Commission','Les rapports annuels notent chaque chapitre selon deux échelles qualitatives : le niveau de préparation (stade précoce, un certain niveau, modérément préparé, bon niveau, très avancé) et les progrès de l’année (recul, aucun, limités, certains, bons, très bons). Les placer sur un graphique est une simplification de notre part : la Commission ne donne pas de notes chiffrées.']],
+  note:'Les liens vers chaque source se trouvent dans les étiquettes de code. Si vous repérez une erreur, le dépôt est ouvert sur GitHub.'},
+ ro:{h:'Metodă și surse',l:'Ce măsoară fiecare indicator, de unde provine și ce nu ne poate spune. Toate cifrele provin din surse oficiale; cele de pe site sunt ultimele publicate când am pregătit lucrarea (2026) și pot fi revizuite.',
+  m:'Ce măsoară',x:'Limite',
+  ind:{pps:['PIB pe locuitor în SPC','Volumul PIB pe locuitor ajustat la nivelul prețurilor din fiecare țară, cu media UE-27 = 100. Sursa: Eurostat.','Eurostat avertizează că acest indice servește la compararea țărilor, nu la urmărirea evoluției în timp; simulatorul îl folosește astfel doar ca aproximare. În plus, se împarte la populația rezidentă: dacă oamenii emigrează, indicele crește chiar dacă economia nu crește.'],
+   gdp:['Creștere reală cumulată','Ratele anuale de creștere a PIB în volum (fără inflație), pe care le înlănțuim cu 2013 = 100. Sursa: Eurostat.','Măsoară creșterea totală, nu pe locuitor, iar ratele recente sunt adesea revizuite.'],
+   hdi:['Indicele dezvoltării umane','Media geometrică a trei dimensiuni: speranța de viață, anii de școlarizare (așteptați și medii) și venitul național brut pe locuitor la paritatea puterii de cumpărare. Sursa: PNUD.','Este o medie națională: nu surprinde inegalitatea sau diferențele regionale, iar datele apar cu o întârziere de circa doi ani.'],
+   une:['Rata șomajului','Ponderea forței de muncă fără loc de muncă, disponibilă și în căutarea unui loc de muncă, conform definiției OIM. Estimare modelată a OIM publicată de Banca Mondială.','Sunt estimări armonizate pentru compararea țărilor și pot diferi de Ancheta forței de muncă a INSTAT. Emigrația și munca informală reduc șomajul măsurat.'],
+   yun:['Șomajul tinerilor (15-24 de ani)','Același concept aplicat tinerilor de 15-24 de ani. Estimare modelată a OIM (Banca Mondială).','Cu puțini tineri activi, variațiile mici mișcă mult rata; mulți tineri studiază sau au emigrat.'],
+   rem:['Remitențe primite','Transferuri personale și remunerarea salariaților din străinătate, în % din PIB, pe baza balanței de plăți (FMI) și a estimărilor Băncii Mondiale.','Cuprind doar canalele oficiale: banii aduși personal sau trimiși informal lipsesc, așa că ponderea reală este probabil mai mare.'],
+   ren:['Energie regenerabilă','Ponderea consumului final brut de energie provenit din surse regenerabile, după metodologia Directivei privind energia din surse regenerabile. Sursa: Eurostat.','În Albania depinde mai ales de hidroenergie, deci variază mult cu precipitațiile fiecărui an.'],
+   ghg:['Emisii de gaze cu efect de seră','Tone de CO₂ echivalent pe locuitor, fără utilizarea terenurilor și silvicultură. Banca Mondială, pe baza bazei de date EDGAR (Centrul Comun de Cercetare al Comisiei).','Este o estimare dintr-o bază mondială, nu inventarul oficial al țării, și exclude absorbția de către păduri.'],
+   reg:['PIB pe prefecturi','Conturile regionale ale INSTAT pentru cele 12 prefecturi (qarqe), baza hărților și a coloanelor 3D.','PIB-ul este atribuit locului unde se produce, nu celui unde locuiesc oamenii: Tirana concentrează sediile firmelor și ale administrației, ceea ce mărește decalajul teritorial.']},
+  b:[['Cartografie și 3D','Harta 3D folosește o proiecție plană simplă centrată pe 41° N, suficientă pentru o țară mică. Relieful provine din SRTM și ETOPO1 (rețea de 0,02°) și este exagerat de circa 7 ori pe verticală ca să se vadă. Limitele sunt simplificate și neoficiale. Macheta Tiranei, în schimb, are aceeași scară în plan și pe înălțime: clădirile nu sunt exagerate.'],
+   ['Simulatorul de convergență','Pornește de la ultima cifră Eurostat și aplică în fiecare an diferența dintre creșterea Albaniei și cea a UE: indice × (1 + (a − e) / 100). Presupune ritmuri constante și ignoră schimbările de populație și revizuirile datelor. Este un exercițiu de scenarii, nu o prognoză.'],
+   ['Evaluarea Comisiei','Rapoartele anuale evaluează fiecare capitol pe două scale calitative: nivelul de pregătire (stadiu incipient, un anumit nivel, moderat pregătit, nivel bun, foarte avansat) și progresul din ultimul an (regres, niciunul, limitat, un anumit progres, bun, foarte bun). Plasarea lor pe un grafic este o simplificare a noastră: Comisia nu acordă punctaje numerice.']],
+  note:'Linkurile către fiecare sursă sunt în etichetele de cod. Dacă observi o eroare, depozitul este deschis pe GitHub.'},
+ it:{h:'Metodo e fonti',l:'Che cosa misura ogni indicatore, da dove proviene e che cosa non può dirci. Tutti i dati provengono da fonti ufficiali; quelli del sito sono gli ultimi pubblicati quando abbiamo preparato il lavoro (2026) e possono essere rivisti.',
+  m:'Che cosa misura',x:'Limiti',
+  ind:{pps:['PIL pro capite in SPA','Volume di PIL per abitante corretto per il livello dei prezzi di ogni paese, con la media UE-27 = 100. Fonte: Eurostat.','Eurostat avverte che questo indice serve a confrontare i paesi, non a seguirne l’andamento nel tempo; il simulatore lo usa così solo come approssimazione. Inoltre si divide per la popolazione residente: se la gente emigra, l’indice sale anche senza crescita dell’economia.'],
+   gdp:['Crescita reale cumulata','Tassi annui di variazione del PIL in volume (al netto dell’inflazione), che concateniamo con 2013 = 100. Fonte: Eurostat.','Misura la crescita totale, non per abitante, e i tassi più recenti vengono spesso rivisti.'],
+   hdi:['Indice di sviluppo umano','Media geometrica di tre dimensioni: speranza di vita, anni di istruzione (attesi e medi) e reddito nazionale lordo pro capite a parità di potere d’acquisto. Fonte: UNDP.','È una media nazionale: non coglie la disuguaglianza né le differenze regionali, e i dati arrivano con circa due anni di ritardo.'],
+   une:['Tasso di disoccupazione','Quota della forza lavoro senza lavoro, disponibile e in cerca di occupazione, secondo la definizione dell’OIL. Stima modellata dell’OIL pubblicata dalla Banca mondiale.','Sono stime armonizzate per confrontare i paesi e possono differire dall’indagine sulle forze di lavoro dell’INSTAT. L’emigrazione e il lavoro informale riducono la disoccupazione misurata.'],
+   yun:['Disoccupazione giovanile (15-24 anni)','Lo stesso concetto applicato ai giovani di 15-24 anni. Stima modellata dell’OIL (Banca mondiale).','Con pochi giovani attivi, piccole variazioni muovono molto il tasso; molti giovani studiano o sono emigrati.'],
+   rem:['Rimesse ricevute','Trasferimenti personali e redditi da lavoro dall’estero, in % del PIL, in base alla bilancia dei pagamenti (FMI) e alle stime della Banca mondiale.','Coprono solo i canali ufficiali: il denaro portato a mano o inviato in modo informale non compare, quindi il peso reale è probabilmente maggiore.'],
+   ren:['Energia rinnovabile','Quota del consumo finale lordo di energia proveniente da fonti rinnovabili, secondo la metodologia della direttiva sulle energie rinnovabili. Fonte: Eurostat.','In Albania dipende soprattutto dall’idroelettrico, quindi varia molto con le piogge di ogni anno.'],
+   ghg:['Emissioni di gas serra','Tonnellate di CO₂ equivalente per abitante, escluso l’uso del suolo e le foreste. Banca mondiale, sulla base della banca dati EDGAR (Centro comune di ricerca della Commissione).','È una stima da una banca dati mondiale, non l’inventario ufficiale del paese, ed esclude l’assorbimento delle foreste.'],
+   reg:['PIL per prefettura','Conti regionali dell’INSTAT per le 12 prefetture (qarqe), base delle mappe e delle colonne 3D.','Il PIL è attribuito dove viene prodotto, non dove vive la gente: Tirana concentra le sedi di imprese e amministrazione, il che amplia il divario territoriale.']},
+  b:[['Cartografia e 3D','La mappa 3D usa una semplice proiezione piana centrata sui 41° N, sufficiente per un paese piccolo. Il rilievo proviene da SRTM ed ETOPO1 (griglia di 0,02°) ed è esagerato circa 7 volte in verticale perché si veda. I confini sono semplificati e non ufficiali. Il plastico di Tirana, invece, ha la stessa scala in pianta e in altezza: gli edifici non sono esagerati.'],
+   ['Simulatore di convergenza','Parte dall’ultimo dato Eurostat e applica ogni anno la differenza tra la crescita dell’Albania e quella dell’UE: indice × (1 + (a − e) / 100). Presuppone ritmi costanti e non tiene conto dei cambiamenti di popolazione né delle revisioni dei dati. È un esercizio di scenari, non una previsione.'],
+   ['La valutazione della Commissione','Le relazioni annuali valutano ogni capitolo su due scale qualitative: il livello di preparazione (fase iniziale, un certo livello, moderatamente preparato, buon livello, molto avanzato) e i progressi dell’ultimo anno (arretramento, nessuno, limitati, alcuni, buoni, molto buoni). Collocarle in un grafico è una nostra semplificazione: la Commissione non assegna punteggi numerici.']],
+  note:'I link a ogni fonte sono nelle etichette di codice. Se noti un errore, il repository è aperto su GitHub.'}
+};
+function renderMet(){
+  const T = MET[L] || MET.es; if (!$('metodo')) return;
+  $('meH').textContent = T.h; $('meL').textContent = T.l; $('meNote').textContent = T.note;
+  $('meInd').innerHTML = Object.keys(T.ind).map(k => { const [t, m, x] = T.ind[k];
+    return `<article class="mec"><header><h3>${t}</h3><a class="mecode" href="${MEU[k]}" target="_blank" rel="noopener">${MEC[k]} <span aria-hidden="true">↗</span></a></header><dl><dt>${T.m}</dt><dd>${m}</dd><dt>${T.x}</dt><dd>${x}</dd></dl></article>`; }).join('');
+  $('meBlk').innerHTML = T.b.map(([t, x], i) => `<article class="meb meb${i}"><h3>${t}</h3><p>${x}</p></article>`).join('');
+}
 function renderConv(){
   const T = CVT[L] || CVT.es, el = $('conv'); if (!el) return;
   $('cvH').textContent = T.h; $('cvLede').textContent = T.lede; $('cvNote').textContent = T.note;
@@ -2391,7 +2506,7 @@ function render(){
   document.querySelectorAll('#langs button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
   const sk = $('iSkip'); if (sk) sk.textContent = t.skip;
   const im = $('iMute'); if (im) im.setAttribute('aria-label', {es:'Sonido',en:'Sound',fr:'Son',ro:'Sunet',it:'Suono'}[L] || 'Sonido');
-  renderTerr(); renderLands(); renderWX(); renderFigs(); renderCmp(); renderConv(); renderBoard(); tickClock(); renderAdh(); renderCop(); renderConcl(); renderMas(); renderGal(); observeGal(); renderObra(); renderRoute(); paint(); setTimeout(() => { applyGloss(); addSecShare(); }, 60);
+  renderTerr(); renderLands(); renderWX(); renderFigs(); renderCmp(); renderConv(); renderMet(); renderBoard(); tickClock(); renderAdh(); renderCop(); renderConcl(); renderMas(); renderGal(); observeGal(); renderObra(); renderRoute(); paint(); setTimeout(() => { applyGloss(); addSecShare(); }, 60);
 }
 function setLang(l){
   L = I[l] ? l : 'es'; document.documentElement.lang = L;
