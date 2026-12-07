@@ -912,6 +912,20 @@ footer b{color:#fff}
   <p class="src3" data-t="d3Src"></p><p class="src3 xm-src" data-t="d3Xm" hidden></p>
 </div></section>
 
+<section class="band gal" id="gal" hidden><div class="in">
+  <h2 data-t="galH"></h2>
+  <p class="lede" data-t="galLede"></p>
+  <div class="gcards" id="gcards"></div>
+</div></section>
+
+<section class="band obra" id="obra"><div class="in">
+  <h2 data-t="obraH"></h2>
+  <p class="lede" data-t="obraLede"></p>
+  <div class="chips" id="ochips"></div>
+  <div class="ogrid" id="ogrid"></div>
+  <p class="onote" data-t="obraNote"></p>
+</div></section>
+
 <section class="band" id="ind"><div class="in">
   <h2 data-t="indH"></h2>
   <div class="figs" id="figs"></div>
@@ -944,18 +958,10 @@ footer b{color:#fff}
   <p class="src" id="cvNote"></p>
 </div></section>
 
-<section class="band gal" id="gal" hidden><div class="in">
-  <h2 data-t="galH"></h2>
-  <p class="lede" data-t="galLede"></p>
-  <div class="gcards" id="gcards"></div>
-</div></section>
-
-<section class="band obra" id="obra"><div class="in">
-  <h2 data-t="obraH"></h2>
-  <p class="lede" data-t="obraLede"></p>
-  <div class="chips" id="ochips"></div>
-  <div class="ogrid" id="ogrid"></div>
-  <p class="onote" data-t="obraNote"></p>
+<section class="band route" id="ruta"><div class="in">
+  <h2 data-t="routeH"></h2>
+  <p class="lede" data-t="routeLede"></p>
+  <ol class="rlist" id="rlist"></ol>
 </div></section>
 
 <section class="band eu" id="adh"><div class="in">
@@ -965,12 +971,6 @@ footer b{color:#fff}
   <div class="cls" id="cls"></div>
   <div class="chinfo" id="chinfo" aria-live="polite"></div>
   <div class="cop"><h3 id="copH"></h3><p class="sub" id="copS"></p><div class="copg" id="copg"></div></div>
-</div></section>
-
-<section class="band route" id="ruta"><div class="in">
-  <h2 data-t="routeH"></h2>
-  <p class="lede" data-t="routeLede"></p>
-  <ol class="rlist" id="rlist"></ol>
 </div></section>
 
 <section class="band" id="pend" hidden><div class="in">
@@ -1565,11 +1565,11 @@ it:{galH:'Galleria di mappe e grafici',galLede:'Tocca una scheda per vederla in 
 };
 Object.keys(GX).forEach(l => Object.assign(I[l], GX[l]));
 Object.assign(I.es,{rankOn:'Ver como ranking',rankOff:'Volver al mapa'});Object.assign(I.en,{rankOn:'Show as ranking',rankOff:'Back to the map'});Object.assign(I.fr,{rankOn:'Voir le classement',rankOff:'Revenir à la carte'});Object.assign(I.ro,{rankOn:'Vezi ca clasament',rankOff:'Înapoi la hartă'});Object.assign(I.it,{rankOn:'Vedi la classifica',rankOff:'Torna alla mappa'});
-I.es.nav = [['#mapa','Mapa'],['#tresd','3D'],['#ind','Indicadores'],['#tur','Turismo'],['#comp','Comparar'],['#conv','Simulador'],['#obra','Galería'],['#adh','Adhesión'],['#ruta','Cronología'],['#concl','Conclusiones'],['#mas','Saber más']];
-I.en.nav = [['#mapa','Map'],['#tresd','3D'],['#ind','Indicators'],['#tur','Tourism'],['#comp','Compare'],['#conv','Simulator'],['#obra','Gallery'],['#adh','Accession'],['#ruta','Timeline'],['#concl','Conclusions'],['#mas','More']];
-I.fr.nav = [['#mapa','Carte'],['#tresd','3D'],['#ind','Indicateurs'],['#tur','Tourisme'],['#comp','Comparer'],['#conv','Simulateur'],['#obra','Galerie'],['#adh','Adhésion'],['#ruta','Chronologie'],['#concl','Conclusions'],['#mas','En savoir plus']];
-I.ro.nav = [['#mapa','Hartă'],['#tresd','3D'],['#ind','Indicatori'],['#tur','Turism'],['#comp','Compară'],['#conv','Simulator'],['#obra','Galerie'],['#adh','Aderare'],['#ruta','Cronologie'],['#concl','Concluzii'],['#mas','Mai multe']];
-I.it.nav = [['#mapa','Mappa'],['#tresd','3D'],['#ind','Indicatori'],['#tur','Turismo'],['#comp','Confronta'],['#conv','Simulatore'],['#obra','Galleria'],['#adh','Adesione'],['#ruta','Cronologia'],['#concl','Conclusioni'],['#mas','Saperne di più']];
+I.es.nav = [['#mapa','Mapa'],['#tresd','3D'],['#obra','Galería'],['#ind','Indicadores'],['#tur','Turismo'],['#comp','Comparar'],['#conv','Simulador'],['#ruta','Cronología'],['#adh','Adhesión'],['#concl','Conclusiones'],['#mas','Saber más']];
+I.en.nav = [['#mapa','Map'],['#tresd','3D'],['#obra','Gallery'],['#ind','Indicators'],['#tur','Tourism'],['#comp','Compare'],['#conv','Simulator'],['#ruta','Timeline'],['#adh','Accession'],['#concl','Conclusions'],['#mas','More']];
+I.fr.nav = [['#mapa','Carte'],['#tresd','3D'],['#obra','Galerie'],['#ind','Indicateurs'],['#tur','Tourisme'],['#comp','Comparer'],['#conv','Simulateur'],['#ruta','Chronologie'],['#adh','Adhésion'],['#concl','Conclusions'],['#mas','En savoir plus']];
+I.ro.nav = [['#mapa','Hartă'],['#tresd','3D'],['#obra','Galerie'],['#ind','Indicatori'],['#tur','Turism'],['#comp','Compară'],['#conv','Simulator'],['#ruta','Cronologie'],['#adh','Aderare'],['#concl','Concluzii'],['#mas','Mai multe']];
+I.it.nav = [['#mapa','Mappa'],['#tresd','3D'],['#obra','Galleria'],['#ind','Indicatori'],['#tur','Turismo'],['#comp','Confronta'],['#conv','Simulatore'],['#ruta','Cronologia'],['#adh','Adesione'],['#concl','Conclusioni'],['#mas','Saperne di più']];
 
 /* photo + credit slots: fill in the GitHub version, e.g. {photo:'img/2022-igc.jpg', credit:'© European Union, 2022. Photo: …'} */
 const MS = [
