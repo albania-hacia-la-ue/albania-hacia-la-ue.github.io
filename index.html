@@ -1342,7 +1342,7 @@ function renderTy(){
   el.innerHTML = `<div class="hd"><span>Salamanca, ${date}</span></div>
    <div class="tring" id="tyR" role="img" aria-label="${T.a}"><svg viewBox="0 0 230 230" aria-hidden="true">
     <circle cx="115" cy="115" r="100" fill="none" stroke="rgba(0,51,153,.12)" stroke-width="22"/>${ring}</svg>
-    <div class="tword" id="tyW" aria-live="off"><b></b><small></small></div><div class="stamp" aria-hidden="true">${T.s}<small>${date}</small></div></div>
+    <div class="tword" id="tyW" aria-live="off"><b></b><small></small></div></div>
    <div class="tx"><p class="k">${T.k}</p><h3>${T.h}</h3><p>${T.p}</p>
     <div class="ft"><span class="sig">— ${T.sig}</span><button class="up" type="button" id="tyUp">${T.up}</button></div></div>`;
   tyIdx = reduce ? n - 1 : Math.max(0, TYW.findIndex(w => w[0] === L)); tyShow(tyIdx);
