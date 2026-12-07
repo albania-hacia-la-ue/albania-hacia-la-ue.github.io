@@ -2555,10 +2555,16 @@ function initWX(){
 function selWX(i,fly=true){ wxSel = i; document.querySelectorAll('#wxlist .wxi').forEach(b => b.classList.toggle('on', +b.dataset.i===i));
   if (wxMap && fly) { wxMap.flyTo(WXP[i].ll, 15, {duration: reduce ? 0 : 1.2}); setTimeout(() => wxMk[i].openPopup(), reduce ? 0 : 1250); } }
 $('wxlist').addEventListener('click', e => { const b = e.target.closest('.wxi'); if (b) selWX(+b.dataset.i); });
-function loadCSS(h){ const l=document.createElement('link'); l.rel='stylesheet'; l.href=h; document.head.appendChild(l); }
+/* huellas SHA-384 de las librerías externas: el navegador las rechaza si el archivo del CDN cambia */
+window.SRI = {'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js':'sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu',
+ 'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js':'sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf',
+ 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js':'sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO',
+ 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css':'sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb'};
+window.sriTag = (el, u) => { if (window.SRI[u]) { el.integrity = window.SRI[u]; el.crossOrigin = 'anonymous'; } return el; };
+function loadCSS(h){ const l=document.createElement('link'); l.rel='stylesheet'; window.sriTag(l,h); l.href=h; document.head.appendChild(l); }
 const wxIO = new IntersectionObserver(es => { if (es[0].isIntersecting) { wxIO.disconnect();
   loadCSS('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css');
-  const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'; sc.onload = initWX; document.head.appendChild(sc); } }, {rootMargin:'800px 0px'});
+  const sc = document.createElement('script'); window.sriTag(sc, 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'; sc.onload = initWX; document.head.appendChild(sc); } }, {rootMargin:'800px 0px'});
 wxIO.observe($('wx'));
 
 /* static texts and language */
@@ -2822,7 +2828,7 @@ function texts(){renderSteps();const t=tx();const btn=document.getElementById('l
 window.addEventListener('alb:lang',texts);
 texts();
 
-function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');if(window.sriTag)window.sriTag(s,src);s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
 const btn=document.getElementById('load3d');
 function load3d(){if(api||btn.disabled)return;
   btn.disabled=true;gateState='loading';btn.textContent=tx().loading;
