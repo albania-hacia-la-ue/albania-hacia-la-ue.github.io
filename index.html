@@ -217,6 +217,31 @@ button:active{transform:scale(.95)}
 .lbl3.cty3.sq{background:rgba(13,17,25,.78);border:1.5px solid #E41E20}.lbl3.cty3.sq::after{background:linear-gradient(#E41E20,rgba(228,30,32,0))}
 .lbl3.cty3.nth{background:none;border:0;box-shadow:none;font:800 13px Archivo,sans-serif;color:#1d2128;padding:0;transform:translate(-50%,-50%)}
 .lbl3.cty3.nth::after{display:none}
+/* Christmas (1 Dec - 6 Jan) */
+.ty .sig .xm{display:block;margin-top:5px;font:700 11px/1.3 Inter,sans-serif;font-style:normal;color:#c8171a;letter-spacing:.06em;text-transform:uppercase}
+.tyhat~.hd{padding-left:56px}@media(max-width:600px){.tyhat{left:-8px;top:-34px;width:84px;height:62px}.tyhat~.hd{padding-left:50px}}.tyhat{position:absolute;left:-30px;top:-40px;width:104px;height:77px;transform:rotate(-24deg);z-index:2;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.tyhat .hat .pom{transform-box:fill-box;transform-origin:20% 80%;animation:pom 3.2s ease-in-out infinite}
+@keyframes pom{50%{transform:rotate(9deg)}}
+.mas>.in{position:relative;z-index:1}.snowc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+@media(prefers-reduced-motion:reduce){.tyhat .hat .pom{animation:none}}
+@media(max-width:600px){.ty .hd{flex-wrap:wrap}}
+/* share buttons and toast */
+.shr{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:inherit;opacity:.55;transition:opacity .2s,background .2s;border-radius:99px}
+.shr svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.shr:hover,.shr:focus-visible{opacity:1}.shr:focus-visible{outline:2px solid #FFCC00;outline-offset:2px}
+h2 .shr.sec{width:34px;height:34px;margin-left:10px;vertical-align:middle;opacity:0;background:color-mix(in srgb,currentColor 10%,transparent)}
+h2:hover .shr.sec,h2 .shr.sec:focus-visible{opacity:.8}
+@media(hover:none){h2 .shr.sec{opacity:.5}}
+.step .k .shr.st{width:26px;height:26px;margin-left:8px;flex:none}.step .k .shr.st svg{width:15px;height:15px}
+.cityui .cu-sh{flex:none;padding:5px 10px;background:rgba(255,255,255,.1);opacity:.9;font:600 12px Inter,sans-serif}.cityui .cu-sh svg{width:14px;height:14px}
+@media(max-width:860px){.cityui .cu-sh span{display:none}.cityui .cu-sh{padding:6px}}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:80;transform:translate(-50%,16px);max-width:min(520px,calc(100% - 32px));padding:11px 18px;border-radius:99px;background:rgba(14,18,26,.92);color:#fff;font:600 14px Inter,sans-serif;box-shadow:0 12px 34px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;text-align:center;overflow-wrap:anywhere}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* glossary */
+.gl{text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 55%,transparent);cursor:help;border-radius:3px;transition:background .2s}
+.gl:hover,.gl:focus-visible{background:color-mix(in srgb,#FFCC00 22%,transparent);outline:none}
+.gltip{position:fixed;z-index:60;padding:12px 14px;border-radius:14px;background:rgba(14,18,26,.92);color:#eef1f6;border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 40px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:400 13.5px/1.45 Inter,sans-serif;opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity .18s,transform .18s}
+.gltip.on{opacity:1;transform:none}.gltip b{display:block;font:700 14px Archivo,sans-serif;margin-bottom:4px;color:#FFCC00}
 .leg3 .tk3{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12.5px;color:#c4cddb}.leg3 .tk3 i{flex:none;width:12px;height:16px;border-radius:3px;background:repeating-linear-gradient(0deg,#e0675f 0 4px,#7a2a25 4px 5px)}
 .leg3 .csrc{font-size:12px;line-height:1.45;color:#aeb8c7;margin-top:10px}
 .leg3 .csrc a{color:#d6e2ff}
@@ -229,6 +254,7 @@ button:active{transform:scale(.95)}
 .cu-seg button:hover,.cu-seg button:focus-visible{background:rgba(255,255,255,.16);color:#fff}
 .cu-seg svg,.cu-play svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .cu-night svg{fill:currentColor;stroke:none}
+.cu-seg .cu-snow.on{background:#dff1ff;color:#0b2a55}.cu-seg .cu-snow[hidden]{display:none!important}
 .cu-play{width:30px;height:30px;padding:0;justify-content:center;background:#E41E20;color:#fff;flex:none}
 .cu-play svg{fill:currentColor;stroke:none}
 .cu-play.on{background:#FFCC00;color:#111}
@@ -434,6 +460,38 @@ footer b{color:#fff}
 @media (max-width:720px){.btab .c1{display:none}.btab td{padding:0 3px}.fl i{font-size:11px;min-width:.85em;height:1.5em}.btab .c4 .fl{flex-wrap:wrap}.btab .c4{white-space:normal;width:5.5em}}
 @media (prefers-reduced-motion:reduce){.bfoot .blink{animation:none}}
 .cmp{background:light-dark(#eef2fb,#0f1626)}
+/* convergence calculator */
+.conv{background:radial-gradient(120% 90% at 85% 0%,#1c3d8f 0%,#0d1f4f 48%,#081433 100%);color:#eef2fb}
+.conv .lede{color:#c6d2ef;max-width:780px}.conv .src{color:#9fb0d6}
+.cvgrid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;margin-top:22px;align-items:start}
+.cvctl{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px 18px 14px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.cvs{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 10px;margin-bottom:14px}
+.cvs label{font-size:14px;color:#dbe3f7}.cvs output{font:800 22px Archivo,sans-serif;color:#FFCC00;font-variant-numeric:tabular-nums}
+.cvs input{grid-column:1/-1;width:100%;accent-color:#FFCC00;height:22px}
+.cvpre{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 6px}.cvpre span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9fb0d6;margin-right:4px}
+.cvpre button{all:unset;cursor:pointer;font:600 12.5px Inter,sans-serif;padding:6px 11px;border-radius:99px;background:rgba(255,255,255,.1);color:#eef2fb;transition:background .2s,color .2s}
+.cvpre button:hover,.cvpre button:focus-visible{background:rgba(255,255,255,.2)}.cvpre button.on{background:#FFCC00;color:#111}
+.cvpd{min-height:2.9em;margin:4px 0 12px;font-size:13px;line-height:1.45;color:#b9c6e6}
+.cvres{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cvr{background:rgba(0,0,0,.22);border-radius:14px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.cvr b{font:800 clamp(30px,3.4vw,40px)/1 Archivo,sans-serif;font-stretch:85%;color:#fff;font-variant-numeric:tabular-nums}
+.cvr.r100 b{color:#FFCC00}.cvr span{font-size:13px;color:#dbe3f7;min-height:1.2em}.cvr small{font-size:12px;font-weight:700;color:#fff;margin-top:4px}.cvr em{font-style:normal;font-size:11.5px;color:#9fb0d6;line-height:1.35}
+.cvage{margin:12px 0 0;font-size:13.5px;color:#dbe3f7}
+.cvchart{min-width:0;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:8px}
+.cvchart svg{display:block;width:100%;height:auto;font-family:Inter,sans-serif}
+#cvsvg .gr{stroke:rgba(255,255,255,.08)}#cvsvg .ax{fill:#9fb0d6;font-size:12px}
+#cvsvg .th{stroke-width:1.5;stroke-dasharray:6 5}#cvsvg .t75{stroke:rgba(255,255,255,.55)}#cvsvg .t100{stroke:#FFCC00;stroke-dasharray:none;opacity:.8}
+#cvsvg .tl{fill:#dbe3f7;font-size:12px;font-weight:600}#cvsvg .tl.gold{fill:#FFCC00}
+#cvsvg .goal{stroke:#8fb4ff;stroke-width:1.2;stroke-dasharray:2 4}#cvsvg .gl2{fill:#8fb4ff;font-size:11.5px}
+#cvsvg .pa{fill:url(#none);fill:rgba(255,204,0,.08)}#cvsvg .pj{fill:none;stroke:#FFCC00;stroke-width:3;stroke-dasharray:9 6;stroke-linecap:round}
+#cvsvg .hi{fill:none;stroke:#ff4d4f;stroke-width:3.5;stroke-linejoin:round}#cvsvg .hd{fill:#ff4d4f}
+#cvsvg .now{fill:#fff;stroke:#E41E20;stroke-width:3}#cvsvg .nl{fill:#fff;font-size:12.5px;font-weight:700}
+#cvsvg .bg{fill:#0d1f4f;stroke:#c6d2ef;stroke-width:2}#cvsvg .bl{fill:#c6d2ef;font-size:11.5px}
+#cvsvg .cx{stroke-width:1.2;stroke-dasharray:3 4}#cvsvg .cx.c75{stroke:#fff}#cvsvg .cx.c100{stroke:#FFCC00}
+#cvsvg .cp{stroke-width:3}#cvsvg .cp.c75{fill:#0d1f4f;stroke:#fff}#cvsvg .cp.c100{fill:#0d1f4f;stroke:#FFCC00}
+#cvsvg .cl{font:800 15px Archivo,sans-serif}#cvsvg .cl.c75{fill:#fff}#cvsvg .cl.c100{fill:#FFCC00}
+#cvsvg .lg{fill:#c6d2ef;font-size:12px}#cvsvg .lh{fill:#ff4d4f}#cvsvg .lp{fill:#FFCC00}
+@media(max-width:860px){.cvgrid{grid-template-columns:minmax(0,1fr)}.cvchart{order:-1}}
 .cmpchips button{display:inline-flex;align-items:center;gap:8px}
 .cmpchips button i{width:12px;height:12px;border-radius:50%;display:inline-block}
 .cmpkey{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:13px;color:var(--mute)}
@@ -861,6 +919,13 @@ footer b{color:#fff}
   <p class="src" id="cmpNote"></p>
 </div></section>
 
+<section class="band conv" id="conv"><div class="in">
+  <h2 id="cvH"></h2>
+  <p class="lede" id="cvLede"></p>
+  <div class="cvgrid"><div class="cvctl" id="cvctl"></div><div class="cvchart"><svg id="cvsvg" viewBox="0 0 760 440" role="img"></svg></div></div>
+  <p class="src" id="cvNote"></p>
+</div></section>
+
 <section class="band gal" id="gal" hidden><div class="in">
   <h2 data-t="galH"></h2>
   <p class="lede" data-t="galLede"></p>
@@ -913,6 +978,7 @@ footer b{color:#fff}
 <footer><div class="in" data-t="foot"></div></footer>
 
 <script>
+window.XMAS=(()=>{try{const q=new URLSearchParams(location.search);if(q.has("navidad"))return q.get("navidad")!=="0";}catch(e){}const d=new Date(),m=d.getMonth();return m===11||(m===0&&d.getDate()<=6);})();
 try{if("scrollRestoration" in history)history.scrollRestoration="manual";if(!location.hash)window.scrollTo(0,0);}catch(e){}
 {
 const PATHS = [{"k":"al-vr","n":"Vlorë","d":"M7,781L5,781L0,770L3,767L8,774L7,781ZM13,717L24,715L32,716L42,722L51,718L53,722L60,728L61,732L67,734L76,740L77,744L84,744L86,751L97,754L102,754L110,760L115,761L120,764L123,764L126,768L126,776L131,779L130,786L131,791L131,799L134,801L141,802L145,809L145,817L141,823L136,829L137,832L145,840L149,848L155,851L152,855L156,864L157,869L155,874L156,876L165,884L170,897L171,900L176,909L184,931L188,934L200,933L212,936L233,958L238,962L244,964L257,977L260,987L265,994L266,1002L274,1003L278,1005L280,1010L279,1019L282,1025L277,1025L275,1028L278,1034L276,1041L282,1052L281,1056L278,1061L268,1068L267,1076L262,1074L258,1074L256,1077L254,1084L250,1085L244,1082L236,1075L224,1068L204,1061L196,1067L195,1061L196,1055L200,1045L194,1041L198,1032L204,1014L204,1010L202,1002L200,1000L189,998L188,992L181,989L176,989L174,985L178,980L184,976L179,971L166,946L163,938L161,936L152,935L144,933L147,931L139,926L137,931L136,927L132,923L127,914L123,912L105,905L90,896L82,888L66,882L57,875L32,846L27,838L24,822L22,817L12,807L7,800L7,798L15,794L19,794L23,797L33,809L39,822L41,832L43,833L49,832L58,827L60,795L59,789L52,785L43,775L36,764L34,757L38,765L42,764L47,770L51,768L53,762L53,753L50,746L43,742L36,744L35,754L33,748L14,720L13,717Z","cx":133,"cy":881},{"k":"al-ke","n":"Korçë","d":"M465,637L463,638L460,630L465,635L465,637ZM367,566L376,567L378,570L383,572L382,577L377,584L377,591L380,606L381,625L384,629L389,630L401,630L406,633L413,635L418,633L427,625L432,624L446,626L460,630L456,636L459,641L467,647L467,649L460,654L460,662L453,672L451,677L455,682L461,674L467,670L466,676L461,681L464,683L466,692L474,699L481,707L475,709L475,712L482,709L486,719L486,726L483,745L482,755L480,759L473,764L471,768L465,771L463,779L459,786L452,791L440,786L433,786L429,789L424,799L416,802L413,808L414,821L413,826L409,834L404,847L396,852L394,856L392,864L393,878L390,887L384,889L383,894L385,906L379,922L370,926L361,915L346,899L345,892L338,874L337,868L342,860L334,857L328,839L331,829L331,823L329,818L324,812L323,806L328,798L324,797L320,790L321,773L320,767L317,764L317,757L321,750L318,744L307,741L304,738L300,729L296,722L294,715L288,701L283,694L286,690L296,688L317,685L325,680L331,668L324,652L313,636L308,623L315,620L319,600L323,597L336,593L347,587L352,586L365,590L367,587L368,580L367,566Z","cx":391,"cy":720},{"k":"al-du","n":"Durrës","d":"M74,500L74,494L71,488L67,483L63,482L52,480L48,477L47,470L48,455L47,452L43,448L42,444L46,449L52,449L56,444L55,435L62,431L68,426L74,418L76,409L76,403L74,401L67,398L63,394L56,383L80,386L87,384L96,390L99,387L109,384L115,387L122,394L130,394L138,391L142,389L146,383L149,384L156,391L163,391L172,403L183,412L182,418L178,426L171,434L166,434L162,432L160,436L148,441L140,446L135,448L130,447L125,437L124,431L122,428L117,434L111,432L104,434L103,454L105,462L109,464L110,469L109,484L106,490L99,496L94,506L89,502L81,499L74,500Z","cx":102,"cy":436},{"k":"al-fi","n":"Fier","d":"M13,717L14,713L26,702L30,691L30,670L32,664L34,660L42,657L38,648L44,640L36,626L42,622L48,615L50,624L48,631L48,639L50,639L51,634L52,639L55,634L70,627L74,622L75,613L69,599L67,592L66,602L63,610L55,620L54,617L60,609L62,602L62,595L54,590L58,582L61,580L60,576L64,577L69,580L72,577L84,576L95,569L107,573L113,569L116,570L115,574L116,583L123,588L129,590L139,590L146,594L153,595L153,602L150,607L151,618L150,624L150,630L153,635L157,639L168,642L170,646L168,649L157,649L153,645L142,649L140,654L140,662L131,662L130,666L132,673L138,682L136,689L137,696L147,703L149,711L156,719L157,725L150,731L154,734L158,746L161,750L175,758L176,765L170,768L164,775L154,784L145,802L141,802L134,801L131,799L131,791L130,786L131,779L126,776L126,768L123,764L120,764L115,761L110,760L102,754L97,754L86,751L84,744L77,744L76,740L67,734L61,732L60,728L53,722L51,718L42,722L32,716L24,715L13,717Z","cx":99,"cy":671},{"k":"al-sd","n":"Shkodër","d":"M82,293L64,286L56,281L38,287L38,274L33,266L35,256L33,247L38,244L40,238L36,230L35,224L37,210L41,202L55,208L70,211L68,208L70,194L70,183L66,179L62,178L58,169L56,167L49,164L40,151L44,137L53,124L59,112L50,117L51,107L55,100L69,84L73,78L78,75L82,70L89,57L91,52L98,47L101,43L106,25L111,18L118,10L125,3L132,0L138,3L142,11L144,20L144,27L140,33L139,41L140,47L145,58L153,65L158,67L165,67L160,76L154,87L158,92L160,97L160,114L164,132L165,140L162,150L168,155L175,156L189,146L205,146L210,142L220,144L250,159L258,159L262,164L272,168L274,174L271,179L261,187L252,199L251,202L252,207L251,212L247,218L250,218L255,216L266,227L255,237L238,245L232,250L230,257L227,261L221,265L214,271L209,279L206,281L196,280L191,277L193,272L193,268L187,259L184,249L182,247L174,250L166,258L162,259L154,255L147,257L138,258L141,267L134,273L124,266L111,267L106,265L108,259L99,255L90,256L93,262L94,270L90,273L87,274L73,266L67,265L64,272L65,276L81,289L82,293Z","cx":135,"cy":181},{"k":"al-kk","n":"Kukës","d":"M266,227L255,216L250,218L247,218L251,212L252,207L251,202L252,199L261,187L271,179L274,174L272,168L262,164L258,159L250,159L220,144L210,142L205,146L189,146L175,156L168,155L162,150L165,140L164,132L160,114L160,97L158,92L154,87L160,76L165,67L177,61L186,54L199,55L206,53L216,40L221,36L228,40L234,46L247,54L251,60L259,78L264,83L265,89L262,93L263,98L267,101L269,106L269,114L271,120L276,122L295,122L299,123L332,147L338,154L343,162L353,184L356,193L357,211L358,218L366,240L369,252L369,256L366,263L360,269L359,273L360,283L353,287L353,293L342,295L325,292L317,293L317,298L310,301L304,302L303,294L295,282L294,274L289,274L285,275L279,282L276,284L269,284L266,281L266,276L264,273L267,266L278,257L279,254L279,245L280,239L277,231L274,228L266,227Z","cx":267,"cy":183},{"k":"al-be","n":"Berat","d":"M283,694L288,701L294,715L296,722L300,729L304,738L307,741L318,744L321,750L317,757L317,764L320,767L321,773L320,790L324,797L304,800L304,812L299,815L291,817L286,820L284,828L276,826L270,821L243,785L237,784L232,782L228,776L222,774L221,779L214,776L208,777L197,772L185,770L176,765L175,758L161,750L158,746L154,734L150,731L157,725L156,719L149,711L147,703L137,696L136,689L138,682L132,673L130,666L131,662L140,662L140,654L142,649L153,645L157,649L168,649L170,646L168,642L174,640L196,643L204,638L208,641L207,645L208,652L207,657L217,660L222,663L229,674L234,679L240,680L246,684L243,688L252,691L258,692L264,698L273,698L283,694Z","cx":225,"cy":721},{"k":"al-eb","n":"Elbasan","d":"M283,694L273,698L264,698L258,692L252,691L243,688L246,684L240,680L234,679L229,674L222,663L217,660L207,657L208,652L207,645L208,641L204,638L196,643L174,640L168,642L157,639L153,635L150,630L150,624L151,618L150,607L153,602L153,595L146,594L139,590L129,590L123,588L116,583L115,574L121,575L123,572L124,563L133,558L136,551L145,550L153,551L162,549L163,546L160,543L166,538L180,532L185,531L197,525L208,514L215,504L219,502L224,505L234,498L238,498L243,489L252,482L266,479L270,472L282,464L286,462L298,463L302,462L306,457L310,458L314,457L321,459L328,457L328,468L329,472L335,481L336,492L341,512L344,521L354,535L358,544L360,552L360,558L362,563L367,566L368,580L367,587L365,590L352,586L347,587L336,593L323,597L319,600L315,620L308,623L313,636L324,652L331,668L325,680L317,685L296,688L286,690L283,694Z","cx":246,"cy":580},{"k":"al-gk","n":"Gjirokastër","d":"M324,797L328,798L323,806L324,812L329,818L331,823L331,829L328,839L334,857L342,860L337,868L338,874L345,892L346,899L361,915L370,926L360,931L353,932L338,930L329,934L320,932L315,935L311,939L306,951L304,957L300,958L286,959L283,960L284,962L288,984L296,993L308,1014L310,1020L307,1028L302,1033L298,1032L293,1029L282,1025L279,1019L280,1010L278,1005L274,1003L266,1002L265,994L260,987L257,977L244,964L238,962L233,958L212,936L200,933L188,934L184,931L176,909L171,900L170,897L165,884L156,876L155,874L157,869L156,864L152,855L155,851L149,848L145,840L137,832L136,829L141,823L145,817L145,809L141,802L145,802L154,784L164,775L170,768L176,765L185,770L197,772L208,777L214,776L221,779L222,774L228,776L232,782L237,784L243,785L270,821L276,826L284,828L286,820L291,817L299,815L304,812L304,800L324,797Z","cx":255,"cy":885},{"k":"al-db","n":"Dibër","d":"M183,412L172,403L163,391L159,375L154,369L156,362L156,347L157,341L163,344L169,346L178,344L182,342L187,348L193,350L200,342L205,342L214,344L219,340L220,335L224,332L250,322L252,319L252,312L250,309L239,299L239,297L250,294L259,286L264,278L264,273L266,276L266,281L269,284L276,284L279,282L285,275L289,274L294,274L295,282L303,294L304,302L310,301L317,298L317,293L325,292L342,295L353,293L356,312L354,315L345,324L342,333L344,359L345,366L351,383L350,390L347,392L340,396L326,399L328,404L327,414L328,419L334,423L338,432L339,440L347,444L352,453L352,458L350,464L344,473L340,475L336,474L335,481L329,472L328,468L328,457L321,459L314,457L310,458L306,457L302,462L298,463L286,462L282,464L270,472L249,465L246,462L235,451L228,451L223,456L220,455L216,449L206,442L202,431L196,422L191,416L186,412L183,412Z","cx":271,"cy":376},{"k":"al-lz","n":"Lezhë","d":"M264,273L264,278L259,286L250,294L239,297L239,299L250,309L252,312L252,319L250,322L224,332L220,335L219,340L214,344L205,342L200,342L193,350L187,348L182,342L178,344L169,346L163,344L157,341L156,347L156,362L154,369L159,375L163,391L156,391L149,384L146,383L142,389L138,391L130,394L122,394L115,387L109,384L99,387L96,390L87,384L90,384L95,371L97,371L98,377L103,376L99,364L97,367L96,364L88,356L94,347L94,336L92,324L92,317L97,319L100,314L100,307L98,300L96,300L82,293L81,289L65,276L64,272L67,265L73,266L87,274L90,273L94,270L93,262L90,256L99,255L108,259L106,265L111,267L124,266L134,273L141,267L138,258L147,257L154,255L162,259L166,258L174,250L182,247L184,249L187,259L193,268L193,272L191,277L196,280L206,281L209,279L214,271L221,265L227,261L230,257L232,250L238,245L255,237L266,227L274,228L277,231L280,239L279,245L279,254L278,257L267,266L264,273Z","cx":164,"cy":308},{"k":"al-ti","n":"Tirana","d":"M270,472L266,479L252,482L243,489L238,498L234,498L224,505L219,502L215,504L208,514L197,525L185,531L180,532L166,538L160,543L163,546L162,549L153,551L145,550L136,551L133,558L124,563L123,572L121,575L115,574L116,570L113,569L107,573L95,569L84,576L72,577L69,580L64,577L60,576L61,580L58,582L54,590L52,586L54,582L57,555L54,541L60,539L61,526L72,508L74,500L81,499L89,502L94,506L99,496L106,490L109,484L110,469L109,464L105,462L103,454L104,434L111,432L117,434L122,428L124,431L125,437L130,447L135,448L140,446L148,441L160,436L162,432L166,434L171,434L178,426L182,418L183,412L186,412L191,416L196,422L202,431L206,442L216,449L220,455L223,456L228,451L235,451L246,462L249,465L270,472Z","cx":146,"cy":499}];
@@ -1313,11 +1379,11 @@ function renderMas(){
 /* ---------- Gracias: 24 official EU languages + Albanian ---------- */
 const TYW = [['bg','Благодаря','български'],['cs','Děkuji','čeština'],['da','Tak','dansk'],['de','Danke','Deutsch'],['el','Ευχαριστώ','ελληνικά'],['en','Thank you','English'],['es','Gracias','español'],['et','Aitäh','eesti'],['fi','Kiitos','suomi'],['fr','Merci','français'],['ga','Go raibh maith agat','Gaeilge'],['hr','Hvala','hrvatski'],['hu','Köszönöm','magyar'],['it','Grazie','italiano'],['lt','Ačiū','lietuvių'],['lv','Paldies','latviešu'],['mt','Grazzi','Malti'],['nl','Dank je','Nederlands'],['pl','Dziękuję','polski'],['pt','Obrigado','português'],['ro','Mulțumesc','română'],['sk','Ďakujem','slovenčina'],['sl','Hvala','slovenščina'],['sv','Tack','svenska'],['sq','Faleminderit','shqip']];
 const TYT = {
- es:{k:'Capítulo 36',h:'Gracias por llegar hasta aquí.',p:'El acervo tiene 35 capítulos; este no está en ninguno. La UE da las gracias en 24 lenguas oficiales y Albania aspira a traer la número 25: <i>faleminderit</i>.',s:'Cerrado provisionalmente',sig:'Ernesto y Sasha',up:'Volver al principio ↑',a:'Gracias en las 24 lenguas oficiales de la UE y en albanés'},
- en:{k:'Chapter 36',h:'Thank you for coming this far.',p:'The acquis has 35 chapters; this one is in none of them. The EU says thank you in 24 official languages, and Albania hopes to bring the 25th: <i>faleminderit</i>.',s:'Provisionally closed',sig:'Ernesto and Sasha',up:'Back to the start ↑',a:'Thank you in the 24 official EU languages and in Albanian'},
- fr:{k:'Chapitre 36',h:'Merci d’être allés jusqu’ici.',p:'L’acquis compte 35 chapitres ; celui-ci n’entre dans aucun. L’UE dit merci en 24 langues officielles, et l’Albanie espère apporter la 25<sup>e</sup> : <i>faleminderit</i>.',s:'Clos provisoirement',sig:'Ernesto et Sasha',up:'Retour au début ↑',a:'Merci dans les 24 langues officielles de l’UE et en albanais'},
- ro:{k:'Capitolul 36',h:'Vă mulțumim că ați ajuns până aici.',p:'Acquis-ul are 35 de capitole; acesta nu se află în niciunul. UE spune mulțumesc în 24 de limbi oficiale, iar Albania speră să aducă a 25-a: <i>faleminderit</i>.',s:'Închis provizoriu',sig:'Ernesto și Sasha',up:'Înapoi la început ↑',a:'Mulțumesc în cele 24 de limbi oficiale ale UE și în albaneză'},
- it:{k:'Capitolo 36',h:'Grazie per essere arrivati fin qui.',p:'L’acquis ha 35 capitoli; questo non rientra in nessuno. L’UE dice grazie in 24 lingue ufficiali e l’Albania spera di portare la 25ª: <i>faleminderit</i>.',s:'Chiuso provvisoriamente',sig:'Ernesto e Sasha',up:'Torna all’inizio ↑',a:'Grazie nelle 24 lingue ufficiali dell’UE e in albanese'}};
+ es:{k:'Capítulo 36',h:'Gracias por llegar hasta aquí.',p:'El acervo tiene 35 capítulos; este no está en ninguno. La UE da las gracias en 24 lenguas oficiales y Albania aspira a traer la número 25: <i>faleminderit</i>.',s:'Cerrado provisionalmente',sig:'Ernesto y Sasha',xm:'Felices fiestas',up:'Volver al principio ↑',a:'Gracias en las 24 lenguas oficiales de la UE y en albanés'},
+ en:{k:'Chapter 36',h:'Thank you for coming this far.',p:'The acquis has 35 chapters; this one is in none of them. The EU says thank you in 24 official languages, and Albania hopes to bring the 25th: <i>faleminderit</i>.',s:'Provisionally closed',sig:'Ernesto and Sasha',xm:'Happy holidays',up:'Back to the start ↑',a:'Thank you in the 24 official EU languages and in Albanian'},
+ fr:{k:'Chapitre 36',h:'Merci d’être allés jusqu’ici.',p:'L’acquis compte 35 chapitres ; celui-ci n’entre dans aucun. L’UE dit merci en 24 langues officielles, et l’Albanie espère apporter la 25<sup>e</sup> : <i>faleminderit</i>.',s:'Clos provisoirement',sig:'Ernesto et Sasha',xm:'Joyeuses fêtes',up:'Retour au début ↑',a:'Merci dans les 24 langues officielles de l’UE et en albanais'},
+ ro:{k:'Capitolul 36',h:'Vă mulțumim că ați ajuns până aici.',p:'Acquis-ul are 35 de capitole; acesta nu se află în niciunul. UE spune mulțumesc în 24 de limbi oficiale, iar Albania speră să aducă a 25-a: <i>faleminderit</i>.',s:'Închis provizoriu',sig:'Ernesto și Sasha',xm:'Sărbători fericite',up:'Înapoi la început ↑',a:'Mulțumesc în cele 24 de limbi oficiale ale UE și în albaneză'},
+ it:{k:'Capitolo 36',h:'Grazie per essere arrivati fin qui.',p:'L’acquis ha 35 capitoli; questo non rientra in nessuno. L’UE dice grazie in 24 lingue ufficiali e l’Albania spera di portare la 25ª: <i>faleminderit</i>.',s:'Chiuso provvisoriamente',sig:'Ernesto e Sasha',xm:'Buone feste',up:'Torna all’inizio ↑',a:'Grazie nelle 24 lingue ufficiali dell’UE e in albanese'}};
 function tyObs(){ const el = $('ty'); if (!el || !('IntersectionObserver' in window)) { tyVis = true; tyLoop(); return; }
   new IntersectionObserver(es => es.forEach(e => { tyVis = e.isIntersecting; if (tyVis) el.classList.add('in'); tyLoop(); }), {threshold:.35}).observe(el); }
 let tyTimer = 0, tyIdx = 0, tyVis = false, tyHold = false;
@@ -1332,6 +1398,7 @@ function tyShow(i){
 }
 function tyLoop(){ clearInterval(tyTimer); if (reduce || !tyVis) return;
   tyTimer = setInterval(() => { if (tyHold) return; tyIdx = (tyIdx + 1) % TYW.length; tyShow(tyIdx); }, 1700); }
+const TY_HAT=`<g class="hat"><path d="M-31 0C-28-27-10-50 14-57c13-4 25 2 30 12-10-5-22-3-29 7C8-27 7-12 11 0z" fill="#d7262b"/><path d="M-6-35C3-48 14-56 26-57c-9 4-17 12-22 22z" fill="#ff5a5a" opacity=".55"/><path d="M11 0C7-12 8-27 15-38c-3 12-2 26 3 38z" fill="#9e1418" opacity=".55"/><rect x="-35" y="-7" width="51" height="14" rx="7" fill="#fff"/><rect x="-35" y="1" width="51" height="6" rx="3" fill="#dfe6f2"/><g class="pom"><circle cx="45" cy="-41" r="8.5" fill="#fff"/><circle cx="43" cy="-43" r="3.5" fill="#fff" opacity=".9"/></g></g>`;
 function renderTy(){
   const T = TYT[L] || TYT.es, n = TYW.length, R = 100, C = 115;
   const date = new Intl.DateTimeFormat(L, {day:'numeric', month:'long', year:'numeric'}).format(new Date());
@@ -1340,12 +1407,12 @@ function renderTy(){
     return (c === 'sq' ? `<circle class="slot" cx="${x}" cy="${y}" r="13"/>` : `<circle class="dot" cx="${dx}" cy="${dy}" r="2.6"/>`) +
       `<text class="cd${c==='sq'?' sq':''}" x="${x}" y="${y}" data-i="${i}">${c.toUpperCase()}</text>`; }).join('');
   const el = $('ty'); if (!el) return;
-  el.innerHTML = `<div class="hd"><span>Salamanca, ${date}</span></div>
+  el.innerHTML = `${window.XMAS?`<svg class="tyhat" viewBox="-40 -62 100 74" aria-hidden="true">${TY_HAT}</svg>`:''}<div class="hd"><span>Salamanca, ${date}</span></div>
    <div class="tring" id="tyR" role="img" aria-label="${T.a}"><svg viewBox="0 0 230 230" aria-hidden="true">
     <circle cx="115" cy="115" r="100" fill="none" stroke="rgba(0,51,153,.12)" stroke-width="22"/>${ring}</svg>
     <div class="tword" id="tyW" aria-live="off"><b></b><small></small></div></div>
    <div class="tx"><p class="k">${T.k}</p><h3>${T.h}</h3><p>${T.p}</p>
-    <div class="ft"><span class="sig">— ${T.sig}</span><button class="up" type="button" id="tyUp">${T.up}</button></div></div>`;
+    <div class="ft"><span class="sig">— ${T.sig}${window.XMAS?`<span class="xm">❄ Gëzuar Krishtlindjet! · ${T.xm}</span>`:''}</span><button class="up" type="button" id="tyUp">${T.up}</button></div></div>`;
   tyIdx = reduce ? n - 1 : Math.max(0, TYW.findIndex(w => w[0] === L)); tyShow(tyIdx);
   el.querySelectorAll('.cd').forEach(t => { t.addEventListener('pointerenter', () => { tyHold = true; tyIdx = +t.dataset.i; tyShow(tyIdx); });
     t.addEventListener('pointerleave', () => { tyHold = false; }); });
@@ -1480,11 +1547,11 @@ it:{galH:'Galleria di mappe e grafici',galLede:'Tocca una scheda per vederla in 
 };
 Object.keys(GX).forEach(l => Object.assign(I[l], GX[l]));
 Object.assign(I.es,{rankOn:'Ver como ranking',rankOff:'Volver al mapa'});Object.assign(I.en,{rankOn:'Show as ranking',rankOff:'Back to the map'});Object.assign(I.fr,{rankOn:'Voir le classement',rankOff:'Revenir à la carte'});Object.assign(I.ro,{rankOn:'Vezi ca clasament',rankOff:'Înapoi la hartă'});Object.assign(I.it,{rankOn:'Vedi la classifica',rankOff:'Torna alla mappa'});
-I.es.nav = [['#mapa','Mapa'],['#tresd','3D'],['#ind','Indicadores'],['#tur','Turismo'],['#comp','Comparar'],['#obra','Galería'],['#adh','Adhesión'],['#ruta','Cronología'],['#concl','Conclusiones'],['#mas','Saber más']];
-I.en.nav = [['#mapa','Map'],['#tresd','3D'],['#ind','Indicators'],['#tur','Tourism'],['#comp','Compare'],['#obra','Gallery'],['#adh','Accession'],['#ruta','Timeline'],['#concl','Conclusions'],['#mas','More']];
-I.fr.nav = [['#mapa','Carte'],['#tresd','3D'],['#ind','Indicateurs'],['#tur','Tourisme'],['#comp','Comparer'],['#obra','Galerie'],['#adh','Adhésion'],['#ruta','Chronologie'],['#concl','Conclusions'],['#mas','En savoir plus']];
-I.ro.nav = [['#mapa','Hartă'],['#tresd','3D'],['#ind','Indicatori'],['#tur','Turism'],['#comp','Compară'],['#obra','Galerie'],['#adh','Aderare'],['#ruta','Cronologie'],['#concl','Concluzii'],['#mas','Mai multe']];
-I.it.nav = [['#mapa','Mappa'],['#tresd','3D'],['#ind','Indicatori'],['#tur','Turismo'],['#comp','Confronta'],['#obra','Galleria'],['#adh','Adesione'],['#ruta','Cronologia'],['#concl','Conclusioni'],['#mas','Saperne di più']];
+I.es.nav = [['#mapa','Mapa'],['#tresd','3D'],['#ind','Indicadores'],['#tur','Turismo'],['#comp','Comparar'],['#conv','Simulador'],['#obra','Galería'],['#adh','Adhesión'],['#ruta','Cronología'],['#concl','Conclusiones'],['#mas','Saber más']];
+I.en.nav = [['#mapa','Map'],['#tresd','3D'],['#ind','Indicators'],['#tur','Tourism'],['#comp','Compare'],['#conv','Simulator'],['#obra','Gallery'],['#adh','Accession'],['#ruta','Timeline'],['#concl','Conclusions'],['#mas','More']];
+I.fr.nav = [['#mapa','Carte'],['#tresd','3D'],['#ind','Indicateurs'],['#tur','Tourisme'],['#comp','Comparer'],['#conv','Simulateur'],['#obra','Galerie'],['#adh','Adhésion'],['#ruta','Chronologie'],['#concl','Conclusions'],['#mas','En savoir plus']];
+I.ro.nav = [['#mapa','Hartă'],['#tresd','3D'],['#ind','Indicatori'],['#tur','Turism'],['#comp','Compară'],['#conv','Simulator'],['#obra','Galerie'],['#adh','Aderare'],['#ruta','Cronologie'],['#concl','Concluzii'],['#mas','Mai multe']];
+I.it.nav = [['#mapa','Mappa'],['#tresd','3D'],['#ind','Indicatori'],['#tur','Turismo'],['#comp','Confronta'],['#conv','Simulatore'],['#obra','Galleria'],['#adh','Adesione'],['#ruta','Cronologia'],['#concl','Conclusioni'],['#mas','Saperne di più']];
 
 /* photo + credit slots: fill in the GitHub version, e.g. {photo:'img/2022-igc.jpg', credit:'© European Union, 2022. Photo: …'} */
 const MS = [
@@ -1645,6 +1712,307 @@ function renderCmp(){
   requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('#cmpgrid .bar i').forEach(i => i.style.width = i.dataset.w+'%')));
 }
 $('cmpchips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { CSEL = b.dataset.c; renderCmp(); } });
+
+/* ---------- convergence calculator: GDP per capita in PPS, EU-27 = 100 (Eurostat tec00114) ---------- */
+const CVH = {2014:30,2015:30,2016:30,2017:30,2018:30,2019:30,2020:30,2021:31,2022:33,2023:38,2024:42,2025:43};
+const CVBG = 68, CVY0 = 2025, CVV0 = 43;
+const CVP = [{k:'p1',a:3.3,e:1.8},{k:'p2',a:5.0,e:1.8},{k:'p3',a:10.3,e:1.8}];
+const CVT = {
+ es:{h:'¿Cuándo alcanzaría Albania a la UE?',lede:'Juega con el crecimiento anual de la renta por habitante de Albania y de la UE y mira en qué año llegaría al 75 % y al 100 % de la media europea. Es una simulación, no una previsión.',
+  a:'Crecimiento anual de Albania',e:'Crecimiento anual de la UE',pre:'Escenarios',p1:'Ritmo 2014-2024',p2:'Ritmo de Bulgaria',p3:'Ritmo 2021-2025',
+  p1d:'Crecimiento real medio del PIB, 3,3 % frente a 1,8 % (tabla 1 del informe).',p2d:'Lo que avanzó Bulgaria entre 2014 y 2025: del 48 % al 68 % de la media de la UE.',p3d:'El salto reciente, del 31 % al 43 %, en parte por la revisión del censo de 2023: difícil de sostener.',
+  r75:'75 % de la media de la UE',r75d:'Umbral de la política de cohesión para las regiones menos desarrolladas',r100:'100 % · la media de la UE',in:'dentro de {n} años',never:'Nunca',neverd:'Con estos ritmos la distancia no se reduce',already:'Ya superado',
+  age:'Quien hoy tenga 25 años tendría {n} cuando Albania llegue al 75 %.',hist:'Eurostat 2014-2025',proj:'Simulación',bg:'Bulgaria hoy',goal:'Objetivo de cerrar las negociaciones',
+  note:'Fuente: Eurostat (tec00114), PIB per cápita en paridad de poder adquisitivo, UE-27 = 100, 2014-2025. Simulación: cada año, el índice de Albania avanza la diferencia entre ambos ritmos, como en el apartado 2.1.2 del informe. No es una previsión.',aria:'Gráfico: índice de PIB per cápita en PPA de Albania, real y simulado'},
+ en:{h:'When would Albania catch up with the EU?',lede:'Play with the yearly growth of income per head in Albania and in the EU, and see in which year Albania would reach 75% and 100% of the EU average. It is a simulation, not a forecast.',
+  a:'Albania’s yearly growth',e:'EU yearly growth',pre:'Scenarios',p1:'2014-2024 pace',p2:'Bulgaria’s pace',p3:'2021-2025 pace',
+  p1d:'Average real GDP growth, 3.3% against 1.8% (table 1 of the paper).',p2d:'How far Bulgaria moved between 2014 and 2025: from 48% to 68% of the EU average.',p3d:'The recent jump, from 31% to 43%, partly due to the 2023 census revision: hard to sustain.',
+  r75:'75% of the EU average',r75d:'Cohesion policy threshold for less developed regions',r100:'100% · the EU average',in:'in {n} years',never:'Never',neverd:'At these rates the gap does not close',already:'Already reached',
+  age:'Someone who is 25 today would be {n} when Albania reaches 75%.',hist:'Eurostat 2014-2025',proj:'Simulation',bg:'Bulgaria today',goal:'Target to close negotiations',
+  note:'Source: Eurostat (tec00114), GDP per capita in purchasing power standards, EU-27 = 100, 2014-2025. Simulation: each year Albania’s index moves by the gap between both rates, as in section 2.1.2 of the paper. It is not a forecast.',aria:'Chart: Albania’s GDP per capita in PPS, actual and simulated'},
+ fr:{h:'Quand l’Albanie rattraperait-elle l’UE ?',lede:'Jouez avec la croissance annuelle du revenu par habitant de l’Albanie et de l’UE, et voyez en quelle année l’Albanie atteindrait 75 % puis 100 % de la moyenne européenne. C’est une simulation, pas une prévision.',
+  a:'Croissance annuelle de l’Albanie',e:'Croissance annuelle de l’UE',pre:'Scénarios',p1:'Rythme 2014-2024',p2:'Rythme de la Bulgarie',p3:'Rythme 2021-2025',
+  p1d:'Croissance réelle moyenne du PIB, 3,3 % contre 1,8 % (tableau 1 du rapport).',p2d:'La progression de la Bulgarie entre 2014 et 2025 : de 48 % à 68 % de la moyenne de l’UE.',p3d:'Le bond récent, de 31 % à 43 %, dû en partie à la révision du recensement de 2023 : difficile à tenir.',
+  r75:'75 % de la moyenne de l’UE',r75d:'Seuil de la politique de cohésion pour les régions les moins développées',r100:'100 % · la moyenne de l’UE',in:'dans {n} ans',never:'Jamais',neverd:'À ces rythmes, l’écart ne se réduit pas',already:'Déjà atteint',
+  age:'Quelqu’un qui a 25 ans aujourd’hui en aurait {n} quand l’Albanie atteindra 75 %.',hist:'Eurostat 2014-2025',proj:'Simulation',bg:'Bulgarie aujourd’hui',goal:'Objectif de clôture des négociations',
+  note:'Source : Eurostat (tec00114), PIB par habitant en standards de pouvoir d’achat, UE-27 = 100, 2014-2025. Simulation : chaque année, l’indice de l’Albanie progresse de l’écart entre les deux rythmes, comme dans la section 2.1.2 du rapport. Ce n’est pas une prévision.',aria:'Graphique : PIB par habitant en SPA de l’Albanie, réel et simulé'},
+ ro:{h:'Când ar ajunge Albania din urmă UE?',lede:'Modifică creșterea anuală a venitului pe locuitor în Albania și în UE și vezi în ce an Albania ar atinge 75 % și 100 % din media europeană. Este o simulare, nu o prognoză.',
+  a:'Creșterea anuală a Albaniei',e:'Creșterea anuală a UE',pre:'Scenarii',p1:'Ritmul 2014-2024',p2:'Ritmul Bulgariei',p3:'Ritmul 2021-2025',
+  p1d:'Creșterea reală medie a PIB, 3,3 % față de 1,8 % (tabelul 1 din raport).',p2d:'Cât a avansat Bulgaria între 2014 și 2025: de la 48 % la 68 % din media UE.',p3d:'Saltul recent, de la 31 % la 43 %, datorat parțial revizuirii recensământului din 2023: greu de susținut.',
+  r75:'75 % din media UE',r75d:'Pragul politicii de coeziune pentru regiunile mai puțin dezvoltate',r100:'100 % · media UE',in:'peste {n} ani',never:'Niciodată',neverd:'La aceste ritmuri, decalajul nu se reduce',already:'Deja atins',
+  age:'Cineva care are azi 25 de ani ar avea {n} când Albania ajunge la 75 %.',hist:'Eurostat 2014-2025',proj:'Simulare',bg:'Bulgaria azi',goal:'Obiectivul de a încheia negocierile',
+  note:'Sursa: Eurostat (tec00114), PIB pe locuitor în standarde ale puterii de cumpărare, UE-27 = 100, 2014-2025. Simulare: în fiecare an, indicele Albaniei avansează cu diferența dintre cele două ritmuri, ca în secțiunea 2.1.2 a raportului. Nu este o prognoză.',aria:'Grafic: PIB pe locuitor în SPC al Albaniei, real și simulat'},
+ it:{h:'Quando raggiungerebbe l’UE l’Albania?',lede:'Gioca con la crescita annua del reddito pro capite dell’Albania e dell’UE e guarda in che anno l’Albania arriverebbe al 75 % e al 100 % della media europea. È una simulazione, non una previsione.',
+  a:'Crescita annua dell’Albania',e:'Crescita annua dell’UE',pre:'Scenari',p1:'Ritmo 2014-2024',p2:'Ritmo della Bulgaria',p3:'Ritmo 2021-2025',
+  p1d:'Crescita reale media del PIL, 3,3 % contro 1,8 % (tabella 1 del rapporto).',p2d:'Quanto è avanzata la Bulgaria tra il 2014 e il 2025: dal 48 % al 68 % della media UE.',p3d:'Il salto recente, dal 31 % al 43 %, in parte dovuto alla revisione del censimento del 2023: difficile da mantenere.',
+  r75:'75 % della media UE',r75d:'Soglia della politica di coesione per le regioni meno sviluppate',r100:'100 % · la media UE',in:'tra {n} anni',never:'Mai',neverd:'A questi ritmi il divario non si riduce',already:'Già raggiunto',
+  age:'Chi oggi ha 25 anni ne avrebbe {n} quando l’Albania arriva al 75 %.',hist:'Eurostat 2014-2025',proj:'Simulazione',bg:'Bulgaria oggi',goal:'Obiettivo di chiudere i negoziati',
+  note:'Fonte: Eurostat (tec00114), PIL pro capite in standard di potere d’acquisto, UE-27 = 100, 2014-2025. Simulazione: ogni anno l’indice dell’Albania avanza della differenza tra i due ritmi, come nella sezione 2.1.2 del rapporto. Non è una previsione.',aria:'Grafico: PIL pro capite in SPA dell’Albania, reale e simulato'}
+};
+let cvA = 3.3, cvE = 1.8, cvShown = null, cvAnim = 0;
+const cvYears = (a, e, T) => { const d = (a - e)/100; if (CVV0 >= T) return 0; if (d <= 0) return Infinity; return Math.log(T/CVV0)/Math.log(1 + d); };
+function renderConv(){
+  const T = CVT[L] || CVT.es, el = $('conv'); if (!el) return;
+  $('cvH').textContent = T.h; $('cvLede').textContent = T.lede; $('cvNote').textContent = T.note;
+  $('cvsvg').setAttribute('aria-label', T.aria);
+  $('cvctl').innerHTML = `
+   <div class="cvs"><label for="cvA">${T.a}</label><output id="cvAo"></output><input type="range" id="cvA" min="0" max="12" step="0.1" value="${cvA}"></div>
+   <div class="cvs"><label for="cvE">${T.e}</label><output id="cvEo"></output><input type="range" id="cvE" min="0" max="4" step="0.1" value="${cvE}"></div>
+   <div class="cvpre"><span>${T.pre}</span>${CVP.map(p => `<button type="button" data-p="${p.k}" title="${T[p.k+'d']}">${T[p.k]}</button>`).join('')}</div>
+   <p class="cvpd" id="cvpd"></p>
+   <div class="cvres"><div class="cvr r75"><b id="cvY75"></b><span id="cvN75"></span><small>${T.r75}</small><em>${T.r75d}</em></div>
+   <div class="cvr r100"><b id="cvY100"></b><span id="cvN100"></span><small>${T.r100}</small></div></div>
+   <p class="cvage" id="cvAge"></p>`;
+  const sa = $('cvA'), se = $('cvE');
+  sa.addEventListener('input', () => { cvA = +sa.value; cvUpd(true); });
+  se.addEventListener('input', () => { cvE = +se.value; cvUpd(true); });
+  $('cvctl').querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => { const p = CVP.find(x => x.k === b.dataset.p); cvA = p.a; cvE = p.e; sa.value = cvA; se.value = cvE; cvUpd(false); }));
+  cvShown = null; cvUpd(false);
+}
+function cvUpd(fast){
+  const T = CVT[L] || CVT.es, nf = (v, d=1) => v.toLocaleString(LOC[L] || 'es-ES', {minimumFractionDigits:d, maximumFractionDigits:d});
+  $('cvAo').textContent = nf(cvA) + ' %'; $('cvEo').textContent = nf(cvE) + ' %';
+  const on = CVP.find(p => Math.abs(p.a - cvA) < .05 && Math.abs(p.e - cvE) < .05);
+  $('cvctl').querySelectorAll('[data-p]').forEach(b => b.classList.toggle('on', !!on && b.dataset.p === on.k));
+  $('cvpd').textContent = on ? T[on.k + 'd'] : '';
+  const put = (n, yEl, nEl) => { if (n === 0) { $(yEl).textContent = T.already; $(nEl).textContent = ''; return; }
+    if (!isFinite(n) || n > 400) { $(yEl).textContent = T.never; $(nEl).textContent = T.neverd; return; }
+    const yrs = Math.round(n); $(yEl).textContent = CVY0 + yrs; $(nEl).textContent = T.in.replace('{n}', yrs); };
+  const n75 = cvYears(cvA, cvE, 75), n100 = cvYears(cvA, cvE, 100);
+  put(n75, 'cvY75', 'cvN75'); put(n100, 'cvY100', 'cvN100');
+  $('cvAge').textContent = isFinite(n75) && n75 > 0 && n75 < 120 ? T.age.replace('{n}', 25 + Math.round(n75)) : '';
+  /* animate the chart from what is shown to the new scenario */
+  const to = {d: (cvA - cvE)/100, xmax: cvXmax(n100, n75)}, from = cvShown || to;
+  const t0 = performance.now(), D = fast || reduce ? 0 : 650; cancelAnimationFrame(cvAnim);
+  const step = now => { const k = D ? Math.min(1, (now - t0)/D) : 1, e = 1 - Math.pow(1 - k, 3);
+    cvShown = {d: from.d + (to.d - from.d)*e, xmax: from.xmax + (to.xmax - from.xmax)*e}; cvDraw(cvShown, T);
+    if (k < 1) cvAnim = requestAnimationFrame(step); };
+  cvAnim = requestAnimationFrame(step);
+}
+function cvXmax(n100, n75){ const n = isFinite(n100) ? n100 : isFinite(n75) ? n75 : 75; return Math.max(2050, Math.min(2125, Math.ceil((CVY0 + n + 6)/5)*5)); }
+function cvDraw(s, T){
+  const svg = $('cvsvg'); if (!svg) return;
+  const nar = (svg.clientWidth || 760) < 560, W = nar ? 430 : 760, H = nar ? 400 : 440, m = {l:nar ? 34 : 46, r:nar ? 12 : 22, t:24, b:36}, x0 = 2014, x1 = s.xmax, ymax = 110;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const X = y => m.l + (y - x0)/(x1 - x0)*(W - m.l - m.r), Y = v => H - m.b - Math.min(v, ymax)/ymax*(H - m.t - m.b);
+  const nf = v => v.toLocaleString(LOC[L] || 'es-ES');
+  let g = '';
+  for (let v = 0; v <= 100; v += 25) g += `<line class="gr" x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+  const stepY = (x1 - x0)/(nar ? 5 : 9) > 10 ? 20 : 10;
+  for (let y = Math.ceil(x0/stepY)*stepY; y <= x1; y += stepY) g += `<text class="ax" x="${X(y)}" y="${H-m.b+20}" text-anchor="${y + stepY > x1 ? 'end' : 'middle'}">${y}</text>`;
+  /* thresholds */
+  g += `<line class="th t75" x1="${m.l}" x2="${W-m.r}" y1="${Y(75)}" y2="${Y(75)}"/><text class="tl" x="${m.l+8}" y="${Y(75)-7}">75 %</text>`;
+  g += `<line class="th t100" x1="${m.l}" x2="${W-m.r}" y1="${Y(100)}" y2="${Y(100)}"/><text class="tl gold" x="${m.l+8}" y="${Y(100)-7}">100 · ${T.r100.split(' · ')[1] || 'UE'}</text>`;
+  /* 2027: accession target */
+  g += `<line class="goal" x1="${X(2027)}" x2="${X(2027)}" y1="${Y(100)}" y2="${H-m.b}"/><text class="gl2" x="${X(2027)+6}" y="${H-m.b-8}">2027 · ${T.goal}</text>`;
+  /* projection */
+  const pts = []; for (let y = CVY0; y <= x1 + .001; y += .5) { const v = CVV0*Math.pow(1 + s.d, y - CVY0); pts.push([X(y), Y(v)]); if (v > ymax) break; }
+  const pd = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
+  g += `<path class="pa" d="${pd}L${pts[pts.length-1][0].toFixed(1)} ${H-m.b}L${X(CVY0)} ${H-m.b}Z"/><path class="pj" d="${pd}"/>`;
+  /* history */
+  const hp = Object.entries(CVH).map(([y, v], i) => (i ? 'L' : 'M') + X(+y).toFixed(1) + ' ' + Y(v).toFixed(1)).join('');
+  g += `<path class="hi" d="${hp}"/>` + Object.entries(CVH).map(([y, v]) => `<circle class="hd" cx="${X(+y)}" cy="${Y(v)}" r="3.2"/>`).join('');
+  g += `<circle class="now" cx="${X(CVY0)}" cy="${Y(CVV0)}" r="6"/><text class="nl" x="${X(CVY0)-8}" y="${Y(CVV0)-12}" text-anchor="end">2025 · ${CVV0}</text>`;
+  /* Bulgaria today */
+  g += `<circle class="bg" cx="${X(CVY0)}" cy="${Y(CVBG)}" r="4.5"/><text class="bl" x="${X(CVY0)+9}" y="${Y(CVBG)+4}">${T.bg} · ${CVBG}</text>`;
+  /* crossings */
+  [[75, 'c75'], [100, 'c100']].forEach(([v, c]) => { if (s.d <= 0) return; const n = Math.log(v/CVV0)/Math.log(1 + s.d), y = CVY0 + n; if (y > x1) return;
+    g += `<line class="cx ${c}" x1="${X(y)}" x2="${X(y)}" y1="${Y(v)}" y2="${H-m.b}"/><circle class="cp ${c}" cx="${X(y)}" cy="${Y(v)}" r="7"/><text class="cl ${c}" x="${X(y)}" y="${Y(v)-14}" text-anchor="middle">${CVY0 + Math.round(n)}</text>`; });
+  g += `<text class="lg" x="${m.l}" y="14"><tspan class="lh">━</tspan> ${T.hist}   <tspan class="lp">┅</tspan> ${T.proj}</text>`;
+  svg.innerHTML = g;
+}
+
+addEventListener('resize', () => { if (cvShown) cvDraw(cvShown, CVT[L] || CVT.es); });
+/* ---------- glossary: first appearance of each key term is underlined; hover, focus or tap shows a short definition ---------- */
+const GLS = {
+ acq:{re:{es:/\bacervo( comunitario)?\b/i,en:/\bacquis( communautaire)?\b/i,fr:/\bacquis( communautaire)?\b/i,ro:/\bacquis(-ul(ui)?)?\b/i,it:/\bacquis\b/i},
+  t:{es:'Acervo comunitario',en:'Acquis',fr:'Acquis',ro:'Acquis-ul',it:'Acquis'},
+  d:{es:'Conjunto de normas, políticas y sentencias de la UE que un país candidato debe adoptar y aplicar antes de entrar. Se negocia dividido en 35 capítulos.',
+     en:'The body of EU law, policies and case law that a candidate country must adopt and apply before joining. It is negotiated in 35 chapters.',
+     fr:'L’ensemble des règles, politiques et arrêts de l’UE qu’un pays candidat doit adopter et appliquer avant d’adhérer. Il est négocié en 35 chapitres.',
+     ro:'Ansamblul de norme, politici și hotărâri ale UE pe care o țară candidată trebuie să le adopte și să le aplice înainte de aderare. Se negociază în 35 de capitole.',
+     it:'L’insieme di norme, politiche e sentenze dell’UE che un paese candidato deve adottare e applicare prima di entrare. Si negozia in 35 capitoli.'}},
+ cop:{re:{es:/criterios de Copenhague/i,en:/Copenhagen criteria/i,fr:/critères de Copenhague/i,ro:/criteriile de la Copenhaga/i,it:/criteri di Copenaghen/i},
+  t:{es:'Criterios de Copenhague',en:'Copenhagen criteria',fr:'Critères de Copenhague',ro:'Criteriile de la Copenhaga',it:'Criteri di Copenaghen'},
+  d:{es:'Condiciones fijadas en 1993 para entrar en la UE: instituciones estables que garanticen la democracia y el Estado de derecho, una economía de mercado capaz de competir en la Unión y la capacidad de asumir las obligaciones de miembro.',
+     en:'Conditions set in 1993 for joining the EU: stable institutions guaranteeing democracy and the rule of law, a market economy able to compete in the Union, and the ability to take on the obligations of membership.',
+     fr:'Conditions fixées en 1993 pour entrer dans l’UE : des institutions stables garantissant la démocratie et l’État de droit, une économie de marché capable d’affronter la concurrence dans l’Union et la capacité d’assumer les obligations d’un membre.',
+     ro:'Condițiile stabilite în 1993 pentru aderarea la UE: instituții stabile care garantează democrația și statul de drept, o economie de piață capabilă să facă față concurenței în Uniune și capacitatea de a-și asuma obligațiile de membru.',
+     it:'Condizioni fissate nel 1993 per entrare nell’UE: istituzioni stabili che garantiscano la democrazia e lo Stato di diritto, un’economia di mercato capace di competere nell’Unione e la capacità di assumere gli obblighi di membro.'}},
+ clu:{re:{es:/\bclusters?\b|grupos? de capítulos/i,en:/\bclusters?\b/i,fr:/groupes? de chapitres|\bclusters?\b/i,ro:/\bclustere(le|lor)?\b|\bcluster(ul|ului)?\b/i,it:/\bcluster\b/i},
+  t:{es:'Clusters (grupos de capítulos)',en:'Clusters',fr:'Groupes de chapitres',ro:'Clustere',it:'Cluster'},
+  d:{es:'Desde 2020, los capítulos de negociación se agrupan en seis bloques temáticos: fundamentos, mercado interior, competitividad, agenda verde, recursos y agricultura, y relaciones exteriores. Cada bloque se abre de una vez.',
+     en:'Since 2020 the negotiating chapters are grouped into six thematic blocks: fundamentals, internal market, competitiveness, green agenda, resources and agriculture, and external relations. Each block is opened as a whole.',
+     fr:'Depuis 2020, les chapitres de négociation sont regroupés en six blocs thématiques : fondamentaux, marché intérieur, compétitivité, programme vert, ressources et agriculture, et relations extérieures. Chaque bloc s’ouvre d’un coup.',
+     ro:'Din 2020, capitolele de negociere sunt grupate în șase blocuri tematice: elemente fundamentale, piața internă, competitivitate, agenda verde, resurse și agricultură, relații externe. Fiecare bloc se deschide în întregime.',
+     it:'Dal 2020 i capitoli negoziali sono raggruppati in sei blocchi tematici: fondamentali, mercato interno, competitività, agenda verde, risorse e agricoltura, relazioni esterne. Ogni blocco si apre in una volta.'}},
+ saa:{re:{es:/Acuerdo de Estabilización y Asociación/i,en:/Stabilisation and Association Agreement/i,fr:/accord de stabilisation et d['’]association/i,ro:/Acordul de stabilizare și de asociere/i,it:/Accordo di stabilizzazione e associazione/i},
+  t:{es:'Acuerdo de Estabilización y Asociación',en:'Stabilisation and Association Agreement',fr:'Accord de stabilisation et d’association',ro:'Acordul de stabilizare și de asociere',it:'Accordo di stabilizzazione e associazione'},
+  d:{es:'Tratado entre la UE y un país de los Balcanes Occidentales que crea una zona de libre comercio y compromete al país a acercar su legislación a la europea. El de Albania está en vigor desde abril de 2009.',
+     en:'Treaty between the EU and a Western Balkan country that creates a free trade area and commits the country to align its laws with EU law. Albania’s has been in force since April 2009.',
+     fr:'Traité entre l’UE et un pays des Balkans occidentaux qui crée une zone de libre-échange et engage le pays à rapprocher sa législation de celle de l’UE. Celui de l’Albanie est en vigueur depuis avril 2009.',
+     ro:'Tratat între UE și o țară din Balcanii de Vest care creează o zonă de liber schimb și obligă țara să-și apropie legislația de cea a UE. Cel al Albaniei este în vigoare din aprilie 2009.',
+     it:'Trattato tra l’UE e un paese dei Balcani occidentali che crea una zona di libero scambio e impegna il paese ad avvicinare la propria legislazione a quella dell’UE. Quello dell’Albania è in vigore da aprile 2009.'}},
+ sap:{re:{es:/Proceso de Estabilización y Asociación/i,en:/Stabilisation and Association Process/i,fr:/processus de stabilisation et d['’]association/i,ro:/Procesul de stabilizare și (de )?asociere/i,it:/Processo di stabilizzazione e associazione/i},
+  t:{es:'Proceso de Estabilización y Asociación',en:'Stabilisation and Association Process',fr:'Processus de stabilisation et d’association',ro:'Procesul de stabilizare și de asociere',it:'Processo di stabilizzazione e associazione'},
+  d:{es:'Marco de la UE para los Balcanes Occidentales desde 1999: acuerdos bilaterales, preferencias comerciales y ayuda financiera, con la perspectiva de entrar en la Unión.',
+     en:'The EU’s framework for the Western Balkans since 1999: bilateral agreements, trade preferences and financial aid, with the prospect of joining the Union.',
+     fr:'Le cadre de l’UE pour les Balkans occidentaux depuis 1999 : accords bilatéraux, préférences commerciales et aide financière, avec la perspective d’adhérer à l’Union.',
+     ro:'Cadrul UE pentru Balcanii de Vest din 1999: acorduri bilaterale, preferințe comerciale și ajutor financiar, cu perspectiva aderării la Uniune.',
+     it:'Il quadro dell’UE per i Balcani occidentali dal 1999: accordi bilaterali, preferenze commerciali e aiuti finanziari, con la prospettiva di entrare nell’Unione.'}},
+ ppa:{re:{es:/paridad de poder adquisitivo|\bPPA\b/,en:/purchasing power standards?|\bPPS\b/,fr:/(standards? |parité )de pouvoir d['’]achat|\bSPA\b/,ro:/(standarde(le)? ale )?puterii de cumpărare|\bSPC\b/,it:/(standard|parità) di potere d['’]acquisto|\bSPA\b/},
+  t:{es:'PPA (paridad de poder adquisitivo)',en:'PPS (purchasing power standards)',fr:'SPA (standards de pouvoir d’achat)',ro:'SPC (standarde ale puterii de cumpărare)',it:'SPA (standard di potere d’acquisto)'},
+  d:{es:'Unidad que corrige las diferencias de precios entre países. Con un euro se compran más cosas en Albania que en Alemania, así que comparar en PPA refleja mejor el nivel de vida real que hacerlo en euros.',
+     en:'A unit that corrects for price differences between countries. A euro buys more in Albania than in Germany, so comparing in PPS reflects real living standards better than comparing in euros.',
+     fr:'Unité qui corrige les écarts de prix entre pays. Un euro achète davantage en Albanie qu’en Allemagne : comparer en SPA reflète donc mieux le niveau de vie réel qu’en euros.',
+     ro:'Unitate care corectează diferențele de preț dintre țări. Cu un euro cumperi mai mult în Albania decât în Germania, așa că o comparație în SPC reflectă mai bine nivelul de trai real decât una în euro.',
+     it:'Unità che corregge le differenze di prezzo tra paesi. Con un euro si compra di più in Albania che in Germania, quindi confrontare in SPA riflette meglio il tenore di vita reale che farlo in euro.'}},
+ clo:{re:{es:/(cierran|cerrad[oa]s?|cerró|cerraron|cierre|cerrar)( de forma)? provisional(mente)?|provisionalmente cerrad[oa]s?/i,en:/provisionally closed|closed provisionally/i,fr:/provisoirement (clos|clôturés?|fermés?)|(clos|clôturés?) provisoirement/i,ro:/(închise|închis|închiderea) provizoriu|provizoriu (închise|închis)/i,it:/(chiusi|chiuso|chiusura) provvisori(amente|a)|provvisoriamente (chiusi|chiuso)/i},
+  t:{es:'Cierre provisional de un capítulo',en:'Provisional closure of a chapter',fr:'Clôture provisoire d’un chapitre',ro:'Închiderea provizorie a unui capitol',it:'Chiusura provvisoria di un capitolo'},
+  d:{es:'Un capítulo se cierra cuando la UE considera que el país ya cumple sus requisitos. Es provisional porque puede reabrirse hasta que se firme el tratado de adhesión.',
+     en:'A chapter is closed when the EU considers that the country meets its requirements. It is provisional because it can be reopened until the accession treaty is signed.',
+     fr:'Un chapitre est clos quand l’UE estime que le pays en remplit les exigences. C’est provisoire, car il peut être rouvert jusqu’à la signature du traité d’adhésion.',
+     ro:'Un capitol se închide când UE consideră că țara îi îndeplinește cerințele. Închiderea e provizorie, pentru că poate fi redeschis până la semnarea tratatului de aderare.',
+     it:'Un capitolo si chiude quando l’UE ritiene che il paese ne soddisfi i requisiti. È provvisorio perché può essere riaperto fino alla firma del trattato di adesione.'}},
+ igc:{re:{es:/conferencias? (intergubernamental(es)?|de adhesión)/i,en:/(intergovernmental|accession) conferences?/i,fr:/conférences? (intergouvernementales?|d['’]adhésion)/i,ro:/conferin[țt](a|ă|e|ei|ele)? (interguvernamental[ăe]|de aderare)/i,it:/conferenz[ae] (intergovernativ[ae]|di adesione)/i},
+  t:{es:'Conferencia intergubernamental',en:'Intergovernmental conference',fr:'Conférence intergouvernementale',ro:'Conferința interguvernamentală',it:'Conferenza intergovernativa'},
+  d:{es:'Reunión entre los Estados miembros de la UE y el país candidato en la que se abren y se cierran formalmente los capítulos de negociación. También se llama conferencia de adhesión.',
+     en:'Meeting between the EU member states and the candidate country at which negotiating chapters are formally opened and closed. Also called an accession conference.',
+     fr:'Réunion entre les États membres de l’UE et le pays candidat lors de laquelle les chapitres de négociation sont formellement ouverts et clos. On parle aussi de conférence d’adhésion.',
+     ro:'Reuniunea dintre statele membre ale UE și țara candidată în care se deschid și se închid oficial capitolele de negociere. Se mai numește conferință de aderare.',
+     it:'Riunione tra gli Stati membri dell’UE e il paese candidato in cui si aprono e si chiudono formalmente i capitoli negoziali. Si chiama anche conferenza di adesione.'}},
+ gro:{re:{es:/Plan de Crecimiento/i,en:/Growth Plan/i,fr:/plan de croissance/i,ro:/Planul(ui)? de creștere/i,it:/Piano di crescita/i},
+  t:{es:'Plan de Crecimiento para los Balcanes Occidentales',en:'Growth Plan for the Western Balkans',fr:'Plan de croissance pour les Balkans occidentaux',ro:'Planul de creștere pentru Balcanii de Vest',it:'Piano di crescita per i Balcani occidentali'},
+  d:{es:'Iniciativa de la UE de 2023 que adelanta parte de las ventajas de ser miembro, como el acceso al mercado único, y ofrece 6.000 millones de euros para 2024-2027 a cambio de reformas.',
+     en:'EU initiative from 2023 that brings forward some benefits of membership, such as access to the single market, and offers €6 billion for 2024-2027 in exchange for reforms.',
+     fr:'Initiative de l’UE de 2023 qui anticipe une partie des avantages de l’adhésion, comme l’accès au marché unique, et offre 6 milliards d’euros pour 2024-2027 en échange de réformes.',
+     ro:'Inițiativă a UE din 2023 care aduce mai devreme o parte din avantajele aderării, precum accesul la piața unică, și oferă 6 miliarde de euro pentru 2024-2027 în schimbul reformelor.',
+     it:'Iniziativa dell’UE del 2023 che anticipa parte dei vantaggi dell’adesione, come l’accesso al mercato unico, e offre 6 miliardi di euro per il 2024-2027 in cambio di riforme.'}},
+ can:{re:{es:/(estatus|estatuto) de (país )?candidato/i,en:/candidate status/i,fr:/statut de (pays )?candidat/i,ro:/statutul de (țară )?candidat/i,it:/status di (paese )?candidato/i},
+  t:{es:'Estatus de país candidato',en:'Candidate status',fr:'Statut de pays candidat',ro:'Statutul de țară candidată',it:'Status di paese candidato'},
+  d:{es:'Reconocimiento formal, por unanimidad del Consejo Europeo, de que un país puede aspirar a entrar en la UE. Albania lo obtuvo en junio de 2014.',
+     en:'Formal recognition, by unanimous decision of the European Council, that a country may seek to join the EU. Albania obtained it in June 2014.',
+     fr:'Reconnaissance formelle, à l’unanimité du Conseil européen, qu’un pays peut prétendre à entrer dans l’UE. L’Albanie l’a obtenu en juin 2014.',
+     ro:'Recunoașterea oficială, cu unanimitatea Consiliului European, că o țară poate aspira să intre în UE. Albania l-a obținut în iunie 2014.',
+     it:'Riconoscimento formale, all’unanimità del Consiglio europeo, che un paese può aspirare a entrare nell’UE. L’Albania lo ha ottenuto nel giugno 2014.'}},
+ aro:{re:{es:/\bAROPE\b/,en:/\bAROPE\b/,fr:/\bAROPE\b/,ro:/\bAROPE\b/,it:/\bAROPE\b/},
+  t:{es:'AROPE',en:'AROPE',fr:'AROPE',ro:'AROPE',it:'AROPE'},
+  d:{es:'Indicador de la UE de personas en riesgo de pobreza o exclusión social. Suma tres situaciones: renta baja, privación material y social grave, y hogares con muy poco trabajo.',
+     en:'EU indicator of people at risk of poverty or social exclusion. It combines three situations: low income, severe material and social deprivation, and households with very low work intensity.',
+     fr:'Indicateur de l’UE des personnes menacées de pauvreté ou d’exclusion sociale. Il combine trois situations : faible revenu, privation matérielle et sociale sévère, et ménages à très faible intensité de travail.',
+     ro:'Indicatorul UE pentru persoanele expuse riscului de sărăcie sau excluziune socială. Combină trei situații: venit scăzut, deprivare materială și socială severă și gospodării cu intensitate foarte scăzută a muncii.',
+     it:'Indicatore dell’UE delle persone a rischio di povertà o esclusione sociale. Combina tre situazioni: reddito basso, grave deprivazione materiale e sociale e famiglie con intensità di lavoro molto bassa.'}},
+ hdi:{re:{es:/Índice de Desarrollo Humano/i,en:/Human Development Index/i,fr:/indice de développement humain/i,ro:/Indicele dezvoltării umane/i,it:/Indice di sviluppo umano/i},
+  t:{es:'Índice de Desarrollo Humano (IDH)',en:'Human Development Index (HDI)',fr:'Indice de développement humain (IDH)',ro:'Indicele dezvoltării umane (IDU)',it:'Indice di sviluppo umano (ISU)'},
+  d:{es:'Indicador de Naciones Unidas que combina esperanza de vida, años de educación y renta por habitante. Va de 0 a 1.',
+     en:'United Nations indicator that combines life expectancy, years of schooling and income per head. It ranges from 0 to 1.',
+     fr:'Indicateur des Nations unies qui combine espérance de vie, années de scolarité et revenu par habitant. Il va de 0 à 1.',
+     ro:'Indicator al Națiunilor Unite care combină speranța de viață, anii de școlarizare și venitul pe locuitor. Merge de la 0 la 1.',
+     it:'Indicatore delle Nazioni Unite che combina aspettativa di vita, anni di istruzione e reddito pro capite. Va da 0 a 1.'}}
+};
+const GL_SKIP = 'h1,h2,h3,h4,button,a,label,svg,script,style,input,select,textarea,output,nav,.gl,.lbl3,.cityui,.cityhint,#tip3,.dots,[aria-hidden="true"]';
+let glTip = null, glOpen = null;
+function applyGloss(){
+  document.querySelectorAll('.gl').forEach(s => s.replaceWith(document.createTextNode(s.textContent)));
+  document.querySelectorAll('main, body > section, .hero').forEach(r => r.normalize());
+  const lang = L, seen = new Set(), roots = [...document.querySelectorAll('.hero .lede, section[id]')];
+  for (const root of roots) {
+    if (root.closest('[hidden]')) continue;
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: n => !n.nodeValue.trim() || (n.parentElement && n.parentElement.closest(GL_SKIP)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
+    const nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
+    for (let node of nodes) {
+      for (const [k, g] of Object.entries(GLS)) {
+        if (seen.has(k)) continue; const re = g.re[lang]; if (!re) continue;
+        const m = node.nodeValue.match(re); if (!m) continue;
+        const after = node.splitText(m.index), rest = after.splitText(m[0].length);
+        const sp = document.createElement('span'); sp.className = 'gl'; sp.dataset.g = k; sp.tabIndex = 0; sp.setAttribute('role', 'button');
+        sp.setAttribute('aria-label', g.t[lang] + ': ' + g.d[lang]); sp.textContent = after.nodeValue; after.replaceWith(sp); seen.add(k);
+        node = rest;
+      }
+    }
+  }
+}
+function glShow(sp){
+  if (!glTip) { glTip = document.createElement('div'); glTip.className = 'gltip'; glTip.setAttribute('role', 'tooltip'); document.body.appendChild(glTip); }
+  const g = GLS[sp.dataset.g]; if (!g) return;
+  glTip.innerHTML = `<b></b><span></span>`; glTip.querySelector('b').textContent = g.t[L]; glTip.querySelector('span').textContent = g.d[L];
+  glTip.classList.add('on'); glOpen = sp;
+  const r = sp.getBoundingClientRect(), tw = Math.min(340, innerWidth - 24); glTip.style.width = tw + 'px';
+  const th = glTip.offsetHeight, left = Math.max(12, Math.min(innerWidth - tw - 12, r.left + r.width/2 - tw/2));
+  const above = r.top - th - 10 > 8, top = above ? r.top - th - 10 : r.bottom + 10;
+  glTip.style.left = left + 'px'; glTip.style.top = top + 'px'; glTip.classList.toggle('below', !above);
+}
+function glHide(){ if (glTip) glTip.classList.remove('on'); glOpen = null; }
+document.addEventListener('mouseover', e => { const sp = e.target.closest && e.target.closest('.gl'); if (sp && matchMedia('(hover:hover)').matches) glShow(sp); });
+document.addEventListener('mouseout', e => { const sp = e.target.closest && e.target.closest('.gl'); if (sp && matchMedia('(hover:hover)').matches) glHide(); });
+document.addEventListener('focusin', e => { if (e.target.classList && e.target.classList.contains('gl')) glShow(e.target); });
+document.addEventListener('focusout', e => { if (e.target.classList && e.target.classList.contains('gl')) glHide(); });
+document.addEventListener('click', e => { const sp = e.target.closest && e.target.closest('.gl'); if (sp) { if (glOpen === sp) glHide(); else glShow(sp); } else if (glOpen) glHide(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') glHide(); if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('gl')) { e.preventDefault(); glOpen === e.target ? glHide() : glShow(e.target); } });
+addEventListener('scroll', () => { if (glOpen) glHide(); }, {passive: true});
+window.applyGloss = applyGloss;
+
+/* ---------- Christmas snowfall over the closing band (season only) ---------- */
+(function(){ if (!window.XMAS) return; const band = document.getElementById('mas'); if (!band) return;
+  const c = document.createElement('canvas'); c.className = 'snowc'; c.setAttribute('aria-hidden', 'true'); band.prepend(c);
+  const x = c.getContext('2d'); let W = 0, H = 0, fl = [], vis = false, raf = 0, last = 0;
+  const size = () => { const r = band.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; c.width = W*d; c.height = H*d; x.setTransform(d,0,0,d,0,0);
+    const n = Math.round(Math.min(160, W*H/9000)); fl = Array.from({length: n}, () => ({x: Math.random()*W, y: Math.random()*H, r: .8 + Math.random()*2.2, v: 14 + Math.random()*28, s: Math.random()*6.28, w: .4 + Math.random()*.8})); };
+  const draw = t => { const dt = Math.min(.05, (t - (last || t))/1000); last = t; x.clearRect(0, 0, W, H);
+    for (const f of fl) { f.y += f.v*dt; f.x += Math.sin(t/1000*f.w + f.s)*10*dt; if (f.y > H + 4) { f.y = -4; f.x = Math.random()*W; }
+      x.globalAlpha = .35 + f.r/5; x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.283); x.fillStyle = '#fff'; x.fill(); }
+    if (vis) raf = requestAnimationFrame(draw); };
+  size(); addEventListener('resize', size);
+  if (reduce) { draw(0); return; }
+  new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; cancelAnimationFrame(raf); if (vis) { last = 0; raf = requestAnimationFrame(draw); } })).observe(band);
+})();
+/* ---------- share a precise view: sections, 3D steps and the Tirana model (hour and year) ---------- */
+const SHT = {es:{sec:'Copiar el enlace a esta sección',step:'Copiar el enlace a este paso',view:'Compartir esta vista',ok:'Enlace copiado',okv:'Enlace copiado: se abrirá en esta misma vista'},
+ en:{sec:'Copy the link to this section',step:'Copy the link to this step',view:'Share this view',ok:'Link copied',okv:'Link copied: it will open in this same view'},
+ fr:{sec:'Copier le lien vers cette section',step:'Copier le lien vers cette étape',view:'Partager cette vue',ok:'Lien copié',okv:'Lien copié : il s’ouvrira dans cette même vue'},
+ ro:{sec:'Copiază linkul către această secțiune',step:'Copiază linkul către acest pas',view:'Distribuie această vedere',ok:'Link copiat',okv:'Link copiat: se va deschide exact în această vedere'},
+ it:{sec:'Copia il link a questa sezione',step:'Copia il link a questo passo',view:'Condividi questa vista',ok:'Link copiato',okv:'Link copiato: si aprirà in questa stessa vista'}};
+const SH_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 10a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>';
+window.SH_ICON = SH_ICON;
+const shText = () => SHT[L] || SHT.es;
+window.shText = shText;
+let toastEl = null, toastT = 0;
+function toast(msg){ if (!toastEl) { toastEl = document.createElement('div'); toastEl.className = 'toast'; toastEl.setAttribute('role', 'status'); document.body.appendChild(toastEl); }
+  toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 2600); }
+async function shareLink(hash, view){
+  const url = location.origin + location.pathname + hash, T = shText();
+  if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({title: document.title, url}); return; } catch(e) { if (e && e.name === 'AbortError') return; } }
+  let ok = false;
+  try { await navigator.clipboard.writeText(url); ok = true; } catch(e) {
+    const ta = document.createElement('textarea'); ta.value = url; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0'; document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand('copy'); } catch(_) {} ta.remove(); }
+  toast(ok ? (view ? T.okv : T.ok) : url);
+}
+window.shareLink = shareLink;
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.shr'); if (!b) return; e.preventDefault(); e.stopPropagation();
+  const city = b.dataset.sh === 'city', h = city && window.__cityHash ? window.__cityHash() : b.dataset.h; if (h) shareLink(h, city); });
+function addSecShare(){
+  const T = shText();
+  document.querySelectorAll('section[id] h2').forEach(h => { const id = h.closest('section').id; if (!id || h.closest('[hidden]')) return;
+    let b = h.querySelector('.shr'); if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'shr sec'; b.dataset.h = '#' + id; b.innerHTML = SH_ICON; h.appendChild(b); }
+    b.setAttribute('aria-label', T.sec); b.title = T.sec; });
+}
+/* opening a shared link: go there once the intro has finished */
+function goHash(){
+  const h = decodeURIComponent(location.hash || ''); if (!h || h.length < 2) return;
+  const m = h.match(/^#tresd-(\d+)(?:\?(.*))?$/);
+  if (m) {
+    const k = +m[1] - 1, q = new URLSearchParams(m[2] || ''), tries = {n: 0};
+    const toStep = () => { const st = document.querySelectorAll('#tresd .step')[k]; if (!st) { if (tries.n++ < 60) setTimeout(toStep, 200); return; } st.scrollIntoView({block: 'center'});
+      if (q.has('h') || q.has('y')) { const ap = () => { if (window.__cityReady && window.__cityReady()) window.__citySet(q.has('h') ? +q.get('h') : null, q.has('y') ? +q.get('y') : null); else if (tries.n++ < 150) setTimeout(ap, 200); }; ap(); } };
+    toStep(); return;
+  }
+  const el = document.getElementById(h.slice(1)); if (el) el.scrollIntoView({block: 'start'});
+}
+(function waitIntro(){ const go = () => setTimeout(goHash, 250);
+  if (!document.getElementById('intro')) { go(); return; }
+  const mo = new MutationObserver(() => { if (!document.getElementById('intro')) { mo.disconnect(); go(); } }); mo.observe(document.body, {childList: true, subtree: true}); })();
+addEventListener('hashchange', goHash);
 
 /* ---------- tourism arrivals board (figures from section 2.2.2 of the paper) ---------- */
 const TB = {
@@ -1977,7 +2345,7 @@ function render(){
   document.querySelectorAll('#langs button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
   const sk = $('iSkip'); if (sk) sk.textContent = t.skip;
   const im = $('iMute'); if (im) im.setAttribute('aria-label', {es:'Sonido',en:'Sound',fr:'Son',ro:'Sunet',it:'Suono'}[L] || 'Sonido');
-  renderTerr(); renderLands(); renderWX(); renderFigs(); renderCmp(); renderBoard(); tickClock(); renderAdh(); renderCop(); renderConcl(); renderMas(); renderGal(); observeGal(); renderObra(); renderRoute(); paint();
+  renderTerr(); renderLands(); renderWX(); renderFigs(); renderCmp(); renderConv(); renderBoard(); tickClock(); renderAdh(); renderCop(); renderConcl(); renderMas(); renderGal(); observeGal(); renderObra(); renderRoute(); paint(); setTimeout(() => { applyGloss(); addSecShare(); }, 60);
 }
 function setLang(l){
   L = I[l] ? l : 'es'; document.documentElement.lang = L;
@@ -2218,7 +2586,7 @@ const S=[
 ];
 let ramp=null, api=null, pending=0, curS=0, gateState='loading';
 const stepsEl=document.getElementById('steps');
-function renderSteps(){const t=tx();window.lensScan&&setTimeout(window.lensScan,0);stepsEl.innerHTML=t.sc.map((c,i)=>`<article class="step${i===curS?' on':''}" data-s="${i}"><div class="sc glass lens" data-lens="40"><div class="k"><span class="sn">${i+1}</span>${c[0].replace(/^0\d · /,'')}<span class="dots">${t.sc.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</span></div><h3>${c[1]}</h3><p>${c[2]}</p><div class="leg3">${S[i].leg()}${S[i].tick&&t.tk&&t.tk[i]?`<div class="tk3"><i></i>${t.tk[i]}</div>`:''}</div></div></article>`).join('');observeSteps();}
+function renderSteps(){const t=tx();window.lensScan&&setTimeout(window.lensScan,0);stepsEl.innerHTML=t.sc.map((c,i)=>`<article class="step${i===curS?' on':''}" data-s="${i}"><div class="sc glass lens" data-lens="40"><div class="k"><span class="sn">${i+1}</span>${c[0].replace(/^0\d · /,'')}<span class="dots">${t.sc.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</span><button type="button" class="shr st" data-h="#tresd-${i+1}" aria-label="${window.shText?window.shText().step:''}" title="${window.shText?window.shText().step:''}">${window.SH_ICON||''}</button></div><h3>${c[1]}</h3><p>${c[2]}</p><div class="leg3">${S[i].leg()}${S[i].tick&&t.tk&&t.tk[i]?`<div class="tk3"><i></i>${t.tk[i]}</div>`:''}</div></div></article>`).join('');observeSteps();window.applyGloss&&setTimeout(window.applyGloss,30);}
 let stIO=null;
 function observeSteps(){if(stIO)stIO.disconnect();const mob=matchMedia('(max-width:860px)').matches;
   stIO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setStep(+e.target.dataset.s);});},{rootMargin:mob?'-58% 0px -30% 0px':'-45% 0px -45% 0px'});
@@ -2459,7 +2827,7 @@ const lv=new THREE.Vector3();
 const CITY_STEP=8;
 /* ---------- 09 · Tirana: maqueta del centro (© OpenStreetMap contributors, ODbL; ortofoto Esri) ---------- */
 const CS=.005,CITY_Y=1.25,TIRLL=[19.8188,41.3275],TCX=px(TIRLL[0]),TCZ=pz(TIRLL[1]),TCY=Math.max(0,demLL(...TIRLL))*VEX+.03;
-const CU={uP:{value:0},uB:{value:0},uH:{value:-1},uN:{value:0},uYr:{value:2026},uWm:{value:1}};
+const CU={uP:{value:0},uB:{value:0},uH:{value:-1},uN:{value:0},uYr:{value:2026},uWm:{value:1},uSnow:{value:0}};
 /* paleta: fachadas pintadas de Tirana (ilustrativa), comercio, instituciones, culto, torres de cristal */
 const PAINT=[0xf1ead9,0xf1ead9,0xece4d2,0xe6dfd2,0xe9c27c,0xe39a74,0x9fcbb8,0xc6b3da,0xa9c6e2,0xe7aaa2,0xf0d79a,0xd9e3a6,0xf3c6a0];
 const CCOL=[0xf1ead9,0xd3dbe4,0xe4cb9b,0xecd7a3,0x35597d];
@@ -2478,8 +2846,9 @@ function cityShader(mat,kind){mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms
   const v=B?'attribute float aDel;attribute float aWin;attribute float aId;attribute float aGl;attribute float aU;attribute float aYr;uniform float uP;uniform float uYr;varying float vY;varying float vWall;varying float vWin;varying float vId;varying float vGl;varying float vU;':'attribute float aDel;uniform float uP;';
   const g='float gk=clamp((uP-aDel*.7)/.3,0.,1.);gk=1.-pow(1.-gk,3.);'+(B?'vY=position.y;vWall=1.-abs(normal.y);vWin=aWin;vId=aId;vGl=aGl;vU=aU;float yk=aYr<1.?1.:clamp(uYr-aYr+1.,0.,1.);yk=yk*yk*(3.-2.*yk);transformed.y*=max(gk*yk,.002);':'transformed*=max(gk,.002);');
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\n'+v).replace('#include <begin_vertex>','#include <begin_vertex>\n'+g);
+  if(!B)sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uSnow;').replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,vec3(.9,.93,.97),uSnow*.5);');
   if(B){const FH=(3.2*CS).toFixed(5),BW=(3.4*CS).toFixed(5),MW=(1.6*CS).toFixed(5);
-    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uB;uniform float uH;uniform float uN;uniform float uWm;varying float vY;varying float vWall;varying float vWin;varying float vId;varying float vGl;varying float vU;')
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uB;uniform float uH;uniform float uN;uniform float uWm;uniform float uSnow;varying float vY;varying float vWall;varying float vWin;varying float vId;varying float vGl;varying float vU;')
     .replace('#include <color_fragment>',`#include <color_fragment>
 {float fl=fract(vY/${FH});float bandY=smoothstep(.28,.36,fl)*(1.-smoothstep(.80,.88,fl));
  float fu=fract(vU/${BW});float bandX=smoothstep(.12,.2,fu)*(1.-smoothstep(.8,.88,fu));
@@ -2490,6 +2859,7 @@ function cityShader(mat,kind){mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms
  float mu=fract(vU/${MW});float mull=max(1.-smoothstep(.0,.08,mu),1.-smoothstep(.0,.1,fl));
  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.7,.78),vGl*vWall*mull*(.25+.55*uB));
  float ao=mix(.6,1.,smoothstep(0.,${(5*CS).toFixed(5)},vY));diffuseColor.rgb*=mix(1.,ao,vWall);
+ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.93,.95,.99),uSnow*(1.-vWall)*.9);
  if(abs(vId-uH)<.5)diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.894,.118,.125),.6);}`)
     .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
 {float FHm=${FH}*uWm,BWm=${BW}*uWm;float fl=fract(vY/FHm),fu=fract(vU/BWm),cy=floor(vY/FHm),cx=floor(vU/BWm);
@@ -2502,7 +2872,7 @@ function cityShader(mat,kind){mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms
  totalEmissiveRadiance+=uN*vWall*(wc*lit*vWin*1.6+vec3(.78,.88,1.)*tg*vGl*1.3);}`)
     .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.07,vGl*vWall);')
     .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=mix(metalnessFactor,.82,vGl*vWall);');}};
-  mat.customProgramCacheKey=()=>'city4'+kind;}
+  mat.customProgramCacheKey=()=>'city5'+kind;}
 /* ortofoto (Esri World Imagery) recortada al tablero; si falla, el tablero se queda con su color */
 function loadOrtho(D,mat,done){
   const R=111320,cl=Math.cos(TIRLL[1]*Math.PI/180),[X0,Y0,X1,Y1]=D.box,lon=x=>TIRLL[0]+x/(R*cl),lat=y=>TIRLL[1]-y/R;
@@ -2623,16 +2993,59 @@ function buildCity(D){
     const NJ=140,jp=new Float32Array(NJ*3),jd=[];for(let i=0;i<NJ;i++){const a=hsh('j'+i)*6.283,r=hsh('r'+i)*6*CS;jd.push({x:fx+Math.cos(a)*r,z:fz+Math.sin(a)*r,ph:hsh('p'+i),hm:(4+hsh('h'+i)*5)*CS,dx:Math.cos(a)*1.5*CS,dz:Math.sin(a)*1.5*CS});}
     const jg=new THREE.BufferGeometry();jg.setAttribute('position',new THREE.BufferAttribute(jp,3));
     const jets=new THREE.Points(jg,new THREE.PointsMaterial({map:glowT,size:.022,transparent:true,opacity:.85,depthWrite:false,color:0xdff3ff,fog:false}));cityG.add(jets);fount={jets,jp,jd,wmM};}
+  /* Navidad: árbol en la plaza Skanderbeg, nieve y trineo (solo del 1 de diciembre al 6 de enero) */
+  let xmas=null;
+  if(window.XMAS){const xg=new THREE.Group();const[sx,sz]=[(45-bx)*CS,(-25-by)*CS];xg.position.set(sx,0,sz);
+    const gm2=new THREE.MeshStandardMaterial({color:0x1f6b3a,roughness:.7,flatShading:true});
+    [[0,9,11],[6,7.5,9],[11.5,5.8,7.5],[16.5,3.8,6]].forEach(([y,r,h])=>{const m=new THREE.Mesh(new THREE.ConeGeometry(r*CS,h*CS,12),gm2);m.position.y=(y+h/2)*CS;m.castShadow=true;xg.add(m);});
+    const trunk=new THREE.Mesh(new THREE.CylinderGeometry(1.2*CS,1.4*CS,2*CS,10),new THREE.MeshStandardMaterial({color:0x5a3b22}));trunk.position.y=CS;xg.add(trunk);
+    const star=new THREE.Mesh(new THREE.OctahedronGeometry(1.6*CS,0),new THREE.MeshBasicMaterial({color:0xffd34d}));star.position.y=23.6*CS;xg.add(star);const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,color:0xffcf5a,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));glow.scale.set(14*CS,14*CS,1);glow.position.y=23.6*CS;xg.add(glow);
+    const NL=90,lp=new Float32Array(NL*3),lc=new Float32Array(NL*3),lb=[];const LC=[[1,.82,.35],[1,.25,.2],[.95,.95,1],[.4,.75,1]];
+    for(let i=0;i<NL;i++){const t=i/NL,a=t*Math.PI*2*7,hh=(1-t)*21+1,r=Math.max(.6,(1-hh/22.5)*9.4)*CS;lp[i*3]=Math.cos(a)*r;lp[i*3+1]=hh*CS;lp[i*3+2]=Math.sin(a)*r;const c=LC[i%4];lb.push(c);lc.set(c,i*3);}
+    const lgeo=new THREE.BufferGeometry();lgeo.setAttribute('position',new THREE.BufferAttribute(lp,3));lgeo.setAttribute('color',new THREE.BufferAttribute(lc,3));
+    const tl=new THREE.Points(lgeo,new THREE.PointsMaterial({map:glowT,size:.03,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));xg.add(tl);
+    xg.scale.setScalar(.001);cityG.add(xg);
+    /* nieve */
+    const NS=2600,sp=new Float32Array(NS*3),sv=[];for(let i=0;i<NS;i++){sp[i*3]=(Math.random()-.5)*W;sp[i*3+1]=Math.random()*1.4;sp[i*3+2]=(Math.random()-.5)*DP;sv.push(.06+Math.random()*.08,Math.random()*6.28);}
+    const sgeo=new THREE.BufferGeometry();sgeo.setAttribute('position',new THREE.BufferAttribute(sp,3));
+    const snow=new THREE.Points(sgeo,new THREE.PointsMaterial({map:glowT,size:.018,color:0xffffff,transparent:true,opacity:0,depthWrite:false,fog:false}));snow.visible=false;cityG.add(snow);
+    const cover=new THREE.Mesh(new THREE.PlaneGeometry(W,DP).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:0xf4f7fb,roughness:1,transparent:true,opacity:0,depthWrite:false}));cover.position.y=.0026;cover.receiveShadow=true;cityG.add(cover);
+    /* trineo: silueta dibujada a mano que cruza el cielo de noche */
+    const sc2=document.createElement('canvas');sc2.width=512;sc2.height=128;const q2=sc2.getContext('2d');q2.fillStyle='#fff3d6';q2.strokeStyle='#fff3d6';q2.lineWidth=3;q2.lineCap='round';
+    const deer=(x0)=>{q2.beginPath();q2.ellipse(x0,70,22,9,0,0,6.28);q2.fill();q2.beginPath();q2.ellipse(x0+24,56,7,5,-.4,0,6.28);q2.fill();q2.beginPath();q2.moveTo(x0+18,62);q2.lineTo(x0+24,56);q2.stroke();
+      [[x0-14,78,x0-22,96],[x0-8,78,x0-4,98],[x0+10,78,x0+18,95],[x0+15,77,x0+26,92]].forEach(([a,b,c,d])=>{q2.beginPath();q2.moveTo(a,b);q2.lineTo(c,d);q2.stroke();});
+      q2.beginPath();q2.moveTo(x0+24,52);q2.lineTo(x0+22,38);q2.moveTo(x0+23,44);q2.lineTo(x0+16,38);q2.moveTo(x0+23,44);q2.lineTo(x0+30,36);q2.stroke();};
+    deer(330);deer(410);
+    q2.beginPath();q2.moveTo(310,70);q2.lineTo(240,66);q2.stroke();q2.beginPath();q2.moveTo(392,70);q2.lineTo(352,70);q2.stroke();
+    q2.beginPath();q2.moveTo(150,62);q2.lineTo(238,62);q2.quadraticCurveTo(246,62,244,80);q2.lineTo(236,92);q2.lineTo(158,92);q2.quadraticCurveTo(146,90,150,62);q2.fill();
+    q2.beginPath();q2.moveTo(140,100);q2.lineTo(240,100);q2.quadraticCurveTo(256,100,254,88);q2.stroke();
+    q2.beginPath();q2.arc(196,48,14,0,6.28);q2.fill();q2.beginPath();q2.moveTo(188,36);q2.lineTo(206,18);q2.lineTo(210,36);q2.fill();q2.beginPath();q2.arc(208,18,4,0,6.28);q2.fill();
+    q2.beginPath();q2.ellipse(168,52,16,14,0,0,6.28);q2.fill();
+    const sm=new THREE.SpriteMaterial({map:new THREE.CanvasTexture(sc2),transparent:true,opacity:0,depthWrite:false,fog:false,blending:THREE.AdditiveBlending});
+    const sleigh=new THREE.Sprite(sm);sleigh.scale.set(1.6,.4,1);sleigh.visible=false;cityG.add(sleigh);
+    /* guirnaldas de colores colgadas de farola a farola sobre cada calle principal */
+    const GP=[],GC=[],GC2=[],PAL=[[1,.08,.06],[1,.62,.05],[.1,.9,.25],[.15,.45,1],[1,.2,.6]];
+    for(let i=0;i+5<LP.length;i+=12){const a=[LP[i],LP[i+1],LP[i+2]],b=[LP[i+3],LP[i+4],LP[i+5]],d=Math.hypot(b[0]-a[0],b[2]-a[2]);if(d>45*CS||d<4*CS)continue;
+      const n=7;for(let j=0;j<=n;j++){const u=j/n;GP.push(a[0]+(b[0]-a[0])*u,(7.6-3.2*4*u*(1-u))*CS,a[2]+(b[2]-a[2])*u);const c=PAL[(i/12+j)%5];GC.push(...c);const c2=PAL[(i/12+j+2)%5];GC2.push(...c2);}}
+    /* y cada árbol de la ciudad, envuelto en bombillas */
+    for(let i=0;i<D.t.length/2;i++){const[x,z]=L(D.t[2*i],D.t[2*i+1]),r=hsh('t'+i),sz=(2.7+r*1.9)*CS;for(let j=0;j<3;j++){const a=r*6.28+j*2.1,hh=sz*(1.6-j*.35),rr=sz*(.75+j*.12);GP.push(x+Math.cos(a)*rr,hh,z+Math.sin(a)*rr);GC.push(...PAL[(i+j)%5]);GC2.push(...PAL[(i+j+2)%5]);}}
+    const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute(GP,3));gg.setAttribute('color',new THREE.Float32BufferAttribute(GC,3));
+    const gar=new THREE.Points(gg,new THREE.PointsMaterial({map:glowT,size:.1,vertexColors:true,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));gar.visible=false;cityG.add(gar);
+    const gg2=gg.clone();gg2.setAttribute('color',new THREE.Float32BufferAttribute(GC2,3));
+    const gar2=new THREE.Points(gg2,gar.material.clone());gar2.visible=false;cityG.add(gar2);
+    /* estela de destellos detrás del trineo */
+    const NT=60,trP=new Float32Array(NT*3),trail=new THREE.Points(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(trP,3)),new THREE.PointsMaterial({map:glowT,size:.16,color:0xffe7a8,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));trail.visible=false;trail.frustumCulled=false;cityG.add(trail);
+    xmas={gar,gar2,trail,trP,glow,xg,tl,lb,lc,star,snow,sp,sv,cover,sleigh,t0:-1};}
   /* haz de luz entre Tirana en el mapa y la maqueta */
   const beamM=new THREE.MeshBasicMaterial({color:0xffe08a,transparent:true,opacity:.5,depthWrite:false,blending:THREE.AdditiveBlending,fog:false});
   const beam=new THREE.Mesh(new THREE.CylinderGeometry(.03,.09,1,16,1,true).translate(0,.5,0),beamM);scene.add(beam);
   const pinRing=new THREE.Mesh(new THREE.TorusGeometry(.22,.022,8,48),new THREE.MeshBasicMaterial({color:0xffe08a,transparent:true,opacity:.9,fog:false}));pinRing.rotation.x=Math.PI/2;pinRing.position.set(TCX,TCY+.02,TCZ);scene.add(pinRing);
   /* etiquetas de monumentos */
   const LMK=[['sq',null],['pyr',/Piramida/],['eth',/Et'hem/],['clk',/Kulla e Sahatit/],['opera',/Pallati i Kultur/],['dt1',/Downtown One/],['alb',/Alban Tower/],['ic',/InterContinental/],['gm',/Namazgj/],['cat',/Ngjallja/],['mar',/Marriott/],['st',/Air Albania/],['pm',/Kryeministria/]];
-  const lms=[];LMK.forEach(([k,re])=>{let best=null;if(!re)best={cx:(0-bx)*CS,cz:(0-by)*CS,top:.02};else info.forEach(it=>{const n=(D.names[it.ni]||[''])[0];if(re.test(n)&&(!best||it.top>best.top))best=it;});
+  const lms=[];LMK.forEach(([k,re])=>{let best=null;if(!re)best={cx:(0-bx)*CS,cz:(0-by)*CS,top:window.XMAS?.42:.02};else info.forEach(it=>{const n=(D.names[it.ni]||[''])[0];if(re.test(n)&&(!best||it.top>best.top))best=it;});
     if(!best)return;const yrL=best.yr||0;const d=document.createElement('div');d.className='lbl3 cty3'+(k==='sq'?' sq':'');stage.appendChild(d);lms.push({k,d,yr:yrL,v:new THREE.Vector3(best.cx,best.top+.02,best.cz)});});
   const north=document.createElement('div');north.className='lbl3 cty3 nth';north.textContent='N';stage.appendChild(north);
-  return {D,bmesh,trees,craneG,lamps,pools,bm,cars,carLights,tails,CAR,fount,triB,info,beam,pinRing,lms,north,nv:new THREE.Vector3(0,.02,-DP/2-.12),W,DP,ortho:false};
+  return {xmas,D,bmesh,trees,craneG,lamps,pools,bm,cars,carLights,tails,CAR,fount,triB,info,beam,pinRing,lms,north,nv:new THREE.Vector3(0,.02,-DP/2-.12),W,DP,ortho:false};
 }
 function cityLoad(){if(cityReq)return cityReq;cityReq=fetch('data/tirana.json').then(r=>r.ok?r.json():Promise.reject()).then(D=>{city=buildCity(D);cityRelang();}).catch(()=>{cityReq=null;});return cityReq;}
 function cityRelang(){cityUiText();if(!city)return;const t=tx();city.lms.forEach(l=>l.d.textContent=t.lm[l.k]);}
@@ -2648,7 +3061,7 @@ const LB={sunC:sun.color.clone(),sunI:sun.intensity,hemI:hemi.intensity,hemS:hem
 const NI={hz:new THREE.Color(0x0b1529),top:new THREE.Color(0x02050e),mid:new THREE.Color(0x0c1a36),hemS:new THREE.Color(0x30447a),hemG:new THREE.Color(0x06070a),moon:new THREE.Color(0xa9bdff)};
 const DU={hz:new THREE.Color(0xeaa57a),top:new THREE.Color(0x2d3f7a),mid:new THREE.Color(0xe48c66),sun:new THREE.Color(0xffa458)};
 const MOON=new THREE.Vector3(-.35,.85,-.4).normalize(),DOWN=new THREE.Vector3(0,-1,0),qa=new THREE.Color(),qb=new THREE.Color(),qd=new THREE.Vector3();
-let cityHour=16.5,cityHourT=16.5,cityYr=2026,cityYrT=2026,yrPlay=0,cityHint=0,cityTouched=false,lastAppliedA=-1,lastAppliedH=-1;
+let cityHour=22,cityHourT=22,cityYr=2026,cityYrT=2026,yrPlay=0,cityHint=0,cityTouched=false,lastAppliedA=-1,lastAppliedH=-1;
 function lightAt(h){const a=(h-6.5)/13.5;const s=(a>=0&&a<=1)?Math.sin(Math.PI*a)*.85:-.3*Math.min(1,(a<0?-a:a-1)*13.5/1.2);
   const day=Math.max(0,Math.min(1,(s+.08)/.2)),gold=day*(1-Math.max(0,Math.min(1,(s-.03)/.36)));
   const ph=Math.PI*Math.max(0,Math.min(1,a)),dir=new THREE.Vector3(Math.cos(ph),Math.max(s,.05)*1.5,.55*Math.sin(ph)+.15).normalize();
@@ -2673,22 +3086,26 @@ const stars=(()=>{const N=1400,p=new Float32Array(N*3);for(let i=0;i<N;i++){cons
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));
   const m=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:1.6,sizeAttenuation:false,transparent:true,opacity:0,depthWrite:false,fog:false}));m.visible=false;scene.add(m);return m;})();
 /* ---- panel: día/noche, hora y año; aviso de cómo moverse ---- */
-const cui=document.createElement('div');cui.className='cityui';cui.innerHTML=`<div class="cu-r"><div class="cu-seg"><button type="button" data-h="13" class="cu-day"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span></span></button><button type="button" data-h="22" class="cu-night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span></span></button></div>
- <label class="cu-l"><span class="cu-t"></span><input type="range" id="cuH" min="5" max="23.5" step="0.25" value="16.5"></label><output id="cuHo">16:30</output></div>
- <div class="cu-r"><button type="button" class="cu-play" id="cuPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><label class="cu-l"><span class="cu-t"></span><input type="range" id="cuY" min="2005" max="2026" step="1" value="2026"></label><output id="cuYo">2026</output></div>
+const cui=document.createElement('div');cui.className='cityui';cui.innerHTML=`<div class="cu-r"><div class="cu-seg"><button type="button" data-h="13" class="cu-day"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span></span></button><button type="button" class="cu-snow" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 3 3-3M9 20l3-3 3 3"/></svg><span></span></button><button type="button" data-h="22" class="cu-night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span></span></button></div>
+ <label class="cu-l"><span class="cu-t"></span><input type="range" id="cuH" min="5" max="23.5" step="0.25" value="22"></label><output id="cuHo">16:30</output></div>
+ <div class="cu-r"><button type="button" class="cu-play" id="cuPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><label class="cu-l"><span class="cu-t"></span><input type="range" id="cuY" min="2005" max="2026" step="1" value="2026"></label><output id="cuYo">2026</output><button type="button" class="shr cu-sh" data-sh="city"></button></div>
  <p class="cu-n"></p>`;
 stage.appendChild(cui);
 const hint=document.createElement('div');hint.className='cityhint';hint.setAttribute('aria-live','polite');stage.appendChild(hint);
 const cuH=cui.querySelector('#cuH'),cuY=cui.querySelector('#cuY'),cuHo=cui.querySelector('#cuHo'),cuYo=cui.querySelector('#cuYo'),cuPlay=cui.querySelector('#cuPlay');
 const hhmm=h=>{const m=Math.round(h*60)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');};
 cuH.addEventListener('input',()=>{cityHourT=+cuH.value;});
-cui.querySelectorAll('[data-h]').forEach(b=>b.addEventListener('click',()=>{cityHourT=+b.dataset.h;cuH.value=cityHourT;}));
+let snowOn=false,snowK=0;{const sb=cui.querySelector('.cu-snow');if(window.XMAS){sb.hidden=false;sb.addEventListener('click',()=>{snowOn=!snowOn;sb.classList.toggle('on',snowOn);sb.setAttribute('aria-pressed',snowOn);});}}
+cui.querySelectorAll('.cu-seg [data-h]').forEach(b=>b.addEventListener('click',()=>{cityHourT=+b.dataset.h;cuH.value=cityHourT;}));
 cuY.addEventListener('input',()=>{yrPlay=0;cityYrT=+cuY.value;cuPlay.classList.remove('on');});
 cuPlay.addEventListener('click',()=>{if(yrPlay){yrPlay=0;cuPlay.classList.remove('on');return;}yrPlay=1;cuPlay.classList.add('on');if(cityYrT>=2026){cityYr=cityYrT=2005;cuY.value=2005;CU.uYr.value=2005;}});
-function cityUiText(){const t=tx(),touch=matchMedia('(pointer:coarse)').matches;cui.querySelector('.cu-day span').textContent=t.cuDay;cui.querySelector('.cu-night span').textContent=t.cuNight;
+function cityUiText(){const t=tx(),touch=matchMedia('(pointer:coarse)').matches;{const sb=cui.querySelector('.cu-snow'),lab={es:'Nieve',en:'Snow',fr:'Neige',ro:'Zăpadă',it:'Neve'}[lang()]||'Nieve';sb.querySelector('span').textContent=lab;sb.setAttribute('aria-label',lab);}{const sb=cui.querySelector('.cu-sh'),st=window.shText?window.shText().view:'';sb.innerHTML=(window.SH_ICON||'')+'<span>'+st+'</span>';sb.setAttribute('aria-label',st);}cui.querySelector('.cu-day span').textContent=t.cuDay;cui.querySelector('.cu-night span').textContent=t.cuNight;
   const ts=cui.querySelectorAll('.cu-t');ts[0].textContent=t.cuHour;ts[1].textContent=t.cuYear;cuH.setAttribute('aria-label',t.cuHour);cuY.setAttribute('aria-label',t.cuYear);cuPlay.setAttribute('aria-label',t.cuPlay);cui.querySelector('.cu-n').textContent=t.cuNote;
   hint.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true">${touch?'<path class="hh" d="M20 30V14a3 3 0 0 1 6 0v9l7 1.5a3.5 3.5 0 0 1 2.7 4l-1.4 8.5H22l-6-7.5a2.6 2.6 0 0 1 4-3.3z"/>':'<rect class="hm" x="15" y="8" width="18" height="30" rx="9"/><path class="hw" d="M24 8v9"/>'}<path class="ha" d="M6 24c0-5 3-9 7-11M42 24c0-5-3-9-7-11M10 13l3 0 0 3M38 13l-3 0 0 3"/></svg><div><b>${touch?t.hintT1:t.hintM1}</b><span>${touch?t.hintT2:t.hintM2}</span></div>`;}
 cityUiText();
+window.__cityHash=()=>'#tresd-'+(CITY_STEP+1)+'?h='+(Math.round(cityHourT*4)/4)+'&y='+Math.floor(cityYrT+1e-6);
+window.__cityReady=()=>!!city&&cur===CITY_STEP&&cityPh>2.6;
+window.__citySet=(h,y)=>{if(h!=null&&isFinite(h)){cityHourT=Math.max(5,Math.min(23.5,h));cuH.value=cityHourT;}if(y!=null&&isFinite(y)){yrPlay=0;cityYrT=Math.max(2005,Math.min(2026,y));cuY.value=cityYrT;}};
 canvas.addEventListener('pointerdown',()=>{if(cur===CITY_STEP){cityTouched=true;hint.classList.remove('show');controls.autoRotate=false;}});
 function cityFrame(t){const dt=Math.min(.1,(t-(cityLast||t))/1000);cityLast=t;
   if(!city){cityG.visible=false;cui.classList.remove('on');return 0;}
@@ -2720,6 +3137,18 @@ function cityFrame(t){const dt=Math.min(.1,(t-(cityLast||t))/1000);cityLast=t;
         const hx=dx*c.dir*2.9*CS*e,hz=dz*c.dir*2.9*CS*e,L=city.carLights.geometry.attributes.position.array,y=.9*CS*e;L[i*6]=ps.x+hx;L[i*6+1]=y;L[i*6+2]=ps.z+hz;L[i*6+3]=ps.x-hx;L[i*6+4]=y;L[i*6+5]=ps.z-hz;});
       city.cars.instanceMatrix.needsUpdate=true;city.tails.instanceMatrix.needsUpdate=true;city.carLights.geometry.attributes.position.needsUpdate=true;}
     if(city.fount){const F=city.fount,tt=t/1000;F.jd.forEach((j,i)=>{const ph=(tt*.55+j.ph)%1,y=4*j.hm*ph*(1-ph);F.jp[i*3]=j.x+j.dx*ph;F.jp[i*3+1]=y+.003;F.jp[i*3+2]=j.z+j.dz*ph;});F.jets.geometry.attributes.position.needsUpdate=true;F.jets.visible=G>.9;}
+    if(city.xmas){const X=city.xmas,tt=t/1000;
+      const ts=Math.max(.001,Math.min(1,(G-.85)/.15));X.xg.scale.setScalar(ts*2.7);X.star.rotation.y=tt*.8;X.star.scale.setScalar(1+.15*Math.sin(tt*3));
+      for(let i=0;i<X.lb.length;i++){const k=.35+.65*Math.max(0,Math.sin(tt*2.2+i*1.7));const c=X.lb[i];X.lc[i*3]=c[0]*k;X.lc[i*3+1]=c[1]*k;X.lc[i*3+2]=c[2]*k;}
+      X.tl.geometry.attributes.color.needsUpdate=true;X.tl.material.opacity=.55+.45*N;X.tl.material.size=.05+.06*N;X.glow.material.opacity=(.35+.65*N)*(.85+.15*Math.sin(tt*3));
+      snowK+=((snowOn?1:0)-snowK)*Math.min(1,dt*.7);CU.uSnow.value=snowK*Math.min(1,G);X.cover.material.opacity=.5*snowK;X.snow.visible=snowK>.01;X.snow.material.opacity=.95*snowK;
+      if(X.snow.visible){const P=X.sp;for(let i=0;i<P.length/3;i++){P[i*3+1]-=X.sv[i*2]*dt;P[i*3]+=Math.sin(tt*.9+X.sv[i*2+1])*.02*dt;if(P[i*3+1]<0)P[i*3+1]+=1.4;}X.snow.geometry.attributes.position.needsUpdate=true;}
+      /* el trineo cruza cada 24 s de noche */
+      const cyc=20,ph=(tt%cyc)/14;X.sleigh.visible=X.trail.visible=N>.5&&ph<1&&G>.97;
+      if(X.sleigh.visible){const a=ph,fx=a2=>-3.6+7.2*a2,fy=a2=>.55+.28*Math.sin(a2*Math.PI)+.03*Math.sin(a2*40),fz=a2=>-1.6+1.2*a2;X.sleigh.position.set(fx(a),fy(a),fz(a));
+        const op=Math.min(1,(N-.5)*3)*Math.min(1,a*8,(1-a)*8);X.sleigh.material.opacity=op;X.trail.material.opacity=op*.9;
+        for(let i=0;i<X.trP.length/3;i++){const b=a-.0025*i-.002;const sp2=.006+.0012*i;X.trP[i*3]=fx(b)-.35+(Math.random()-.5)*sp2*2;X.trP[i*3+1]=fy(b)-.07-.0015*i+(Math.random()-.5)*sp2*2;X.trP[i*3+2]=fz(b);}X.trail.geometry.attributes.position.needsUpdate=true;}
+      const gv=N>.05&&G>.95;X.gar.visible=X.gar2.visible=gv;if(gv){const k=Math.sin(tt*1.6);X.gar.material.opacity=Math.min(1,N*1.4)*(.55+.45*k);X.gar2.material.opacity=Math.min(1,N*1.4)*(.55-.45*k);}}
     /* límites al desplazar con el botón derecho */
     if(cur===CITY_STEP){const tg=controls.target;tg.x=Math.max(TCX-3.4,Math.min(TCX+3.4,tg.x));tg.z=Math.max(TCZ-3.6,Math.min(TCZ+3.6,tg.z));tg.y=Math.max(CITY_Y-.2,Math.min(CITY_Y+.9,tg.y));}}
   else{sun.target.position.set(0,0,0);sun.position.copy(SUN0);Object.assign(sun.shadow.camera,{left:-22,right:22,top:22,bottom:-22,near:1,far:90});}
