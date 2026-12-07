@@ -16,7 +16,7 @@ Web: https://albania-hacia-la-ue.github.io/ (GitHub Pages, rama `main`).
 | Indicadores, Turismo, Comparar | Indicadores nacionales y comparación con los Balcanes Occidentales y la UE-27 |
 | Simulador | Escenarios de convergencia del PIB per cápita en PPA (Eurostat tec00114) |
 | Cronología, Adhesión | Hitos del proceso con su documento oficial y evaluación de la Comisión |
-| Conclusiones, Método | Ideas finales; definición, fuente y límites de cada indicador |
+| Conclusiones | Ideas finales |
 | ¿Quieres saber más? | Documentos oficiales recomendados |
 
 ## Estructura
@@ -35,14 +35,13 @@ Las cifras están en el propio `index.html`, cada una con su fuente y año:
 
 - Comparador: constante `CI` (valores por país y campo `src`).
 - Simulador: constantes `CVH` (serie de Albania), `CVBG` y `CVP` (escenarios).
-- Método: constante `MET` (textos) y `MEU` (enlaces a las fuentes).
 - Cronología: constante `MSDOC` (documento oficial de cada hito).
 
-Al cambiar un dato hay que actualizar también su año en `src` y, si cambia la fuente, la sección Método en los cinco idiomas.
+Al cambiar un dato hay que actualizar también su año en `src`.
 
 ## Idiomas
 
-Los textos están en objetos por idioma (`I.es`, `I.en`, `I.fr`, `I.ro`, `I.it` y otros como `CVT`, `MET`, `VD`). Cualquier texto nuevo debe añadirse en los cinco.
+Los textos están en objetos por idioma (`I.es`, `I.en`, `I.fr`, `I.ro`, `I.it` y otros como `CVT`, `VD`). Cualquier texto nuevo debe añadirse en los cinco.
 
 ## Decoración de temporada
 
