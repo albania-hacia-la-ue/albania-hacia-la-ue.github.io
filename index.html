@@ -1956,13 +1956,29 @@ window.applyGloss = applyGloss;
 (function(){ if (!window.XMAS) return; const band = document.getElementById('mas'); if (!band) return;
   const c = document.createElement('canvas'); c.className = 'snowc'; c.setAttribute('aria-hidden', 'true'); band.prepend(c);
   const x = c.getContext('2d'); let W = 0, H = 0, fl = [], vis = false, raf = 0, last = 0;
+  /* three snowflake crystal designs, drawn once at 64 px and scaled when painted */
+  const flake = k => { const o = document.createElement('canvas'); o.width = o.height = 64; const g = o.getContext('2d'); g.translate(32, 32);
+    g.strokeStyle = '#fff'; g.lineCap = 'round'; g.shadowColor = 'rgba(190,220,255,.9)'; g.shadowBlur = 4; g.lineWidth = k === 2 ? 3.2 : 2.6;
+    for (let i = 0; i < 6; i++) { g.save(); g.rotate(i*Math.PI/3); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -27);
+      const br = k === 0 ? [[-11, 7], [-19, 6]] : k === 1 ? [[-8, 9], [-15, 7], [-21, 4]] : [[-14, 10]];
+      for (const [y, l] of br) { g.moveTo(0, y); g.lineTo(-l*.62, y - l*.62); g.moveTo(0, y); g.lineTo(l*.62, y - l*.62); }
+      g.stroke(); g.restore(); }
+    g.beginPath(); g.arc(0, 0, k === 2 ? 5 : 3, 0, 6.283); g.fillStyle = '#fff'; g.fill(); return o; };
+  const SPR = [flake(0), flake(1), flake(2)];
   const size = () => { const r = band.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; c.width = W*d; c.height = H*d; x.setTransform(d,0,0,d,0,0);
-    const n = Math.round(Math.min(160, W*H/9000)); fl = Array.from({length: n}, () => ({x: Math.random()*W, y: Math.random()*H, r: .8 + Math.random()*2.2, v: 14 + Math.random()*28, s: Math.random()*6.28, w: .4 + Math.random()*.8})); };
+    const n = Math.round(Math.min(130, W*H/11000));
+    fl = Array.from({length: n}, (_, i) => { const z = Math.pow(Math.random(), 1.8), big = i % 3 !== 0;
+      return {x: Math.random()*W, y: Math.random()*H, z, sz: big ? 7 + z*27 : 1.5 + z*2.5, k: i % 3, big, v: 16 + z*44, s: Math.random()*6.28, w: .3 + Math.random()*.7, a: Math.random()*6.28, va: (Math.random() - .5)*1.4}; })
+      .sort((p, q) => p.z - q.z); };
   const draw = t => { const dt = Math.min(.05, (t - (last || t))/1000); last = t; x.clearRect(0, 0, W, H);
-    for (const f of fl) { f.y += f.v*dt; f.x += Math.sin(t/1000*f.w + f.s)*10*dt; if (f.y > H + 4) { f.y = -4; f.x = Math.random()*W; }
-      x.globalAlpha = .35 + f.r/5; x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.283); x.fillStyle = '#fff'; x.fill(); }
+    for (const f of fl) { f.y += f.v*dt; f.x += Math.sin(t/1000*f.w + f.s)*(8 + f.z*14)*dt; f.a += f.va*dt;
+      if (f.y > H + f.sz) { f.y = -f.sz; f.x = Math.random()*W; }
+      x.globalAlpha = .45 + f.z*.5;
+      if (f.big) { x.save(); x.translate(f.x, f.y); x.rotate(f.a); x.drawImage(SPR[f.k], -f.sz/2, -f.sz/2, f.sz, f.sz); x.restore(); }
+      else { x.beginPath(); x.arc(f.x, f.y, f.sz/2, 0, 6.283); x.fillStyle = '#fff'; x.fill(); } }
+    x.globalAlpha = 1;
     if (vis) raf = requestAnimationFrame(draw); };
-  size(); addEventListener('resize', size);
+  size(); let rw = W, rh = H; new ResizeObserver(() => { const r = band.getBoundingClientRect(); if (Math.abs(r.width - rw) > 1 || Math.abs(r.height - rh) > 1) { size(); rw = W; rh = H; if (reduce) draw(0); } }).observe(band);
   if (reduce) { draw(0); return; }
   new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; cancelAnimationFrame(raf); if (vis) { last = 0; raf = requestAnimationFrame(draw); } })).observe(band);
 })();
