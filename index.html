@@ -406,6 +406,7 @@ h2:hover .shr.sec,h2 .shr.sec:focus-visible{opacity:.8}
 #main:focus{outline:none}
 :where(a,button,input,select,summary,[tabindex]):focus-visible{outline:2px solid #E0A040;outline-offset:2px}
 .rdoc{display:inline-flex;gap:4px;margin-top:8px;font:600 12.5px/1 Inter,sans-serif;color:#003399;background:light-dark(#eef2fb,#1b2540);padding:6px 10px;border-radius:99px;text-decoration:none}.rdoc:hover{background:light-dark(#dfe7fa,#24325a)}
+.leaflet-control-scale-line{background:rgba(255,255,255,.7)!important;border-color:#1a1a1a!important;font:600 11px/1.4 Inter,sans-serif!important;color:#111!important;border-radius:0 0 4px 4px}
 .met{background:light-dark(#fbfaf7,#101216)}
 .met .lede{max-width:820px}
 .megrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-top:22px}
@@ -2547,6 +2548,7 @@ function initWX(){
   wxLayers = [L_.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}),
               L_.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri, Maxar, Earthstar Geographics'})];
   wxLayers[1].addTo(wxMap);
+  L_.control.scale({metric:true,imperial:false,position:'bottomleft',maxWidth:140}).addTo(wxMap);
   const icon = L_.divIcon({className:'',html:'<div class="wxpin"></div>',iconSize:[22,22],iconAnchor:[11,22],popupAnchor:[0,-20]});
   wxMk = WXP.map((p,i) => L_.marker(p.ll,{icon,title:p.n[L]}).addTo(wxMap).bindPopup(wxPop(i)).on('click',()=>selWX(i,false)));
   const ld = $('wxload'); if (ld) ld.remove();
