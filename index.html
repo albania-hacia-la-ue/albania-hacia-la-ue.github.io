@@ -695,6 +695,9 @@ footer b{color:#fff}
  .step .sc{pointer-events:auto}
  .step{opacity:.0;transition:opacity .45s ease}
  .step.on{opacity:1}
+ /* zona muerta: el último panel se queda quieto un buen tramo antes de dejar la maqueta */
+ .step:last-child{min-height:175svh;justify-content:flex-start;padding-top:0}
+ .step:last-child .sc.glass{position:sticky;top:max(76px,calc(50svh - 300px))}
 }
 .step .sc.glass{position:relative;border-left:1px solid var(--glass-edge);background:linear-gradient(140deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 45%),rgba(14,26,46,.38);box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 -1px 1px rgba(255,255,255,.10),inset 0 0 18px rgba(255,255,255,.06),0 14px 34px rgba(0,0,0,.3)}
 .step .sc.glass p,.step .sc.glass h3,.step .sc.glass .leg3{text-shadow:0 1px 2px rgba(0,0,0,.45)}
