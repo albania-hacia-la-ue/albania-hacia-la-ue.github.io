@@ -1773,6 +1773,11 @@ const CI = [
  {k:'ren',d:1,v:{al:43.1,me:39.8,rs:25.9,mk:21.8,ba:38.5,xk:18.0,eu:26.2},src:'Eurostat, nrg_ind_ren · 2024 (ME y UE: 2025)'},
  {k:'ghg',d:1,v:{al:3.0,mk:5.4,ba:8.7,eu:7.0},src:'Banco Mundial (EDGAR) · 2024'}
 ];
+const SRCL = {en:[['Banco Mundial','World Bank'],['PNUD','UNDP'],['OIT','ILO'],['IDH','HDI'],['ME y UE','ME and EU']],
+ fr:[['Banco Mundial','Banque mondiale'],['ME y UE','ME et UE']],
+ ro:[['Banco Mundial','Banca Mondială'],['OIT','OIM'],['IDH','IDU'],['ME y UE','ME și UE']],
+ it:[['Banco Mundial','Banca mondiale'],['PNUD','UNDP'],['OIT','OIL'],['IDH','ISU'],['ME y UE','ME e UE']]};
+const srcL = t => (SRCL[L] || []).reduce((a, [x, y]) => a.split(x).join(y), t);
 const CX = {
  es:{cmpH:'Albania frente a sus vecinos',cmpLede:'Elige un país de los Balcanes Occidentales y compáralo con Albania y la media de la UE-27.',cmpNote:'Datos de nuestros gráficos (véase la Galería); cada indicador indica su fuente y año. «Sin dato»: la fuente no publica ese país.',na:'Sin dato',eu:'UE-27',
   c:{al:'Albania',me:'Montenegro',rs:'Serbia',mk:'Macedonia del Norte',ba:'Bosnia y Herzegovina',xk:'Kosovo'},
@@ -1806,15 +1811,15 @@ function renderCmp(){
   $('cmpgrid').innerHTML = CI.map(ix => { const [h,u] = T.i[ix.k], max = Math.max(...Object.values(ix.v));
     const row = (c,n) => { const v = ix.v[c]; return v==null ? `<div class="cmpr na"><span>${n}</span><div class="bar"></div><b>—</b></div>`
       : `<div class="cmpr"><span>${n}</span><div class="bar"><i data-w="${(v/max*100).toFixed(1)}" style="background:${CC[c]}"></i></div><b>${num(v,ix.d)}</b></div>`; };
-    return `<div class="cmpc"><h3>${h}</h3><div class="u">${u} · ${T[CDIR[ix.k]]}</div>${row('al',T.c.al)}${row(CSEL,T.c[CSEL])}${row('eu',T.eu)}<div class="rd">${ix.src}${ix.v[CSEL]==null?' · '+T.c[CSEL]+': '+T.na.toLowerCase():''}</div></div>`; }).join('');
+    return `<div class="cmpc"><h3>${h}</h3><div class="u">${u} · ${T[CDIR[ix.k]]}</div>${row('al',T.c.al)}${row(CSEL,T.c[CSEL])}${row('eu',T.eu)}<div class="rd">${srcL(ix.src)}${ix.v[CSEL]==null?' · '+T.c[CSEL]+': '+T.na.toLowerCase():''}</div></div>`; }).join('');
   requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('#cmpgrid .bar i').forEach(i => i.style.width = i.dataset.w+'%')));
   const V = VD[L] || VD.es, CO = ['al','me','rs','mk','ba','xk','eu'];
-  dataPanel('cmpData', [V.ind, V.u, ...CO.map(c => c === 'eu' ? T.eu : T.c[c]), V.src], CI.map(ix => [T.i[ix.k][0], T.i[ix.k][1], ...CO.map(c => ix.v[c] == null ? null : ix.v[c]), ix.src]), 'albania_comparacion_balcanes_UE.csv', CI.map(ix => [T.i[ix.k][0], T.i[ix.k][1], ...CO.map(c => ix.v[c] == null ? null : num(ix.v[c], ix.d)), ix.src]));
+  dataPanel('cmpData', [V.ind, V.u, ...CO.map(c => c === 'eu' ? T.eu : T.c[c]), V.src], CI.map(ix => [T.i[ix.k][0], T.i[ix.k][1], ...CO.map(c => ix.v[c] == null ? null : ix.v[c]), srcL(ix.src)]), 'albania_comparacion_balcanes_UE.csv', CI.map(ix => [T.i[ix.k][0], T.i[ix.k][1], ...CO.map(c => ix.v[c] == null ? null : num(ix.v[c], ix.d)), srcL(ix.src)]));
 }
 $('cmpchips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { CSEL = b.dataset.c; renderCmp(); } });
 
 /* ---------- «ver los datos»: tabla accesible y descarga en CSV bajo cada gráfico ---------- */
-const VD = {es:{v:'Ver los datos',d:'Descargar CSV',ind:'Indicador',u:'Unidad',src:'Fuente',y:'Año',idx:'PIB per cápita en EPA (UE-27 = 100)'},
+const VD = {es:{v:'Ver los datos',d:'Descargar CSV',ind:'Indicador',u:'Unidad',src:'Fuente',y:'Año',idx:'PIB per cápita en PPA (UE-27 = 100)'},
  en:{v:'View the data',d:'Download CSV',ind:'Indicator',u:'Unit',src:'Source',y:'Year',idx:'GDP per capita in PPS (EU-27 = 100)'},
  fr:{v:'Voir les données',d:'Télécharger le CSV',ind:'Indicateur',u:'Unité',src:'Source',y:'Année',idx:'PIB par habitant en SPA (UE-27 = 100)'},
  ro:{v:'Vezi datele',d:'Descarcă CSV',ind:'Indicator',u:'Unitate',src:'Sursa',y:'Anul',idx:'PIB pe locuitor în SPC (UE-27 = 100)'},
@@ -1871,7 +1876,7 @@ const MEC = {pps:'tec00114',gdp:'tec00115',hdi:'HDR 2025',une:'SL.UEM.TOTL.ZS',y
 const MET = {
  es:{h:'Metodología y fuentes',l:'Qué mide cada indicador, de dónde sale y qué no puede decirnos. Todas las cifras proceden de fuentes oficiales; las cifras de la web son las últimas publicadas cuando preparamos el trabajo (2026) y pueden revisarse.',
   m:'Qué mide',x:'Límites',
-  ind:{pps:['PIB per cápita en EPA (PPS)','Volumen de PIB por habitante corregido por el nivel de precios de cada país, con la media de la UE-27 = 100. Fuente: Eurostat.','Eurostat advierte que este índice sirve para comparar países, no para seguir su evolución en el tiempo; el simulador lo usa así solo como aproximación. Además, se divide por la población residente: si emigra gente, el índice sube aunque la economía no crezca.'],
+  ind:{pps:['PIB per cápita en PPA','Volumen de PIB por habitante corregido por el nivel de precios de cada país, con la media de la UE-27 = 100. Eurostat lo expresa en estándares de poder adquisitivo (EPA, PPS en inglés). Fuente: Eurostat.','Eurostat advierte que este índice sirve para comparar países, no para seguir su evolución en el tiempo; el simulador lo usa así solo como aproximación. Además, se divide por la población residente: si emigra gente, el índice sube aunque la economía no crezca.'],
    gdp:['Crecimiento real acumulado','Tasas anuales de variación del PIB en volumen (sin inflación), que encadenamos con 2013 = 100. Fuente: Eurostat.','Mide el crecimiento total, no por habitante, y las tasas de los últimos años suelen revisarse.'],
    hdi:['Índice de Desarrollo Humano','Media geométrica de tres dimensiones: esperanza de vida, años de escolarización (esperados y medios) y renta nacional bruta per cápita en paridad de poder adquisitivo. Fuente: PNUD.','Es un promedio nacional: no recoge la desigualdad ni las diferencias entre regiones, y los datos llegan con unos dos años de retraso.'],
    une:['Tasa de paro','Porcentaje de la población activa sin trabajo, disponible y buscando empleo, según la definición de la OIT. Estimación modelada de la OIT publicada por el Banco Mundial.','Son estimaciones armonizadas para comparar países y pueden diferir de la Encuesta de Población Activa de INSTAT. La emigración y el empleo informal rebajan el paro medido.'],
