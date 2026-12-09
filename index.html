@@ -242,6 +242,7 @@ button:active{transform:scale(.95)}
 @keyframes xpop{40%{transform:rotate(10deg) scale(1.35) translateY(-10px)}100%{transform:rotate(40deg) scale(.2) translateY(-60px);opacity:0}}
 .xtoast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:9999;max-width:min(92vw,520px);transform:translate(-50%,24px);opacity:0;pointer-events:none;background:#b3141a;color:#fff;font:600 15px/1.35 Inter,sans-serif;padding:12px 18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:center;transition:opacity .3s,transform .3s}
 .xtoast.on{opacity:1;transform:translate(-50%,0)}
+.xconf{position:fixed;inset:0;width:100%;height:100%;z-index:10000;pointer-events:none}
 .xsign{position:fixed;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9990;width:min(300px,calc(100vw - 32px));background:#b3141a;color:#fff;border-radius:16px;padding:14px 16px 12px;box-shadow:0 12px 32px rgba(0,0,0,.35);font:14px/1.35 Inter,sans-serif;transform:translateY(140%) rotate(-3deg);transition:transform .55s cubic-bezier(.2,1.3,.4,1)}
 .xsign.on{transform:none}
 .xsign.on{animation:xbob 3.4s ease-in-out .6s infinite}
@@ -2847,8 +2848,21 @@ new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { di
     hat.classList.add('pop'); k++;
     setTimeout(() => { hat.classList.remove('pop'); hat.remove(); attach(); }, reduce ? 0 : 420);
     say(k < SPOTS.length ? T.f.replace('{n}', k) : T.e, k >= SPOTS.length);
-    if (k >= SPOTS.length) { signOpen = true; setTimeout(() => { sign.classList.remove('on'); setTimeout(() => sign.remove(), 500); }, 9000); }
+    if (k >= SPOTS.length) { confetti(); signOpen = true; setTimeout(() => { sign.classList.remove('on'); setTimeout(() => sign.remove(), 500); }, 9000); }
     if (signShown) drawSign(); });
+  /* confetti from both top corners when the event is completed */
+  function confetti(){ if (reduce) return;
+    const c = document.createElement('canvas'), x = c.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1);
+    c.className = 'xconf'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c);
+    const size = () => { c.width = innerWidth*dpr; c.height = innerHeight*dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }; size(); addEventListener('resize', size);
+    const COL = ['#E41E20', '#FFCC00', '#2e9b4c', '#ffffff', '#003399', '#ff8fa3', '#5fd17a'], P = [], W = innerWidth, n = W < 600 ? 90 : 150;
+    [0, 1].forEach(side => { for (let i = 0; i < n; i++) { const a = (side ? 180 - (12 + Math.random()*58) : 12 + Math.random()*58) * Math.PI/180, v = 7 + Math.random()*9*(W < 600 ? .8 : 1);
+      P.push({x: side ? W + 10 : -10, y: -10, vx: Math.cos(a)*v, vy: Math.sin(a)*v*.9, w: 6 + Math.random()*6, h: 4 + Math.random()*5, r: Math.random()*6.3, vr: (Math.random() - .5)*.35, f: Math.random()*6.3, c: COL[i % COL.length], d: Math.random()*260}); } });
+    const t0 = performance.now(), LIFE = 5200;
+    (function step(now){ const t = now - t0; x.clearRect(0, 0, c.width, c.height);
+      P.forEach(p => { if (t < p.d) return; p.vy += .18; p.vx *= .985; p.vy *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.f += .12;
+        x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.scale(1, Math.cos(p.f)); x.globalAlpha = Math.max(0, Math.min(1, (LIFE - t)/900)); x.fillStyle = p.c; x.fillRect(-p.w/2, -p.h/2, p.w, p.h); x.restore(); });
+      if (t < LIFE) requestAnimationFrame(step); else { removeEventListener('resize', size); c.remove(); } })(t0); }
   attach(); setInterval(attach, 900);
 })();
 
