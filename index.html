@@ -678,7 +678,8 @@ footer b{color:#fff}
 .dgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;margin-top:22px;align-items:start}
 .dmapw{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#0b0d12}
 #diamap{height:clamp(400px,58vh,600px);background:#0b0d12}
-.dload{position:absolute;inset:0;display:grid;place-items:center;color:#9aa1b2;font-size:14px}
+.dload{position:absolute;inset:0;display:grid;place-items:center;color:#9aa1b2;font-size:14px;padding:24px;text-align:center}
+.dload.err{color:#ffb4b0}
 .dview{position:absolute;top:12px;right:12px;z-index:500;display:flex;background:rgba(10,12,18,.82);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px}
 .dview button{appearance:none;border:0;background:transparent;color:#cfd3de;font:600 13px Inter,sans-serif;padding:6px 14px;border-radius:999px;cursor:pointer}
 .dview button.on{background:#ff4d4f;color:#fff}
@@ -2601,7 +2602,8 @@ function needLeaflet(){ if (window.L && window.L.map) return Promise.resolve(win
   return lfP; }
 const wxIO = new IntersectionObserver(es => { if (es[0].isIntersecting) { wxIO.disconnect(); needLeaflet().then(initWX).catch(() => {}); } }, {rootMargin:'800px 0px'});
 wxIO.observe($('wx'));
-const diaIO = new IntersectionObserver(es => { if (es[0].isIntersecting) { diaIO.disconnect(); needLeaflet().then(initDia).catch(() => {}); } }, {rootMargin:'600px 0px'});
+const diaIO = new IntersectionObserver(es => { if (es[0].isIntersecting) { diaIO.disconnect(); needLeaflet().then(() => { try { initDia(); } catch (x) { console.error(x); diaFail(); } }).catch(diaFail); } }, {rootMargin:'600px 0px'});
+function diaFail(){ const T = DIT[L] || DIT.es, d = $('dload'); if (d) { d.textContent = T.fail; d.classList.add('err'); } }
 diaIO.observe($('dia'));
 
 /* ---------- ¿Cuánto tardó España? Spain 1977-1986 vs Albania 2009-today, years since application ---------- */
@@ -2663,34 +2665,34 @@ const DIA_O = [41.33,19.82];
 const DIT = {
  es:{h:'La otra Albania: la diáspora',lede:'Aproximadamente uno de cada tres albaneses vive fuera de su país. Las líneas salen de Tirana hacia los países donde residen las personas nacidas en Albania; su grosor es proporcional a cuántas viven en cada uno.',ns:'personas nacidas en Albania vivían en otro país a mediados de 2024',
   res:'Residen en Albania',out:'Nacidas en Albania, viven fuera',ratio:'Por cada 100 residentes en Albania, {p} personas nacidas allí viven en el extranjero.',
-  lh:'Dónde viven',oth:'Otros {n} países',tip:'{n} personas · {p} de la diáspora',eu:'Europa',wd:'Mundo',gh:'Cómo ha crecido',grow:'En 1990 eran {a}. Desde entonces la cifra se ha multiplicado por {x}.',ld:'Cargando el mapa…',
+  lh:'Dónde viven',oth:'Otros {n} países',tip:'{n} personas · {p} de la diáspora',eu:'Europa',wd:'Mundo',gh:'Cómo ha crecido',grow:'En 1990 eran {a}. Desde entonces la cifra se ha multiplicado por {x}.',ld:'Cargando el mapa…',fail:'No se ha podido cargar el mapa. Recarga la página; los datos siguen en la lista y en «Ver los datos».',
   aria:'Mapa de la diáspora albanesa: personas nacidas en Albania por país de residencia, 2024',garia:'Gráfico de barras: personas nacidas en Albania que viven en el extranjero, 1990-2024',
   c1:'País de residencia',c2:'Nacidas en Albania (2024)',c3:'% del total',
-  note:'Fuente: ONU DESA, International Migrant Stock 2024 (personas nacidas en Albania que residían en cada país a mediados de 2024; 40 países con dato). Son stocks, no flujos: cuentan a quienes viven fuera, no a quienes se marchan cada año. La ONU solo desglosa el país de origen cuando los datos del país de destino lo permiten: Alemania, Reino Unido y Estados Unidos no tienen cifra para Albania en esta base. Población residente: INSTAT, 1 de enero de 2025. Mapa: © OpenStreetMap contributors, © CARTO.'},
+  note:'Fuente: ONU DESA, International Migrant Stock 2024 (personas nacidas en Albania que residían en cada país a mediados de 2024; 40 países con dato). Son stocks, no flujos: cuentan a quienes viven fuera, no a quienes se marchan cada año. La ONU solo desglosa el país de origen cuando los datos del país de destino lo permiten: Alemania, Reino Unido y Estados Unidos no tienen cifra para Albania en esta base. Población residente: INSTAT, 1 de enero de 2025. Mapa base: Esri, HERE, Garmin, © OpenStreetMap contributors.'},
  en:{h:'The other Albania: the diaspora',lede:'Roughly one in three Albanians lives outside the country. The lines run from Tirana to the countries where people born in Albania live; their thickness is proportional to how many live in each.',ns:'people born in Albania were living in another country in mid-2024',
   res:'Living in Albania',out:'Born in Albania, living abroad',ratio:'For every 100 residents of Albania, {p} people born there live abroad.',
-  lh:'Where they live',oth:'{n} other countries',tip:'{n} people · {p} of the diaspora',eu:'Europe',wd:'World',gh:'How it has grown',grow:'In 1990 there were {a}. Since then the figure has multiplied by {x}.',ld:'Loading the map…',
+  lh:'Where they live',oth:'{n} other countries',tip:'{n} people · {p} of the diaspora',eu:'Europe',wd:'World',gh:'How it has grown',grow:'In 1990 there were {a}. Since then the figure has multiplied by {x}.',ld:'Loading the map…',fail:'The map could not be loaded. Reload the page; the data are still in the list and under “View the data”.',
   aria:'Map of the Albanian diaspora: people born in Albania by country of residence, 2024',garia:'Bar chart: people born in Albania living abroad, 1990-2024',
   c1:'Country of residence',c2:'Born in Albania (2024)',c3:'% of total',
-  note:'Source: UN DESA, International Migrant Stock 2024 (people born in Albania living in each country in mid-2024; 40 countries with data). These are stocks, not flows: they count those living abroad, not those who leave each year. The UN only breaks down country of origin where the destination country’s data allow it: Germany, the United Kingdom and the United States have no figure for Albania in this dataset. Resident population: INSTAT, 1 January 2025. Map: © OpenStreetMap contributors, © CARTO.'},
+  note:'Source: UN DESA, International Migrant Stock 2024 (people born in Albania living in each country in mid-2024; 40 countries with data). These are stocks, not flows: they count those living abroad, not those who leave each year. The UN only breaks down country of origin where the destination country’s data allow it: Germany, the United Kingdom and the United States have no figure for Albania in this dataset. Resident population: INSTAT, 1 January 2025. Base map: Esri, HERE, Garmin, © OpenStreetMap contributors.'},
  fr:{h:'L’autre Albanie : la diaspora',lede:'Environ un Albanais sur trois vit hors de son pays. Les lignes partent de Tirana vers les pays où résident les personnes nées en Albanie ; leur épaisseur est proportionnelle au nombre de personnes dans chacun.',ns:'personnes nées en Albanie vivaient dans un autre pays à la mi-2024',
   res:'Résident en Albanie',out:'Nées en Albanie, vivent à l’étranger',ratio:'Pour 100 résidents en Albanie, {p} personnes nées dans le pays vivent à l’étranger.',
-  lh:'Où vivent-elles',oth:'{n} autres pays',tip:'{n} personnes · {p} de la diaspora',eu:'Europe',wd:'Monde',gh:'Son évolution',grow:'En 1990, elles étaient {a}. Depuis, le chiffre a été multiplié par {x}.',ld:'Chargement de la carte…',
+  lh:'Où vivent-elles',oth:'{n} autres pays',tip:'{n} personnes · {p} de la diaspora',eu:'Europe',wd:'Monde',gh:'Son évolution',grow:'En 1990, elles étaient {a}. Depuis, le chiffre a été multiplié par {x}.',ld:'Chargement de la carte…',fail:'La carte n’a pas pu être chargée. Rechargez la page ; les données restent dans la liste et dans « Voir les données ».',
   aria:'Carte de la diaspora albanaise : personnes nées en Albanie par pays de résidence, 2024',garia:'Diagramme en barres : personnes nées en Albanie vivant à l’étranger, 1990-2024',
   c1:'Pays de résidence',c2:'Nées en Albanie (2024)',c3:'% du total',
-  note:'Source : ONU DESA, International Migrant Stock 2024 (personnes nées en Albanie résidant dans chaque pays à la mi-2024 ; 40 pays avec données). Ce sont des stocks, pas des flux : on compte celles qui vivent à l’étranger, pas celles qui partent chaque année. L’ONU ne ventile le pays d’origine que si les données du pays de destination le permettent : l’Allemagne, le Royaume-Uni et les États-Unis n’ont pas de chiffre pour l’Albanie dans cette base. Population résidente : INSTAT, 1er janvier 2025. Carte : © contributeurs d’OpenStreetMap, © CARTO.'},
+  note:'Source : ONU DESA, International Migrant Stock 2024 (personnes nées en Albanie résidant dans chaque pays à la mi-2024 ; 40 pays avec données). Ce sont des stocks, pas des flux : on compte celles qui vivent à l’étranger, pas celles qui partent chaque année. L’ONU ne ventile le pays d’origine que si les données du pays de destination le permettent : l’Allemagne, le Royaume-Uni et les États-Unis n’ont pas de chiffre pour l’Albanie dans cette base. Population résidente : INSTAT, 1er janvier 2025. Fond de carte : Esri, HERE, Garmin, © contributeurs d’OpenStreetMap.'},
  ro:{h:'Cealaltă Albanie: diaspora',lede:'Aproximativ unul din trei albanezi trăiește în afara țării. Liniile pleacă din Tirana spre țările în care locuiesc persoanele născute în Albania; grosimea lor e proporțională cu numărul celor care trăiesc în fiecare.',ns:'persoane născute în Albania trăiau în altă țară la mijlocul lui 2024',
   res:'Locuiesc în Albania',out:'Născute în Albania, trăiesc în străinătate',ratio:'La fiecare 100 de rezidenți ai Albaniei, {p} persoane născute acolo trăiesc în străinătate.',
-  lh:'Unde trăiesc',oth:'Alte {n} țări',tip:'{n} persoane · {p} din diaspora',eu:'Europa',wd:'Lumea',gh:'Cum a crescut',grow:'În 1990 erau {a}. De atunci cifra s-a înmulțit de {x} ori.',ld:'Se încarcă harta…',
+  lh:'Unde trăiesc',oth:'Alte {n} țări',tip:'{n} persoane · {p} din diaspora',eu:'Europa',wd:'Lumea',gh:'Cum a crescut',grow:'În 1990 erau {a}. De atunci cifra s-a înmulțit de {x} ori.',ld:'Se încarcă harta…',fail:'Harta nu a putut fi încărcată. Reîncarcă pagina; datele rămân în listă și la „Vezi datele”.',
   aria:'Harta diasporei albaneze: persoane născute în Albania după țara de reședință, 2024',garia:'Grafic cu bare: persoane născute în Albania care trăiesc în străinătate, 1990-2024',
   c1:'Țara de reședință',c2:'Născute în Albania (2024)',c3:'% din total',
-  note:'Sursa: ONU DESA, International Migrant Stock 2024 (persoane născute în Albania care locuiau în fiecare țară la mijlocul lui 2024; 40 de țări cu date). Sunt stocuri, nu fluxuri: numără pe cei care trăiesc în străinătate, nu pe cei care pleacă în fiecare an. ONU defalcă țara de origine doar când datele țării de destinație o permit: Germania, Regatul Unit și Statele Unite nu au cifră pentru Albania în această bază. Populația rezidentă: INSTAT, 1 ianuarie 2025. Hartă: © contributorii OpenStreetMap, © CARTO.'},
+  note:'Sursa: ONU DESA, International Migrant Stock 2024 (persoane născute în Albania care locuiau în fiecare țară la mijlocul lui 2024; 40 de țări cu date). Sunt stocuri, nu fluxuri: numără pe cei care trăiesc în străinătate, nu pe cei care pleacă în fiecare an. ONU defalcă țara de origine doar când datele țării de destinație o permit: Germania, Regatul Unit și Statele Unite nu au cifră pentru Albania în această bază. Populația rezidentă: INSTAT, 1 ianuarie 2025. Hartă de bază: Esri, HERE, Garmin, © contributorii OpenStreetMap.'},
  it:{h:'L’altra Albania: la diaspora',lede:'Circa un albanese su tre vive fuori dal suo paese. Le linee partono da Tirana verso i paesi in cui risiedono le persone nate in Albania; lo spessore è proporzionale a quante vivono in ciascuno.',ns:'persone nate in Albania vivevano in un altro paese a metà 2024',
   res:'Residenti in Albania',out:'Nate in Albania, vivono all’estero',ratio:'Ogni 100 residenti in Albania, {p} persone nate lì vivono all’estero.',
-  lh:'Dove vivono',oth:'Altri {n} paesi',tip:'{n} persone · {p} della diaspora',eu:'Europa',wd:'Mondo',gh:'Come è cresciuta',grow:'Nel 1990 erano {a}. Da allora la cifra si è moltiplicata per {x}.',ld:'Caricamento della mappa…',
+  lh:'Dove vivono',oth:'Altri {n} paesi',tip:'{n} persone · {p} della diaspora',eu:'Europa',wd:'Mondo',gh:'Come è cresciuta',grow:'Nel 1990 erano {a}. Da allora la cifra si è moltiplicata per {x}.',ld:'Caricamento della mappa…',fail:'Non è stato possibile caricare la mappa. Ricarica la pagina; i dati restano nell’elenco e in «Vedi i dati».',
   aria:'Mappa della diaspora albanese: persone nate in Albania per paese di residenza, 2024',garia:'Grafico a barre: persone nate in Albania che vivono all’estero, 1990-2024',
   c1:'Paese di residenza',c2:'Nate in Albania (2024)',c3:'% del totale',
-  note:'Fonte: ONU DESA, International Migrant Stock 2024 (persone nate in Albania residenti in ciascun paese a metà 2024; 40 paesi con dati). Sono stock, non flussi: contano chi vive all’estero, non chi parte ogni anno. L’ONU disaggrega il paese d’origine solo quando i dati del paese di destinazione lo consentono: Germania, Regno Unito e Stati Uniti non hanno un dato per l’Albania in questa base. Popolazione residente: INSTAT, 1° gennaio 2025. Mappa: © contributori di OpenStreetMap, © CARTO.'}};
+  note:'Fonte: ONU DESA, International Migrant Stock 2024 (persone nate in Albania residenti in ciascun paese a metà 2024; 40 paesi con dati). Sono stock, non flussi: contano chi vive all’estero, non chi parte ogni anno. L’ONU disaggrega il paese d’origine solo quando i dati del paese di destinazione lo consentono: Germania, Regno Unito e Stati Uniti non hanno un dato per l’Albania in questa base. Popolazione residente: INSTAT, 1° gennaio 2025. Mappa di base: Esri, HERE, Garmin, © contributori di OpenStreetMap.'}};
 const diaName = c => { try { return new Intl.DisplayNames([LOC[L] || 'es-ES'], {type:'region'}).of(c); } catch(e) { return c; } };
 const diaPct = v => num(100 * v / DIA_TOT, 1) + ' %';
 let diaMap = null, diaArcs = {}, diaView = 'eu', diaHot = null, diaCount = false;
@@ -2701,7 +2703,7 @@ function diaCurve(a, b){ const dx = b[1] - a[1], dy = b[0] - a[0], k = .2;
   for (let i = 0; i <= 48; i++) { const t = i/48, u = 1 - t; pts.push([u*u*a[0] + 2*u*t*c[0] + t*t*b[0], u*u*a[1] + 2*u*t*c[1] + t*t*b[1]]); }
   return pts; }
 function diaTip(c, v){ const T = DIT[L] || DIT.es; return `<b>${escH(diaName(c))}</b>${T.tip.replace('{n}', num(v, 0, true)).replace('{p}', diaPct(v))}`; }
-function diaHi(c){ diaHot = c; Object.entries(diaArcs).forEach(([k, o]) => { const on = !c || k === c; o.base.setStyle({opacity: on ? (c ? .95 : .6) : .15}); o.dot.setStyle({opacity: on ? .95 : .12}); o.pt.setStyle({opacity: on ? 1 : .3, fillOpacity: on ? .9 : .25}); if (k === c) { o.base.bringToFront(); o.dot.bringToFront(); } });
+function diaHi(c){ diaHot = c; Object.entries(diaArcs).forEach(([k, o]) => { const on = !c || k === c; o.base.setStyle({opacity: on ? (c ? .95 : .75) : .15}); o.dot.setStyle({opacity: on ? .95 : .12}); o.pt.setStyle({opacity: on ? 1 : .3, fillOpacity: on ? .9 : .25}); if (k === c) { o.base.bringToFront(); o.dot.bringToFront(); } });
   document.querySelectorAll('#dlist button').forEach(b => b.classList.toggle('on', b.dataset.c === c)); }
 function diaSetView(v, fly){ diaView = v; document.querySelectorAll('#dview button').forEach(b => { b.classList.toggle('on', b.dataset.v === v); b.setAttribute('aria-pressed', b.dataset.v === v); });
   if (diaMap) diaMap.flyToBounds(DIA_B[v], {duration: fly && !reduce ? 1.1 : 0, padding:[10, 10]}); }
@@ -2709,12 +2711,15 @@ function initDia(){
   const Lf = window.L, el = $('diamap'); if (!el || diaMap) return;
   const ld = $('dload'); if (ld) ld.remove();
   diaMap = Lf.map('diamap', {scrollWheelZoom:false, zoomControl:true, worldCopyJump:false, minZoom:1, maxZoom:8, zoomSnap:.25});
-  Lf.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {subdomains:'abcd', maxZoom:19, attribution:'© OpenStreetMap contributors © CARTO'}).addTo(diaMap);
+  /* Esri dark gray base (same provider as the satellite layer above); if its tiles keep failing, switch to CARTO */
+  const esri = Lf.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {maxZoom:16, attribution:'Esri, HERE, Garmin, © OpenStreetMap contributors'}).addTo(diaMap);
+  let bad = 0; esri.on('tileerror', () => { if (++bad === 4) { diaMap.removeLayer(esri); Lf.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {subdomains:'abcd', maxZoom:19, attribution:'© OpenStreetMap contributors © CARTO'}).addTo(diaMap); } });
+  if ('ResizeObserver' in window) new ResizeObserver(() => diaMap && diaMap.invalidateSize()).observe(el);
   Lf.control.scale({metric:true, imperial:false, position:'bottomleft', maxWidth:120}).addTo(diaMap);
   diaMap.fitBounds(DIA_B[diaView], {padding:[10, 10]});
   const mx = DIA[0][1];
   DIA.filter(([c]) => DIA_LL[c]).slice().reverse().forEach(([c, v]) => { const pts = diaCurve(DIA_O, DIA_LL[c]), w = 1.6 + 12*Math.sqrt(v/mx);
-    const base = Lf.polyline(pts, {color:'#ff3b3e', weight:w, opacity:.6, lineCap:'round', className:'darc'}).addTo(diaMap);
+    const base = Lf.polyline(pts, {color:'#ff4447', weight:w, opacity:.75, lineCap:'round', className:'darc'}).addTo(diaMap);
     const dot = Lf.polyline(pts, {color:'#ffd9a8', weight:Math.max(2.5, w*.42), opacity:.95, lineCap:'round', interactive:false, className:'dfl'}).addTo(diaMap);
     const pt = Lf.circleMarker(DIA_LL[c], {radius:3 + 9*Math.sqrt(v/mx), color:'#ffd9a8', weight:1.5, fillColor:'#ff3b3e', fillOpacity:.9}).addTo(diaMap);
     [base, pt].forEach(o => { o.bindTooltip(() => diaTip(c, v), {className:'dtip', sticky:true, direction:'top'}); o.on('mouseover', () => diaHi(c)).on('mouseout', () => diaHi(null)).on('click', () => diaFocus(c)); });
