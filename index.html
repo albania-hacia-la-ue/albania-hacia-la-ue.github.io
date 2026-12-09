@@ -232,6 +232,17 @@ button:active{transform:scale(.95)}
 @keyframes pom{50%{transform:rotate(9deg)}}
 .mas>.in{position:relative;z-index:1}.snowc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 @media(prefers-reduced-motion:reduce){.tyhat .hat .pom{animation:none}}
+.xhat{position:absolute;left:-16px;top:-30px;z-index:6;width:52px;height:40px;padding:0;border:0;background:none;cursor:pointer;transform-origin:30% 90%;animation:xsway 2.6s ease-in-out infinite;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.xhat svg{display:block;width:100%;height:100%;overflow:visible}
+.xhat:hover{animation:xwig .5s ease-in-out infinite}
+.xhat:focus-visible{outline:2px solid #FFCC00;outline-offset:2px;border-radius:8px}
+.xhat.pop{animation:xpop .42s ease-in forwards}
+@keyframes xsway{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(-8deg) translateY(-3px)}}
+@keyframes xwig{0%,100%{transform:rotate(-26deg)}50%{transform:rotate(-4deg)}}
+@keyframes xpop{40%{transform:rotate(10deg) scale(1.35) translateY(-10px)}100%{transform:rotate(40deg) scale(.2) translateY(-60px);opacity:0}}
+.xtoast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:9999;max-width:min(92vw,520px);transform:translate(-50%,24px);opacity:0;pointer-events:none;background:#b3141a;color:#fff;font:600 15px/1.35 Inter,sans-serif;padding:12px 18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:center;transition:opacity .3s,transform .3s}
+.xtoast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.xhat,.xhat:hover{animation:none;transform:rotate(-16deg)}.xhat.pop{animation:none;opacity:0}.xtoast{transition:none}}
 @media(max-width:600px){.ty .hd{flex-wrap:wrap}}
 /* share buttons and toast */
 .shr{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:inherit;opacity:.55;transition:opacity .2s,background .2s;border-radius:99px}
@@ -2761,6 +2772,29 @@ function diaCountUp(){ if (reduce) return; diaCount = true; const el = $('diaN')
   const st = now => { const k = Math.min(1, (now - t0)/D), e = 1 - Math.pow(1 - k, 3); el.textContent = num(Math.round(DIA_TOT*e), 0, true); if (k < 1) requestAnimationFrame(st); else diaCount = false; };
   requestAnimationFrame(st); }
 new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { diaCountUp(); o.disconnect(); } }), {threshold:.4}).observe($('diaN'));
+
+/* ---------- Hidden Christmas surprise: a Santa hat that hides somewhere on the page; each catch sends it elsewhere (season only) ---------- */
+(function(){ if (!window.XMAS) return;
+  const SPOTS = [() => document.querySelector('.hero h1'), () => document.querySelector('#figs .fig:nth-child(4)'), () => document.querySelector('#dia .dbig'), () => document.querySelector('.cvr.rsp'), () => document.querySelector('.rlane.al .who')];
+  const HT = {es:{a:'Gorro de Papá Noel escondido',f:'¡Gorro atrapado! {n} de 5. Se ha escapado: búscalo más abajo.',e:'¡Gëzuar Krishtlindjet! Así se dice «Feliz Navidad» en albanés. Has atrapado los 5 gorros.'},
+   en:{a:'Hidden Santa hat',f:'Hat caught! {n} of 5. It got away: look further down.',e:'Gëzuar Krishtlindjet! That’s “Merry Christmas” in Albanian. You caught all 5 hats.'},
+   fr:{a:'Bonnet de père Noël caché',f:'Bonnet attrapé ! {n} sur 5. Il s’est échappé : cherchez plus bas.',e:'Gëzuar Krishtlindjet ! C’est « Joyeux Noël » en albanais. Vous avez attrapé les 5 bonnets.'},
+   ro:{a:'Căciulă de Moș Crăciun ascunsă',f:'Căciulă prinsă! {n} din 5. A fugit: caut-o mai jos.',e:'Gëzuar Krishtlindjet! Așa se spune „Crăciun fericit” în albaneză. Ai prins toate cele 5 căciuli.'},
+   it:{a:'Cappello di Babbo Natale nascosto',f:'Cappello preso! {n} su 5. È scappato: cercalo più in basso.',e:'Gëzuar Krishtlindjet! Si dice così «Buon Natale» in albanese. Hai preso tutti e 5 i cappelli.'}};
+  let k = 0, toastT = 0;
+  const hat = document.createElement('button'); hat.type = 'button'; hat.className = 'xhat';
+  hat.innerHTML = `<svg viewBox="-40 -62 100 74" aria-hidden="true">${TY_HAT}</svg>`;
+  const toast = document.createElement('div'); toast.className = 'xtoast'; toast.setAttribute('role', 'status'); document.body.appendChild(toast);
+  function attach(){ if (k >= SPOTS.length) { hat.remove(); return; } const t = SPOTS[k](); if (!t) return;
+    hat.setAttribute('aria-label', (HT[L] || HT.es).a);
+    if (hat.parentNode !== t) { if (getComputedStyle(t).position === 'static') t.style.position = 'relative'; t.appendChild(hat); } }
+  function say(msg, long){ toast.textContent = msg; toast.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('on'), long ? 6500 : 3800); }
+  hat.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); const T = HT[L] || HT.es;
+    hat.classList.add('pop'); k++;
+    setTimeout(() => { hat.classList.remove('pop'); hat.remove(); attach(); }, reduce ? 0 : 420);
+    say(k < SPOTS.length ? T.f.replace('{n}', k) : T.e, k >= SPOTS.length); });
+  attach(); setInterval(attach, 900);
+})();
 
 /* static texts and language */
 const LNAME = {es:'Español',en:'English',fr:'Français',ro:'Română',it:'Italiano'};
