@@ -34,8 +34,9 @@ Librerías externas: three.js r128, OrbitControls y Leaflet 1.9.4 (cdnjs y jsDel
 Las cifras están en el propio `index.html`, cada una con su fuente y año:
 
 - Comparador: constante `CI` (valores por país y campo `src`).
-- Simulador: constantes `CVH` (serie de Albania), `CVBG` y `CVP` (escenarios).
-- Cronología: constante `MSDOC` (documento oficial de cada hito).
+- Simulador: constantes `CVH` (serie de Albania), `CVBG`, `CVSP` (nivel de España, 92) y `CVP` (escenarios).
+- Cronología: constante `MSDOC` (documento oficial de cada hito) y `RCD` (fechas de España 1977-1986 y de Albania para «¿Cuánto tardó España?»).
+- Diáspora: constantes `DIA` (nacidos en Albania por país de residencia, ONU DESA International Migrant Stock 2024), `DIA_HIST` (1990-2024) y `DIA_RES` (población residente, INSTAT 1-1-2025).
 
 Al cambiar un dato hay que actualizar también su año en `src`.
 

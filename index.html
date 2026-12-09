@@ -532,9 +532,10 @@ footer b{color:#fff}
 .cvpre button{all:unset;cursor:pointer;font:600 12.5px Inter,sans-serif;padding:6px 11px;border-radius:99px;background:rgba(255,255,255,.1);color:#eef2fb;transition:background .2s,color .2s}
 .cvpre button:hover,.cvpre button:focus-visible{background:rgba(255,255,255,.2)}.cvpre button.on{background:#FFCC00;color:#111}
 .cvpd{min-height:2.9em;margin:4px 0 12px;font-size:13px;line-height:1.45;color:#b9c6e6}
-.cvres{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cvres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.cvres{grid-template-columns:1fr 1fr}.cvr.r100{grid-column:1/-1}}
 .cvr{background:rgba(0,0,0,.22);border-radius:14px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
-.cvr b{font:800 clamp(30px,3.4vw,40px)/1 Archivo,sans-serif;font-stretch:85%;color:#fff;font-variant-numeric:tabular-nums}
+.cvr b{font:800 clamp(26px,2.7vw,36px)/1 Archivo,sans-serif;font-stretch:85%;color:#fff;font-variant-numeric:tabular-nums}
 .cvr.r100 b{color:#FFCC00}.cvr span{font-size:13px;color:#dbe3f7;min-height:1.2em}.cvr small{font-size:12px;font-weight:700;color:#fff;margin-top:4px}.cvr em{font-style:normal;font-size:11.5px;color:#9fb0d6;line-height:1.35}
 .cvage{margin:12px 0 0;font-size:13.5px;color:#dbe3f7}
 .cvchart{min-width:0;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:8px}
@@ -548,6 +549,12 @@ footer b{color:#fff}
 #cvsvg .now{fill:#fff;stroke:#E41E20;stroke-width:3}#cvsvg .nl{fill:#fff;font-size:12.5px;font-weight:700}
 #cvsvg .bg{fill:#0d1f4f;stroke:#c6d2ef;stroke-width:2}#cvsvg .bl{fill:#c6d2ef;font-size:11.5px}
 #cvsvg .cx{stroke-width:1.2;stroke-dasharray:3 4}#cvsvg .cx.c75{stroke:#fff}#cvsvg .cx.c100{stroke:#FFCC00}
+#cvsvg .tsp{stroke:#ff8a7a;stroke-dasharray:2 5;stroke-linecap:round;stroke-width:2}
+#cvsvg .tl.spl{fill:#ff9d8f}
+#cvsvg .cx.csp{stroke:#ff8a7a}
+#cvsvg .cp.csp{fill:#0d1f4f;stroke:#ff8a7a}
+#cvsvg .cl.csp{fill:#ff9d8f}
+.cvr.rsp b{color:#ff9d8f}
 #cvsvg .cp{stroke-width:3}#cvsvg .cp.c75{fill:#0d1f4f;stroke:#fff}#cvsvg .cp.c100{fill:#0d1f4f;stroke:#FFCC00}
 #cvsvg .cl{font:800 15px Archivo,sans-serif}#cvsvg .cl.c75{fill:#fff}#cvsvg .cl.c100{fill:#FFCC00}
 #cvsvg .lg{fill:#c6d2ef;font-size:12px}#cvsvg .lh{fill:#ff4d4f}#cvsvg .lp{fill:#FFCC00}
@@ -608,6 +615,104 @@ footer b{color:#fff}
 
 /* route timeline */
 .route{background:var(--bg)}
+/* ---- ¿Cuánto tardó España? ---- */
+.race{margin-top:clamp(28px,4vw,48px);background:var(--panel);border:1px solid var(--rule);border-radius:18px;padding:clamp(18px,3vw,30px)}
+.race h3{font:800 clamp(24px,2.8vw,32px)/1.1 Archivo,sans-serif;font-stretch:88%;margin:0 0 6px;letter-spacing:-.01em}
+.race>p.rl{color:var(--mute);margin:0 0 18px;font-size:16px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin-bottom:10px}
+.rkey i{display:inline-block;width:22px;height:10px;border-radius:3px;vertical-align:-1px;margin-right:6px;background:var(--mute)}
+.rkey i.k1{opacity:.35}.rkey i.k2{opacity:1}.rkey i.k3{background:none;border-top:2px dashed var(--al);height:0;border-radius:0;vertical-align:3px}
+.rlane{display:grid;grid-template-columns:minmax(150px,210px) minmax(0,1fr);gap:16px;align-items:center;padding:22px 0;border-top:1px solid var(--rule)}
+.rlane .who b{display:block;white-space:nowrap;font:800 clamp(30px,3.4vw,44px)/1 Archivo,sans-serif;font-stretch:85%;font-variant-numeric:tabular-nums}
+.rlane .who small{display:block;font-size:13px;font-weight:700;letter-spacing:.02em}
+.rlane .who span{display:block;font-size:13.5px;color:var(--mute);margin-top:4px}
+.rlane.sp .who b,.rlane.sp .who small{color:light-dark(#9a7400,#e3b52a)}
+.rlane.al .who b,.rlane.al .who small{color:var(--al)}
+.rtrack{position:relative;height:96px}
+.rbar{position:absolute;left:0;right:0;top:40px;height:16px}
+.rseg{position:absolute;top:0;height:16px;width:0;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.race.in .rseg{width:var(--w)}
+.rseg.s1{left:0;border-radius:8px 0 0 8px;opacity:.38}
+.rseg.s2{border-radius:0 8px 8px 0;transition-delay:.9s}
+.sp .rseg{background:light-dark(#C99700,#e3b52a)}.al .rseg{background:var(--al)}
+.al .rseg.s2{background:repeating-linear-gradient(-45deg,var(--al) 0 8px,#ff5a5c 8px 16px);background-size:22.6px 22.6px;animation:rstripe 1.2s linear infinite}
+@keyframes rstripe{to{background-position:22.6px 0}}
+.rgoal{position:absolute;top:47px;height:0;border-top:2px dashed var(--al);opacity:0;transition:opacity .6s 2s}
+.race.in .rgoal{opacity:.7}
+.rm{position:absolute;font-size:11.5px;line-height:1.2;white-space:nowrap;color:var(--mute);opacity:0;transition:opacity .5s}
+.race.in .rm{opacity:1}
+.rm b{display:block;color:var(--ink);font-weight:700}
+.rm.up{bottom:62px}.rm.dn{top:62px}
+.rm::before{content:'';position:absolute;left:0;width:1px;height:8px;background:currentColor}
+.rm.up::before{bottom:-12px}.rm.dn::before{top:-12px}
+.rm.end{transform:translateX(-100%);text-align:right}.rm.end::before{left:auto;right:0}
+.rstar{position:absolute;top:36px;width:24px;height:24px;margin-left:-6px;color:#FFCC00;opacity:0;transform:scale(.3);transition:opacity .4s 1.9s,transform .5s 1.9s cubic-bezier(.3,1.6,.5,1)}
+.race.in .rstar{opacity:1;transform:none}
+.rnow{position:absolute;top:38px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#fff;border:4px solid var(--al);opacity:0;transition:opacity .4s 1.9s}
+.race.in .rnow{opacity:1}
+.rnow::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--al);animation:rping 1.8s ease-out infinite}
+@keyframes rping{from{transform:scale(.5);opacity:1}to{transform:scale(1.6);opacity:0}}
+.rax{position:relative;height:22px;margin-left:226px;border-top:1px solid var(--rule);font-size:12px;color:var(--mute)}
+.rax span{position:absolute;top:4px;white-space:nowrap;transform:translateX(-50%)}
+.rax span:first-child{transform:none}.rax span:last-child{transform:translateX(-100%)}
+.rfacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.rfacts p{margin:0;background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;font-size:15px}
+.rfacts p b{font-variant-numeric:tabular-nums}
+.race .src{margin-top:14px}
+@media (max-width:640px){.rlane{grid-template-columns:1fr;gap:6px;padding:16px 0}.rax{margin-left:0}.rfacts{grid-template-columns:1fr}.rm{font-size:10.5px}.rm.hide-n{display:none}}
+@media (prefers-reduced-motion:reduce){.rseg,.rgoal,.rm,.rstar,.rnow{transition:none!important}.al .rseg.s2,.rnow::after{animation:none}}
+/* ---- Diáspora ---- */
+.dia{background:radial-gradient(110% 80% at 15% 0%,#2a0d14 0%,#120b18 45%,#07090f 100%);color:#f1f2f6}
+.dia .lede{color:#cfd3de;max-width:62ch}.dia .src{color:#9aa1b2}
+.dhead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:end}
+.dbig>b{display:block;font:800 clamp(52px,7vw,88px)/.95 Archivo,sans-serif;font-stretch:82%;letter-spacing:-.02em;color:#ff4d4f;font-variant-numeric:tabular-nums}
+.dbig>span{display:block;font-size:15px;color:#e6e8ee;margin-top:6px;max-width:34ch}
+.dvs{margin-top:14px;display:grid;gap:6px;font-size:12.5px;color:#cfd3de}
+.dvs .vr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.dvs .vb{height:12px;border-radius:6px;background:#3a3f4d;position:relative;overflow:hidden}
+.dvs .vb i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:#c9ced9}
+.dvs .vr.out .vb i{background:#ff4d4f}
+.dvs .vl{grid-column:1/-1;margin-bottom:-3px}
+.dvs .vl b{color:#fff}
+.dvs p{margin:4px 0 0;color:#fff;font-weight:600;font-size:14px}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;margin-top:22px;align-items:start}
+.dmapw{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#0b0d12}
+#diamap{height:clamp(400px,58vh,600px);background:#0b0d12}
+.dload{position:absolute;inset:0;display:grid;place-items:center;color:#9aa1b2;font-size:14px}
+.dview{position:absolute;top:12px;right:12px;z-index:500;display:flex;background:rgba(10,12,18,.82);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px}
+.dview button{appearance:none;border:0;background:transparent;color:#cfd3de;font:600 13px Inter,sans-serif;padding:6px 14px;border-radius:999px;cursor:pointer}
+.dview button.on{background:#ff4d4f;color:#fff}
+.dview button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.dside h3{font-size:16px;margin:0 0 8px;color:#fff}
+.dlist{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.dlist button,.dlist .oth{appearance:none;width:100%;display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:2px 8px;align-items:center;text-align:left;background:transparent;border:0;border-radius:10px;padding:6px 8px;color:#e6e8ee;font:inherit;font-size:14px;cursor:pointer}
+.dlist .oth{cursor:default;color:#9aa1b2}
+.dlist button:hover,.dlist button.on,.dlist button:focus-visible{background:rgba(255,77,79,.14);outline:none}
+.dlist .rk{color:#7d8496;font-size:12px;font-variant-numeric:tabular-nums}
+.dlist .nm{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dlist .vv{font-variant-numeric:tabular-nums;font-size:13px;color:#cfd3de}
+.dlist .br{grid-column:2/-1;height:5px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.dlist .br i{display:block;height:100%;background:#ff4d4f;border-radius:3px}
+.dlist .oth .br i{background:#596074}
+.dgrow{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}
+.dgrow h4{margin:0 0 6px;font-size:14px;color:#fff}
+.dgrow svg{display:block;width:100%;height:auto;font-family:Inter,sans-serif}
+.dgrow p{margin:6px 0 0;font-size:13px;color:#cfd3de}
+#dgrow .gb{fill:#ff4d4f}#dgrow .gb.o{fill:#7a2a33}
+#dgrow text{fill:#aab0bf;font-size:11px}#dgrow text.v{fill:#fff;font-weight:700}
+.dia .vd{margin-top:16px}
+.dtip{background:#11131a!important;color:#f1f2f6!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:10px!important;box-shadow:0 8px 24px rgba(0,0,0,.4)!important;font:13px Inter,sans-serif!important;padding:8px 10px!important}
+.dtip::before{display:none}
+.dtip b{display:block;font-size:14px;margin-bottom:2px}
+.darc{transition:stroke-opacity .2s}
+.dfl{stroke-dasharray:1 24;animation:dflow 1.5s linear infinite;pointer-events:none}
+@keyframes dflow{to{stroke-dashoffset:-25}}
+.dorig{width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid #E41E20;box-shadow:0 0 0 6px rgba(228,30,32,.25),0 0 22px 6px rgba(228,30,32,.55)}
+#diamap .leaflet-control-attribution{background:rgba(10,12,18,.75);color:#9aa1b2}
+#diamap .leaflet-control-attribution a{color:#cfd3de}
+#diamap .leaflet-control-scale-line{background:rgba(10,12,18,.7);color:#cfd3de;border-color:#cfd3de}
+@media (max-width:900px){.dhead{grid-template-columns:1fr;align-items:start}.dgrid{grid-template-columns:1fr}#diamap{height:400px}}
+@media (prefers-reduced-motion:reduce){.dfl{animation:none;stroke-dasharray:none;stroke-opacity:0}}
 .rlist{list-style:none;margin:26px 0 0;padding:0;position:relative}
 .rlist:before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:4px;border-radius:4px;background:linear-gradient(var(--al) 0 var(--past,80%),transparent var(--past,80%));}
 .rlist:after{content:"";position:absolute;left:9px;top:var(--past,80%);bottom:8px;width:4px;background:repeating-linear-gradient(var(--eu) 0 8px,transparent 8px 16px)}
@@ -979,6 +1084,21 @@ footer b{color:#fff}
   <div class="figs" id="figs"></div>
 </div></section>
 
+<section class="band dia" id="dia"><div class="in">
+  <div class="dhead">
+    <div><h2 id="diaH"></h2><p class="lede" id="diaLede"></p></div>
+    <div class="dbig"><b id="diaN">1.216.628</b><span id="diaNs"></span>
+      <div class="dvs" id="dvs"></div></div>
+  </div>
+  <div class="dgrid">
+    <div class="dmapw"><div id="diamap" role="region"><div class="dload" id="dload"></div></div><div class="dview" id="dview" role="group"></div></div>
+    <div class="dside"><h3 id="diaLH"></h3><ol class="dlist" id="dlist"></ol>
+      <div class="dgrow"><h4 id="diaGH"></h4><svg id="dgrow" viewBox="0 0 320 120" role="img"></svg><p id="diaGrow"></p></div></div>
+  </div>
+  <div id="diaData"></div>
+  <p class="src" id="diaNote"></p>
+</div></section>
+
 <section class="band tur" id="tur"><div class="in">
   <h2 id="turH"></h2>
   <div class="board" role="region" id="board">
@@ -1012,6 +1132,7 @@ footer b{color:#fff}
   <h2 data-t="routeH"></h2>
   <p class="lede" data-t="routeLede"></p>
   <ol class="rlist" id="rlist"></ol>
+  <div class="race" id="race"></div>
 </div></section>
 
 <section class="band eu" id="adh"><div class="in">
@@ -1822,43 +1943,49 @@ function dataPanel(el, head, rows, file, disp){
 }
 /* ---------- convergence calculator: GDP per capita in PPS, EU-27 = 100 (Eurostat tec00114) ---------- */
 const CVH = {2014:30,2015:30,2016:30,2017:30,2018:30,2019:30,2020:30,2021:31,2022:33,2023:38,2024:42,2025:43};
-const CVBG = 68, CVY0 = 2025, CVV0 = 43;
+const CVBG = 68, CVY0 = 2025, CVV0 = 43, CVSP = 92;
+const CVSPT = {es:{rsp:'Nivel de España',rspd:'92 en 2025 (Eurostat)',sp:'España'},
+ en:{rsp:'Spain’s level',rspd:'92 in 2025 (Eurostat)',sp:'Spain'},
+ fr:{rsp:'Niveau de l’Espagne',rspd:'92 en 2025 (Eurostat)',sp:'Espagne'},
+ ro:{rsp:'Nivelul Spaniei',rspd:'92 în 2025 (Eurostat)',sp:'Spania'},
+ it:{rsp:'Livello della Spagna',rspd:'92 nel 2025 (Eurostat)',sp:'Spagna'}};
 const CVP = [{k:'p1',a:3.3,e:1.8},{k:'p2',a:5.0,e:1.8},{k:'p3',a:10.3,e:1.8}];
 const CVT = {
- es:{h:'¿Cuándo alcanzaría Albania a la UE?',lede:'Juega con el crecimiento anual de la renta por habitante de Albania y de la UE y mira en qué año llegaría al 75 % y al 100 % de la media europea. Es una simulación, no una previsión.',
+ es:{h:'¿Cuándo alcanzaría Albania a la UE?',lede:'Juega con el crecimiento anual de la renta por habitante de Albania y de la UE y mira en qué año llegaría al 75 %, al nivel de España (92) y al 100 % de la media europea. Es una simulación, no una previsión.',
   a:'Crecimiento anual de Albania',e:'Crecimiento anual de la UE',pre:'Escenarios',p1:'Ritmo 2014-2024',p2:'Ritmo de Bulgaria',p3:'Ritmo 2021-2025',
   p1d:'Crecimiento real medio del PIB, 3,3 % frente a 1,8 % (tabla 1 del informe).',p2d:'Lo que avanzó Bulgaria entre 2014 y 2025: del 48 % al 68 % de la media de la UE.',p3d:'El salto reciente, del 31 % al 43 %, en parte por la revisión del censo de 2023: difícil de sostener.',
   r75:'75 % de la media de la UE',r75d:'Umbral de la política de cohesión para las regiones menos desarrolladas',r100:'100 % · la media de la UE',in:'dentro de {n} años',never:'Nunca',neverd:'Con estos ritmos la distancia no se reduce',already:'Ya superado',
   age:'Quien hoy tenga 22 años tendría {n} cuando Albania llegue al 75 %.',hist:'Eurostat 2014-2025',proj:'Simulación',bg:'Bulgaria hoy',goal:'Objetivo de cerrar las negociaciones',
-  note:'Fuente: Eurostat (tec00114), PIB per cápita en paridad de poder adquisitivo, UE-27 = 100, 2014-2025. Simulación: cada año, el índice de Albania avanza la diferencia entre ambos ritmos, como en el apartado 2.1.2 del informe. No es una previsión.',aria:'Gráfico: índice de PIB per cápita en PPA de Albania, real y simulado'},
- en:{h:'When would Albania catch up with the EU?',lede:'Play with the yearly growth of income per head in Albania and in the EU, and see in which year Albania would reach 75% and 100% of the EU average. It is a simulation, not a forecast.',
+  note:'Fuente: Eurostat (tec00114), PIB per cápita en paridad de poder adquisitivo, UE-27 = 100, 2014-2025; España, 92 en 2025 (misma tabla), que se mantiene fijo como referencia. Simulación: cada año, el índice de Albania avanza la diferencia entre ambos ritmos, como en el apartado 2.1.2 del informe. No es una previsión.',aria:'Gráfico: índice de PIB per cápita en PPA de Albania, real y simulado'},
+ en:{h:'When would Albania catch up with the EU?',lede:'Play with the yearly growth of income per head in Albania and in the EU, and see in which year Albania would reach 75%, Spain’s level (92) and 100% of the EU average. It is a simulation, not a forecast.',
   a:'Albania’s yearly growth',e:'EU yearly growth',pre:'Scenarios',p1:'2014-2024 pace',p2:'Bulgaria’s pace',p3:'2021-2025 pace',
   p1d:'Average real GDP growth, 3.3% against 1.8% (table 1 of the paper).',p2d:'How far Bulgaria moved between 2014 and 2025: from 48% to 68% of the EU average.',p3d:'The recent jump, from 31% to 43%, partly due to the 2023 census revision: hard to sustain.',
   r75:'75% of the EU average',r75d:'Cohesion policy threshold for less developed regions',r100:'100% · the EU average',in:'in {n} years',never:'Never',neverd:'At these rates the gap does not close',already:'Already reached',
   age:'Someone who is 22 today would be {n} when Albania reaches 75%.',hist:'Eurostat 2014-2025',proj:'Simulation',bg:'Bulgaria today',goal:'Target to close negotiations',
-  note:'Source: Eurostat (tec00114), GDP per capita in purchasing power standards, EU-27 = 100, 2014-2025. Simulation: each year Albania’s index moves by the gap between both rates, as in section 2.1.2 of the paper. It is not a forecast.',aria:'Chart: Albania’s GDP per capita in PPS, actual and simulated'},
- fr:{h:'Quand l’Albanie rattraperait-elle l’UE ?',lede:'Jouez avec la croissance annuelle du revenu par habitant de l’Albanie et de l’UE, et voyez en quelle année l’Albanie atteindrait 75 % puis 100 % de la moyenne européenne. C’est une simulation, pas une prévision.',
+  note:'Source: Eurostat (tec00114), GDP per capita in purchasing power standards, EU-27 = 100, 2014-2025; Spain, 92 in 2025 (same table), held fixed as a benchmark. Simulation: each year Albania’s index moves by the gap between both rates, as in section 2.1.2 of the paper. It is not a forecast.',aria:'Chart: Albania’s GDP per capita in PPS, actual and simulated'},
+ fr:{h:'Quand l’Albanie rattraperait-elle l’UE ?',lede:'Jouez avec la croissance annuelle du revenu par habitant de l’Albanie et de l’UE, et voyez en quelle année l’Albanie atteindrait 75 %, le niveau de l’Espagne (92) puis 100 % de la moyenne européenne. C’est une simulation, pas une prévision.',
   a:'Croissance annuelle de l’Albanie',e:'Croissance annuelle de l’UE',pre:'Scénarios',p1:'Rythme 2014-2024',p2:'Rythme de la Bulgarie',p3:'Rythme 2021-2025',
   p1d:'Croissance réelle moyenne du PIB, 3,3 % contre 1,8 % (tableau 1 du rapport).',p2d:'La progression de la Bulgarie entre 2014 et 2025 : de 48 % à 68 % de la moyenne de l’UE.',p3d:'Le bond récent, de 31 % à 43 %, dû en partie à la révision du recensement de 2023 : difficile à tenir.',
   r75:'75 % de la moyenne de l’UE',r75d:'Seuil de la politique de cohésion pour les régions les moins développées',r100:'100 % · la moyenne de l’UE',in:'dans {n} ans',never:'Jamais',neverd:'À ces rythmes, l’écart ne se réduit pas',already:'Déjà atteint',
   age:'Quelqu’un qui a 22 ans aujourd’hui en aurait {n} quand l’Albanie atteindra 75 %.',hist:'Eurostat 2014-2025',proj:'Simulation',bg:'Bulgarie aujourd’hui',goal:'Objectif de clôture des négociations',
-  note:'Source : Eurostat (tec00114), PIB par habitant en standards de pouvoir d’achat, UE-27 = 100, 2014-2025. Simulation : chaque année, l’indice de l’Albanie progresse de l’écart entre les deux rythmes, comme dans la section 2.1.2 du rapport. Ce n’est pas une prévision.',aria:'Graphique : PIB par habitant en SPA de l’Albanie, réel et simulé'},
- ro:{h:'Când ar ajunge Albania din urmă UE?',lede:'Modifică creșterea anuală a venitului pe locuitor în Albania și în UE și vezi în ce an Albania ar atinge 75 % și 100 % din media europeană. Este o simulare, nu o prognoză.',
+  note:'Source : Eurostat (tec00114), PIB par habitant en standards de pouvoir d’achat, UE-27 = 100, 2014-2025 ; Espagne, 92 en 2025 (même tableau), maintenu fixe comme repère. Simulation : chaque année, l’indice de l’Albanie progresse de l’écart entre les deux rythmes, comme dans la section 2.1.2 du rapport. Ce n’est pas une prévision.',aria:'Graphique : PIB par habitant en SPA de l’Albanie, réel et simulé'},
+ ro:{h:'Când ar ajunge Albania din urmă UE?',lede:'Modifică creșterea anuală a venitului pe locuitor în Albania și în UE și vezi în ce an Albania ar atinge 75 %, nivelul Spaniei (92) și 100 % din media europeană. Este o simulare, nu o prognoză.',
   a:'Creșterea anuală a Albaniei',e:'Creșterea anuală a UE',pre:'Scenarii',p1:'Ritmul 2014-2024',p2:'Ritmul Bulgariei',p3:'Ritmul 2021-2025',
   p1d:'Creșterea reală medie a PIB, 3,3 % față de 1,8 % (tabelul 1 din raport).',p2d:'Cât a avansat Bulgaria între 2014 și 2025: de la 48 % la 68 % din media UE.',p3d:'Saltul recent, de la 31 % la 43 %, datorat parțial revizuirii recensământului din 2023: greu de susținut.',
   r75:'75 % din media UE',r75d:'Pragul politicii de coeziune pentru regiunile mai puțin dezvoltate',r100:'100 % · media UE',in:'peste {n} ani',never:'Niciodată',neverd:'La aceste ritmuri, decalajul nu se reduce',already:'Deja atins',
   age:'Cineva care are azi 22 de ani ar avea {n} când Albania ajunge la 75 %.',hist:'Eurostat 2014-2025',proj:'Simulare',bg:'Bulgaria azi',goal:'Obiectivul de a încheia negocierile',
-  note:'Sursa: Eurostat (tec00114), PIB pe locuitor în standarde ale puterii de cumpărare, UE-27 = 100, 2014-2025. Simulare: în fiecare an, indicele Albaniei avansează cu diferența dintre cele două ritmuri, ca în secțiunea 2.1.2 a raportului. Nu este o prognoză.',aria:'Grafic: PIB pe locuitor în SPC al Albaniei, real și simulat'},
- it:{h:'Quando raggiungerebbe l’UE l’Albania?',lede:'Gioca con la crescita annua del reddito pro capite dell’Albania e dell’UE e guarda in che anno l’Albania arriverebbe al 75 % e al 100 % della media europea. È una simulazione, non una previsione.',
+  note:'Sursa: Eurostat (tec00114), PIB pe locuitor în standarde ale puterii de cumpărare, UE-27 = 100, 2014-2025; Spania, 92 în 2025 (același tabel), menținut fix ca reper. Simulare: în fiecare an, indicele Albaniei avansează cu diferența dintre cele două ritmuri, ca în secțiunea 2.1.2 a raportului. Nu este o prognoză.',aria:'Grafic: PIB pe locuitor în SPC al Albaniei, real și simulat'},
+ it:{h:'Quando raggiungerebbe l’UE l’Albania?',lede:'Gioca con la crescita annua del reddito pro capite dell’Albania e dell’UE e guarda in che anno l’Albania arriverebbe al 75 %, al livello della Spagna (92) e al 100 % della media europea. È una simulazione, non una previsione.',
   a:'Crescita annua dell’Albania',e:'Crescita annua dell’UE',pre:'Scenari',p1:'Ritmo 2014-2024',p2:'Ritmo della Bulgaria',p3:'Ritmo 2021-2025',
   p1d:'Crescita reale media del PIL, 3,3 % contro 1,8 % (tabella 1 del rapporto).',p2d:'Quanto è avanzata la Bulgaria tra il 2014 e il 2025: dal 48 % al 68 % della media UE.',p3d:'Il salto recente, dal 31 % al 43 %, in parte dovuto alla revisione del censimento del 2023: difficile da mantenere.',
   r75:'75 % della media UE',r75d:'Soglia della politica di coesione per le regioni meno sviluppate',r100:'100 % · la media UE',in:'tra {n} anni',never:'Mai',neverd:'A questi ritmi il divario non si riduce',already:'Già raggiunto',
   age:'Chi oggi ha 22 anni ne avrebbe {n} quando l’Albania arriva al 75 %.',hist:'Eurostat 2014-2025',proj:'Simulazione',bg:'Bulgaria oggi',goal:'Obiettivo di chiudere i negoziati',
-  note:'Fonte: Eurostat (tec00114), PIL pro capite in standard di potere d’acquisto, UE-27 = 100, 2014-2025. Simulazione: ogni anno l’indice dell’Albania avanza della differenza tra i due ritmi, come nella sezione 2.1.2 del rapporto. Non è una previsione.',aria:'Grafico: PIL pro capite in SPA dell’Albania, reale e simulato'}
+  note:'Fonte: Eurostat (tec00114), PIL pro capite in standard di potere d’acquisto, UE-27 = 100, 2014-2025; Spagna, 92 nel 2025 (stessa tabella), tenuto fisso come riferimento. Simulazione: ogni anno l’indice dell’Albania avanza della differenza tra i due ritmi, come nella sezione 2.1.2 del rapporto. Non è una previsione.',aria:'Grafico: PIL pro capite in SPA dell’Albania, reale e simulato'}
 };
 let cvA = 3.3, cvE = 1.8, cvShown = null, cvAnim = 0;
 const cvYears = (a, e, T) => { const d = (a - e)/100; if (CVV0 >= T) return 0; if (d <= 0) return Infinity; return Math.log(T/CVV0)/Math.log(1 + d); };
 
+Object.keys(CVSPT).forEach(l => Object.assign(CVT[l], CVSPT[l]));
 function renderConv(){
   const T = CVT[L] || CVT.es, el = $('conv'); if (!el) return;
   $('cvH').textContent = T.h; $('cvLede').textContent = T.lede; $('cvNote').textContent = T.note;
@@ -1869,6 +1996,7 @@ function renderConv(){
    <div class="cvpre"><span>${T.pre}</span>${CVP.map(p => `<button type="button" data-p="${p.k}" title="${T[p.k+'d']}">${T[p.k]}</button>`).join('')}</div>
    <p class="cvpd" id="cvpd"></p>
    <div class="cvres"><div class="cvr r75"><b id="cvY75"></b><span id="cvN75"></span><small>${T.r75}</small><em>${T.r75d}</em></div>
+   <div class="cvr rsp"><b id="cvYsp"></b><span id="cvNsp"></span><small>${T.rsp}</small><em>${T.rspd}</em></div>
    <div class="cvr r100"><b id="cvY100"></b><span id="cvN100"></span><small>${T.r100}</small></div></div>
    <p class="cvage" id="cvAge"></p>`;
   const sa = $('cvA'), se = $('cvE');
@@ -1889,7 +2017,7 @@ function cvUpd(fast){
     if (!isFinite(n) || n > 400) { $(yEl).textContent = T.never; $(nEl).textContent = T.neverd; return; }
     const yrs = Math.round(n); $(yEl).textContent = CVY0 + yrs; $(nEl).textContent = T.in.replace('{n}', yrs); };
   const n75 = cvYears(cvA, cvE, 75), n100 = cvYears(cvA, cvE, 100);
-  put(n75, 'cvY75', 'cvN75'); put(n100, 'cvY100', 'cvN100');
+  put(n75, 'cvY75', 'cvN75'); put(cvYears(cvA, cvE, CVSP), 'cvYsp', 'cvNsp'); put(n100, 'cvY100', 'cvN100');
   $('cvAge').textContent = isFinite(n75) && n75 > 0 && n75 < 120 ? T.age.replace('{n}', 22 + Math.round(n75)) : '';
   /* animate the chart from what is shown to the new scenario */
   const to = {d: (cvA - cvE)/100, xmax: cvXmax(n100, n75)}, from = cvShown || to;
@@ -1912,6 +2040,7 @@ function cvDraw(s, T){
   for (let y = Math.ceil(x0/stepY)*stepY; y <= x1; y += stepY) g += `<text class="ax" x="${X(y)}" y="${H-m.b+20}" text-anchor="${y + stepY > x1 ? 'end' : 'middle'}">${y}</text>`;
   /* thresholds */
   g += `<line class="th t75" x1="${m.l}" x2="${W-m.r}" y1="${Y(75)}" y2="${Y(75)}"/><text class="tl" x="${m.l+8}" y="${Y(75)-7}">75 %</text>`;
+ g += `<line class="th tsp" x1="${m.l}" x2="${W-m.r}" y1="${Y(CVSP)}" y2="${Y(CVSP)}"/><text class="tl spl" x="${W-m.r-4}" y="${Y(CVSP)+16}" text-anchor="end">${T.sp} · ${CVSP}</text>`;
   g += `<line class="th t100" x1="${m.l}" x2="${W-m.r}" y1="${Y(100)}" y2="${Y(100)}"/><text class="tl gold" x="${m.l+8}" y="${Y(100)-7}">100 · ${T.r100.split(' · ')[1] || 'UE'}</text>`;
   /* 2027: accession target */
   g += `<line class="goal" x1="${X(2027)}" x2="${X(2027)}" y1="${Y(100)}" y2="${H-m.b}"/><text class="gl2" x="${X(2027)+6}" y="${H-m.b-8}">2027 · ${T.goal}</text>`;
@@ -1926,7 +2055,7 @@ function cvDraw(s, T){
   /* Bulgaria today */
   g += `<circle class="bg" cx="${X(CVY0)}" cy="${Y(CVBG)}" r="4.5"/><text class="bl" x="${X(CVY0)+9}" y="${Y(CVBG)+4}">${T.bg} · ${CVBG}</text>`;
   /* crossings */
-  [[75, 'c75'], [100, 'c100']].forEach(([v, c]) => { if (s.d <= 0) return; const n = Math.log(v/CVV0)/Math.log(1 + s.d), y = CVY0 + n; if (y > x1) return;
+  [[75, 'c75'], [CVSP, 'csp'], [100, 'c100']].forEach(([v, c]) => { if (s.d <= 0) return; const n = Math.log(v/CVV0)/Math.log(1 + s.d), y = CVY0 + n; if (y > x1) return;
     g += `<line class="cx ${c}" x1="${X(y)}" x2="${X(y)}" y1="${Y(v)}" y2="${H-m.b}"/><circle class="cp ${c}" cx="${X(y)}" cy="${Y(v)}" r="7"/><text class="cl ${c}" x="${X(y)}" y="${Y(v)-14}" text-anchor="middle">${CVY0 + Math.round(n)}</text>`; });
   g += `<text class="lg" x="${m.l}" y="14"><tspan class="lh">━</tspan> ${T.hist}   <tspan class="lp">┅</tspan> ${T.proj}</text>`;
   svg.innerHTML = g;
@@ -2465,10 +2594,168 @@ window.SRI = {'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js
  'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css':'sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb'};
 window.sriTag = (el, u) => { if (window.SRI[u]) { el.integrity = window.SRI[u]; el.crossOrigin = 'anonymous'; } return el; };
 function loadCSS(h){ const l=document.createElement('link'); l.rel='stylesheet'; window.sriTag(l,h); l.href=h; document.head.appendChild(l); }
-const wxIO = new IntersectionObserver(es => { if (es[0].isIntersecting) { wxIO.disconnect();
-  loadCSS('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css');
-  const sc = document.createElement('script'); window.sriTag(sc, 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'; sc.onload = initWX; document.head.appendChild(sc); } }, {rootMargin:'800px 0px'});
+let lfP = null;
+function needLeaflet(){ if (window.L && window.L.map) return Promise.resolve(window.L);
+  if (!lfP) lfP = new Promise((res, rej) => { loadCSS('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css');
+    const u = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js', sc = document.createElement('script'); window.sriTag(sc, u); sc.src = u; sc.onload = () => res(window.L); sc.onerror = rej; document.head.appendChild(sc); });
+  return lfP; }
+const wxIO = new IntersectionObserver(es => { if (es[0].isIntersecting) { wxIO.disconnect(); needLeaflet().then(initWX).catch(() => {}); } }, {rootMargin:'800px 0px'});
 wxIO.observe($('wx'));
+const diaIO = new IntersectionObserver(es => { if (es[0].isIntersecting) { diaIO.disconnect(); needLeaflet().then(initDia).catch(() => {}); } }, {rootMargin:'600px 0px'});
+diaIO.observe($('dia'));
+
+/* ---------- ¿Cuánto tardó España? Spain 1977-1986 vs Albania 2009-today, years since application ---------- */
+const RCD = {sp:{app:[1977,6,28],neg:[1979,1,5],acc:[1986,0,1]}, al:{app:[2009,3,28],cand:[2014,5,27],neg:[2022,6,19],goal:[2027,11,31]}};
+const RCT = {
+ es:{h:'¿Cuánto tardó España?',lede:'El mismo camino a escala real. Los años se cuentan desde la solicitud de adhesión.',sp:'España',al:'Albania',yrs:'{n} años',spS:'de la solicitud a la adhesión',alS:'desde la solicitud, y sigue negociando',k1:'Antes de abrir las negociaciones',k2:'Negociación hasta la adhesión',app:'Solicitud',cand:'Candidata',neg:'Negociaciones',acc:'Adhesión',now:'Hoy',goal:'Objetivo: cerrar las negociaciones en 2027',ax:'años',
+  f1:'Hasta sentarse a negociar: <b>España {a}</b> años; <b>Albania {b}</b>.',f2:'De abrir negociaciones a entrar, España tardó <b>{a}</b> años. Albania lleva <b>{b}</b> negociando.',
+  note:'La comparación tiene límites: España negoció con una Comunidad de nueve miembros (diez desde 1981) y antes de los criterios de Copenhague (1993); Albania negocia con veintisiete Estados y con la metodología revisada de 2020, que empieza por el Estado de derecho. Fuentes: Ministerio de Asuntos Exteriores, CVCE y EUR-Lex (España); Consejo de la UE y Comisión Europea (Albania).'},
+ en:{h:'How long did Spain take?',lede:'The same road at true scale. Years are counted from the membership application.',sp:'Spain',al:'Albania',yrs:'{n} years',spS:'from application to accession',alS:'since applying, and still negotiating',k1:'Before negotiations opened',k2:'Negotiations up to accession',app:'Application',cand:'Candidate',neg:'Negotiations',acc:'Accession',now:'Today',goal:'Goal: close negotiations in 2027',ax:'years',
+  f1:'Until talks opened: <b>Spain {a}</b> years; <b>Albania {b}</b>.',f2:'From opening talks to joining, Spain took <b>{a}</b> years. Albania has been negotiating for <b>{b}</b>.',
+  note:'The comparison has limits: Spain negotiated with a Community of nine members (ten from 1981) and before the Copenhagen criteria (1993); Albania negotiates with twenty-seven states under the revised 2020 methodology, which starts with the rule of law. Sources: Spanish Ministry of Foreign Affairs, CVCE and EUR-Lex (Spain); Council of the EU and European Commission (Albania).'},
+ fr:{h:'Combien de temps a mis l’Espagne ?',lede:'Le même chemin à l’échelle réelle. Les années sont comptées depuis la demande d’adhésion.',sp:'Espagne',al:'Albanie',yrs:'{n} ans',spS:'de la demande à l’adhésion',alS:'depuis la demande, et elle négocie toujours',k1:'Avant l’ouverture des négociations',k2:'Négociations jusqu’à l’adhésion',app:'Demande',cand:'Candidate',neg:'Négociations',acc:'Adhésion',now:'Aujourd’hui',goal:'Objectif : clore les négociations en 2027',ax:'ans',
+  f1:'Jusqu’à l’ouverture des négociations : <b>Espagne {a}</b> ans ; <b>Albanie {b}</b>.',f2:'De l’ouverture des négociations à l’adhésion, l’Espagne a mis <b>{a}</b> ans. L’Albanie négocie depuis <b>{b}</b> ans.',
+  note:'La comparaison a ses limites : l’Espagne a négocié avec une Communauté de neuf membres (dix à partir de 1981) et avant les critères de Copenhague (1993) ; l’Albanie négocie avec vingt-sept États et selon la méthodologie révisée de 2020, qui commence par l’État de droit. Sources : ministère espagnol des Affaires étrangères, CVCE et EUR-Lex (Espagne) ; Conseil de l’UE et Commission européenne (Albanie).'},
+ ro:{h:'Cât a durat pentru Spania?',lede:'Același drum, la scară reală. Anii se numără de la cererea de aderare.',sp:'Spania',al:'Albania',yrs:'{n} ani',spS:'de la cerere la aderare',alS:'de la cerere, și încă negociază',k1:'Înainte de deschiderea negocierilor',k2:'Negocieri până la aderare',app:'Cerere',cand:'Candidată',neg:'Negocieri',acc:'Aderare',now:'Azi',goal:'Obiectiv: încheierea negocierilor în 2027',ax:'ani',
+  f1:'Până la deschiderea negocierilor: <b>Spania {a}</b> ani; <b>Albania {b}</b>.',f2:'De la deschiderea negocierilor până la aderare, Spaniei i-au trebuit <b>{a}</b> ani. Albania negociază de <b>{b}</b> ani.',
+  note:'Comparația are limite: Spania a negociat cu o Comunitate de nouă membri (zece din 1981) și înainte de criteriile de la Copenhaga (1993); Albania negociază cu douăzeci și șapte de state, după metodologia revizuită din 2020, care începe cu statul de drept. Surse: Ministerul spaniol al Afacerilor Externe, CVCE și EUR-Lex (Spania); Consiliul UE și Comisia Europeană (Albania).'},
+ it:{h:'Quanto ci ha messo la Spagna?',lede:'Lo stesso cammino in scala reale. Gli anni si contano dalla domanda di adesione.',sp:'Spagna',al:'Albania',yrs:'{n} anni',spS:'dalla domanda all’adesione',alS:'dalla domanda, e negozia ancora',k1:'Prima dell’apertura dei negoziati',k2:'Negoziati fino all’adesione',app:'Domanda',cand:'Candidata',neg:'Negoziati',acc:'Adesione',now:'Oggi',goal:'Obiettivo: chiudere i negoziati nel 2027',ax:'anni',
+  f1:'Fino all’apertura dei negoziati: <b>Spagna {a}</b> anni; <b>Albania {b}</b>.',f2:'Dall’apertura dei negoziati all’adesione, la Spagna ha impiegato <b>{a}</b> anni. L’Albania negozia da <b>{b}</b> anni.',
+  note:'Il confronto ha dei limiti: la Spagna ha negoziato con una Comunità di nove membri (dieci dal 1981) e prima dei criteri di Copenaghen (1993); l’Albania negozia con ventisette Stati e con la metodologia rivista del 2020, che parte dallo Stato di diritto. Fonti: Ministero degli Esteri spagnolo, CVCE ed EUR-Lex (Spagna); Consiglio dell’UE e Commissione europea (Albania).'}};
+const rcDate = a => new Date(a[0], a[1], a[2]);
+const rcYrs = (a, b) => (b - a) / (365.2425 * 864e5);
+let raceSeen = false;
+function renderRace(){
+  const el = $('race'); if (!el) return;
+  const T = RCT[L] || RCT.es, n1 = v => num(v, 1), MAX = 20, pc = v => (100 * v / MAX).toFixed(2) + '%';
+  const mf = d => d.toLocaleDateString(LOC[L] || 'es-ES', {month:'short', year:'numeric'}).replace('.', '');
+  const S = RCD.sp, A = RCD.al, s0 = rcDate(S.app), a0 = rcDate(A.app), now = new Date();
+  const sNeg = rcYrs(s0, rcDate(S.neg)), sAcc = rcYrs(s0, rcDate(S.acc));
+  const aCand = rcYrs(a0, rcDate(A.cand)), aNeg = rcYrs(a0, rcDate(A.neg)), aNow = rcYrs(a0, now), aGoal = rcYrs(a0, rcDate(A.goal));
+  const mk = (x, lab, d, cls) => `<span class="rm ${cls}" style="left:${pc(x)}"><b>${lab}</b>${d}</span>`;
+  el.innerHTML = `<h3>${T.h}</h3><p class="rl">${T.lede}</p>
+   <div class="rkey"><span><i class="k1"></i>${T.k1}</span><span><i class="k2"></i>${T.k2}</span><span><i class="k3"></i>${T.goal}</span></div>
+   <div class="rlane sp"><div class="who"><small>${T.sp}</small><b>${T.yrs.replace('{n}', n1(sAcc))}</b><span>${T.spS}</span></div>
+    <div class="rtrack" role="img" aria-label="${T.sp}: ${T.app} ${mf(s0)}, ${T.neg} ${mf(rcDate(S.neg))}, ${T.acc} ${mf(rcDate(S.acc))}">
+     ${mk(0, T.app, mf(s0), 'up')}${mk(sNeg, T.neg, mf(rcDate(S.neg)), 'dn')}${mk(sAcc, T.acc, mf(rcDate(S.acc)), 'up')}
+     <div class="rbar"><div class="rseg s1" style="--w:${pc(sNeg)}"></div><div class="rseg s2" style="left:${pc(sNeg)};--w:${pc(sAcc - sNeg)}"></div></div>
+     <svg class="rstar" style="left:${pc(sAcc)}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="#0d1f4f" stroke-width="1.2" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg></div></div>
+   <div class="rlane al"><div class="who"><small>${T.al}</small><b id="raceN">${T.yrs.replace('{n}', n1(aNow))}</b><span>${T.alS}</span></div>
+    <div class="rtrack" role="img" aria-label="${T.al}: ${T.app} ${mf(a0)}, ${T.cand} ${mf(rcDate(A.cand))}, ${T.neg} ${mf(rcDate(A.neg))}, ${T.now} ${mf(now)}">
+     ${mk(0, T.app, mf(a0), 'up')}${mk(aCand, T.cand, mf(rcDate(A.cand)), 'dn hide-n')}${mk(aNeg, T.neg, mf(rcDate(A.neg)), 'up end')}${mk(aNow, T.now, mf(now), 'dn end')}
+     <div class="rbar"><div class="rseg s1" style="--w:${pc(aNeg)}"></div><div class="rseg s2" style="left:${pc(aNeg)};--w:${pc(aNow - aNeg)}"></div></div>
+     <div class="rgoal" style="left:${pc(aNow)};width:${pc(aGoal - aNow)}"></div>
+     <span class="rnow" style="left:${pc(aNow)}" aria-hidden="true"></span></div></div>
+   <div class="rax">${[0, 5, 10, 15, 20].map(v => `<span style="left:${pc(v)}">${v}${v === 20 ? ' ' + T.ax : ''}</span>`).join('')}</div>
+   <div class="rfacts"><p>${T.f1.replace('{a}', n1(sNeg)).replace('{b}', n1(aNeg))}</p><p>${T.f2.replace('{a}', n1(sAcc - sNeg)).replace('{b}', n1(aNow - aNeg))}</p></div>
+   <p class="src">${T.note}</p>`;
+  if (raceSeen || reduce) el.classList.add('in');
+}
+const raceIO = new IntersectionObserver(es => { if (es[0].isIntersecting) { raceSeen = true; $('race').classList.add('in'); raceIO.disconnect(); } }, {threshold:.3});
+raceIO.observe($('race'));
+
+/* ---------- Diaspora: people born in Albania living abroad, UN DESA International Migrant Stock 2024 (mid-2024 stocks) ---------- */
+const DIA_TOT = 1216628, DIA_RES = 2363314;
+const DIA = [['IT',542638],['GR',474441],['MK',68356],['FR',54967],['CA',20718],['BE',16175],['SE',11986],['AT',6148],['AU',4105],['ME',2741],['NO',2417],['BG',1858],['ML',1663],['DK',1237],['LU',1222],['RS',853],['FI',831],['RO',810],['HU',593],['MT',398],['CL',341],['LY',338],['IS',332],['CY',291],['ZA',243],['CO',236],['SI',166],['HR',152],['SK',145],['PT',62],['EE',42],['SM',41],['LT',29],['VE',16],['LV',11],['GN',9],['GE',9],['CR',5],['LI',2],['BO',1]];
+const DIA_LL = {IT:[41.90,12.50],GR:[37.98,23.73],MK:[42.00,21.43],FR:[48.86,2.35],CA:[45.42,-75.70],BE:[50.85,4.35],SE:[59.33,18.07],AT:[48.21,16.37],AU:[-35.28,149.13],ME:[42.44,19.26],NO:[59.91,10.75]};
+const DIA_HIST = [[1990,178747],[1995,394084],[2000,629192],[2005,784369],[2010,962514],[2015,985561],[2020,1103849],[2024,1216628]];
+const DIA_O = [41.33,19.82];
+const DIT = {
+ es:{h:'La otra Albania: la diáspora',lede:'Aproximadamente uno de cada tres albaneses vive fuera de su país. Las líneas salen de Tirana hacia los países donde residen las personas nacidas en Albania; su grosor es proporcional a cuántas viven en cada uno.',ns:'personas nacidas en Albania vivían en otro país a mediados de 2024',
+  res:'Residen en Albania',out:'Nacidas en Albania, viven fuera',ratio:'Por cada 100 residentes en Albania, {p} personas nacidas allí viven en el extranjero.',
+  lh:'Dónde viven',oth:'Otros {n} países',tip:'{n} personas · {p} de la diáspora',eu:'Europa',wd:'Mundo',gh:'Cómo ha crecido',grow:'En 1990 eran {a}. Desde entonces la cifra se ha multiplicado por {x}.',ld:'Cargando el mapa…',
+  aria:'Mapa de la diáspora albanesa: personas nacidas en Albania por país de residencia, 2024',garia:'Gráfico de barras: personas nacidas en Albania que viven en el extranjero, 1990-2024',
+  c1:'País de residencia',c2:'Nacidas en Albania (2024)',c3:'% del total',
+  note:'Fuente: ONU DESA, International Migrant Stock 2024 (personas nacidas en Albania que residían en cada país a mediados de 2024; 40 países con dato). Son stocks, no flujos: cuentan a quienes viven fuera, no a quienes se marchan cada año. La ONU solo desglosa el país de origen cuando los datos del país de destino lo permiten: Alemania, Reino Unido y Estados Unidos no tienen cifra para Albania en esta base. Población residente: INSTAT, 1 de enero de 2025. Mapa: © OpenStreetMap contributors, © CARTO.'},
+ en:{h:'The other Albania: the diaspora',lede:'Roughly one in three Albanians lives outside the country. The lines run from Tirana to the countries where people born in Albania live; their thickness is proportional to how many live in each.',ns:'people born in Albania were living in another country in mid-2024',
+  res:'Living in Albania',out:'Born in Albania, living abroad',ratio:'For every 100 residents of Albania, {p} people born there live abroad.',
+  lh:'Where they live',oth:'{n} other countries',tip:'{n} people · {p} of the diaspora',eu:'Europe',wd:'World',gh:'How it has grown',grow:'In 1990 there were {a}. Since then the figure has multiplied by {x}.',ld:'Loading the map…',
+  aria:'Map of the Albanian diaspora: people born in Albania by country of residence, 2024',garia:'Bar chart: people born in Albania living abroad, 1990-2024',
+  c1:'Country of residence',c2:'Born in Albania (2024)',c3:'% of total',
+  note:'Source: UN DESA, International Migrant Stock 2024 (people born in Albania living in each country in mid-2024; 40 countries with data). These are stocks, not flows: they count those living abroad, not those who leave each year. The UN only breaks down country of origin where the destination country’s data allow it: Germany, the United Kingdom and the United States have no figure for Albania in this dataset. Resident population: INSTAT, 1 January 2025. Map: © OpenStreetMap contributors, © CARTO.'},
+ fr:{h:'L’autre Albanie : la diaspora',lede:'Environ un Albanais sur trois vit hors de son pays. Les lignes partent de Tirana vers les pays où résident les personnes nées en Albanie ; leur épaisseur est proportionnelle au nombre de personnes dans chacun.',ns:'personnes nées en Albanie vivaient dans un autre pays à la mi-2024',
+  res:'Résident en Albanie',out:'Nées en Albanie, vivent à l’étranger',ratio:'Pour 100 résidents en Albanie, {p} personnes nées dans le pays vivent à l’étranger.',
+  lh:'Où vivent-elles',oth:'{n} autres pays',tip:'{n} personnes · {p} de la diaspora',eu:'Europe',wd:'Monde',gh:'Son évolution',grow:'En 1990, elles étaient {a}. Depuis, le chiffre a été multiplié par {x}.',ld:'Chargement de la carte…',
+  aria:'Carte de la diaspora albanaise : personnes nées en Albanie par pays de résidence, 2024',garia:'Diagramme en barres : personnes nées en Albanie vivant à l’étranger, 1990-2024',
+  c1:'Pays de résidence',c2:'Nées en Albanie (2024)',c3:'% du total',
+  note:'Source : ONU DESA, International Migrant Stock 2024 (personnes nées en Albanie résidant dans chaque pays à la mi-2024 ; 40 pays avec données). Ce sont des stocks, pas des flux : on compte celles qui vivent à l’étranger, pas celles qui partent chaque année. L’ONU ne ventile le pays d’origine que si les données du pays de destination le permettent : l’Allemagne, le Royaume-Uni et les États-Unis n’ont pas de chiffre pour l’Albanie dans cette base. Population résidente : INSTAT, 1er janvier 2025. Carte : © contributeurs d’OpenStreetMap, © CARTO.'},
+ ro:{h:'Cealaltă Albanie: diaspora',lede:'Aproximativ unul din trei albanezi trăiește în afara țării. Liniile pleacă din Tirana spre țările în care locuiesc persoanele născute în Albania; grosimea lor e proporțională cu numărul celor care trăiesc în fiecare.',ns:'persoane născute în Albania trăiau în altă țară la mijlocul lui 2024',
+  res:'Locuiesc în Albania',out:'Născute în Albania, trăiesc în străinătate',ratio:'La fiecare 100 de rezidenți ai Albaniei, {p} persoane născute acolo trăiesc în străinătate.',
+  lh:'Unde trăiesc',oth:'Alte {n} țări',tip:'{n} persoane · {p} din diaspora',eu:'Europa',wd:'Lumea',gh:'Cum a crescut',grow:'În 1990 erau {a}. De atunci cifra s-a înmulțit de {x} ori.',ld:'Se încarcă harta…',
+  aria:'Harta diasporei albaneze: persoane născute în Albania după țara de reședință, 2024',garia:'Grafic cu bare: persoane născute în Albania care trăiesc în străinătate, 1990-2024',
+  c1:'Țara de reședință',c2:'Născute în Albania (2024)',c3:'% din total',
+  note:'Sursa: ONU DESA, International Migrant Stock 2024 (persoane născute în Albania care locuiau în fiecare țară la mijlocul lui 2024; 40 de țări cu date). Sunt stocuri, nu fluxuri: numără pe cei care trăiesc în străinătate, nu pe cei care pleacă în fiecare an. ONU defalcă țara de origine doar când datele țării de destinație o permit: Germania, Regatul Unit și Statele Unite nu au cifră pentru Albania în această bază. Populația rezidentă: INSTAT, 1 ianuarie 2025. Hartă: © contributorii OpenStreetMap, © CARTO.'},
+ it:{h:'L’altra Albania: la diaspora',lede:'Circa un albanese su tre vive fuori dal suo paese. Le linee partono da Tirana verso i paesi in cui risiedono le persone nate in Albania; lo spessore è proporzionale a quante vivono in ciascuno.',ns:'persone nate in Albania vivevano in un altro paese a metà 2024',
+  res:'Residenti in Albania',out:'Nate in Albania, vivono all’estero',ratio:'Ogni 100 residenti in Albania, {p} persone nate lì vivono all’estero.',
+  lh:'Dove vivono',oth:'Altri {n} paesi',tip:'{n} persone · {p} della diaspora',eu:'Europa',wd:'Mondo',gh:'Come è cresciuta',grow:'Nel 1990 erano {a}. Da allora la cifra si è moltiplicata per {x}.',ld:'Caricamento della mappa…',
+  aria:'Mappa della diaspora albanese: persone nate in Albania per paese di residenza, 2024',garia:'Grafico a barre: persone nate in Albania che vivono all’estero, 1990-2024',
+  c1:'Paese di residenza',c2:'Nate in Albania (2024)',c3:'% del totale',
+  note:'Fonte: ONU DESA, International Migrant Stock 2024 (persone nate in Albania residenti in ciascun paese a metà 2024; 40 paesi con dati). Sono stock, non flussi: contano chi vive all’estero, non chi parte ogni anno. L’ONU disaggrega il paese d’origine solo quando i dati del paese di destinazione lo consentono: Germania, Regno Unito e Stati Uniti non hanno un dato per l’Albania in questa base. Popolazione residente: INSTAT, 1° gennaio 2025. Mappa: © contributori di OpenStreetMap, © CARTO.'}};
+const diaName = c => { try { return new Intl.DisplayNames([LOC[L] || 'es-ES'], {type:'region'}).of(c); } catch(e) { return c; } };
+const diaPct = v => num(100 * v / DIA_TOT, 1) + ' %';
+let diaMap = null, diaArcs = {}, diaView = 'eu', diaHot = null, diaCount = false;
+const DIA_B = {eu:[[35.5,-6],[61,28]], wd:[[-42,-95],[63,155]]};
+function diaCurve(a, b){ const dx = b[1] - a[1], dy = b[0] - a[0], k = .2;
+  /* control point pushed perpendicular to the chord, always to the northern side */
+  const c = [(a[0] + b[0])/2 + Math.abs(dx)*k, (a[1] + b[1])/2 - Math.sign(dx)*dy*k], pts = [];
+  for (let i = 0; i <= 48; i++) { const t = i/48, u = 1 - t; pts.push([u*u*a[0] + 2*u*t*c[0] + t*t*b[0], u*u*a[1] + 2*u*t*c[1] + t*t*b[1]]); }
+  return pts; }
+function diaTip(c, v){ const T = DIT[L] || DIT.es; return `<b>${escH(diaName(c))}</b>${T.tip.replace('{n}', num(v, 0, true)).replace('{p}', diaPct(v))}`; }
+function diaHi(c){ diaHot = c; Object.entries(diaArcs).forEach(([k, o]) => { const on = !c || k === c; o.base.setStyle({opacity: on ? (c ? .95 : .6) : .15}); o.dot.setStyle({opacity: on ? .95 : .12}); o.pt.setStyle({opacity: on ? 1 : .3, fillOpacity: on ? .9 : .25}); if (k === c) { o.base.bringToFront(); o.dot.bringToFront(); } });
+  document.querySelectorAll('#dlist button').forEach(b => b.classList.toggle('on', b.dataset.c === c)); }
+function diaSetView(v, fly){ diaView = v; document.querySelectorAll('#dview button').forEach(b => { b.classList.toggle('on', b.dataset.v === v); b.setAttribute('aria-pressed', b.dataset.v === v); });
+  if (diaMap) diaMap.flyToBounds(DIA_B[v], {duration: fly && !reduce ? 1.1 : 0, padding:[10, 10]}); }
+function initDia(){
+  const Lf = window.L, el = $('diamap'); if (!el || diaMap) return;
+  const ld = $('dload'); if (ld) ld.remove();
+  diaMap = Lf.map('diamap', {scrollWheelZoom:false, zoomControl:true, worldCopyJump:false, minZoom:1, maxZoom:8, zoomSnap:.25});
+  Lf.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {subdomains:'abcd', maxZoom:19, attribution:'© OpenStreetMap contributors © CARTO'}).addTo(diaMap);
+  Lf.control.scale({metric:true, imperial:false, position:'bottomleft', maxWidth:120}).addTo(diaMap);
+  diaMap.fitBounds(DIA_B[diaView], {padding:[10, 10]});
+  const mx = DIA[0][1];
+  DIA.filter(([c]) => DIA_LL[c]).slice().reverse().forEach(([c, v]) => { const pts = diaCurve(DIA_O, DIA_LL[c]), w = 1.6 + 12*Math.sqrt(v/mx);
+    const base = Lf.polyline(pts, {color:'#ff3b3e', weight:w, opacity:.6, lineCap:'round', className:'darc'}).addTo(diaMap);
+    const dot = Lf.polyline(pts, {color:'#ffd9a8', weight:Math.max(2.5, w*.42), opacity:.95, lineCap:'round', interactive:false, className:'dfl'}).addTo(diaMap);
+    const pt = Lf.circleMarker(DIA_LL[c], {radius:3 + 9*Math.sqrt(v/mx), color:'#ffd9a8', weight:1.5, fillColor:'#ff3b3e', fillOpacity:.9}).addTo(diaMap);
+    [base, pt].forEach(o => { o.bindTooltip(() => diaTip(c, v), {className:'dtip', sticky:true, direction:'top'}); o.on('mouseover', () => diaHi(c)).on('mouseout', () => diaHi(null)).on('click', () => diaFocus(c)); });
+    diaArcs[c] = {base, dot, pt, pts}; });
+  Lf.marker(DIA_O, {icon:Lf.divIcon({className:'', html:'<div class="dorig"></div>', iconSize:[18, 18], iconAnchor:[9, 9]}), interactive:false, keyboard:false}).addTo(diaMap);
+}
+function diaFocus(c){ const o = diaArcs[c]; if (!o || !diaMap) return; diaHi(c);
+  diaMap.flyToBounds(window.L.latLngBounds(o.pts), {duration: reduce ? 0 : 1, padding:[40, 40], maxZoom:6}); }
+function renderDia(){
+  const T = DIT[L] || DIT.es; if (!$('dia')) return;
+  $('diaH').textContent = T.h; $('diaLede').textContent = T.lede; $('diaNs').textContent = T.ns; $('diaNote').textContent = T.note;
+  $('diaLH').textContent = T.lh; $('diaGH').textContent = T.gh; const ld = $('dload'); if (ld) ld.textContent = T.ld;
+  $('diamap').setAttribute('aria-label', T.aria); $('dview').setAttribute('aria-label', T.eu + ' / ' + T.wd);
+  if (!diaCount) $('diaN').textContent = num(DIA_TOT, 0, true);
+  const p = Math.round(100 * DIA_TOT / DIA_RES);
+  $('dvs').innerHTML = `<span class="vl">${T.res} · <b>${num(DIA_RES, 0, true)}</b></span><div class="vr"><div class="vb"><i style="width:100%"></i></div><span></span></div>
+    <span class="vl">${T.out} · <b>${num(DIA_TOT, 0, true)}</b></span><div class="vr out"><div class="vb"><i style="width:${(100*DIA_TOT/DIA_RES).toFixed(1)}%"></i></div><span></span></div>
+    <p>${T.ratio.replace('{p}', p)}</p>`;
+  $('dview').innerHTML = ['eu', 'wd'].map(v => `<button type="button" data-v="${v}" class="${v === diaView ? 'on' : ''}" aria-pressed="${v === diaView}">${T[v]}</button>`).join('');
+  const top = DIA.filter(([c]) => DIA_LL[c]), rest = DIA.filter(([c]) => !DIA_LL[c]), rs = rest.reduce((a, [, v]) => a + v, 0), mx = DIA[0][1];
+  $('dlist').innerHTML = top.map(([c, v], i) => `<li><button type="button" data-c="${c}"${c === diaHot ? ' class="on"' : ''}><span class="rk">${i + 1}</span><span class="nm">${escH(diaName(c))}</span><span class="vv">${num(v, 0, true)} · ${diaPct(v)}</span><span class="br"><i style="width:${Math.max(.6, 100*v/mx).toFixed(1)}%"></i></span></button></li>`).join('')
+    + `<li><div class="oth"><span class="rk"></span><span class="nm">${T.oth.replace('{n}', rest.length)}</span><span class="vv">${num(rs, 0, true)} · ${diaPct(rs)}</span><span class="br"><i style="width:${(100*rs/mx).toFixed(1)}%"></i></span></div></li>`;
+  /* growth 1990-2024 */
+  const g = $('dgrow'), W = 320, H = 120, bw = 30, gap = (W - DIA_HIST.length*bw)/(DIA_HIST.length - 1), Y = v => 96 - 76*v/DIA_TOT;
+  g.setAttribute('aria-label', T.garia);
+  g.innerHTML = DIA_HIST.map(([y, v], i) => { const x = i*(bw + gap), last = i === DIA_HIST.length - 1;
+    return `<rect class="gb${last ? '' : ' o'}" x="${x.toFixed(1)}" y="${Y(v).toFixed(1)}" width="${bw}" height="${(96 - Y(v)).toFixed(1)}" rx="3"><title>${y}: ${num(v, 0, true)}</title></rect><text x="${(x + bw/2).toFixed(1)}" y="112" text-anchor="middle">${y}</text>`
+      + (i === 0 || last ? `<text class="v" x="${(x + bw/2).toFixed(1)}" y="${(Y(v) - 5).toFixed(1)}" text-anchor="${last ? 'end' : 'start'}" dx="${last ? bw/2 : -bw/2}">${num(v/1e6, 2)} M</text>` : ''); }).join('');
+  $('diaGrow').textContent = T.grow.replace('{a}', num(DIA_HIST[0][1], 0, true)).replace('{x}', num(DIA_TOT/DIA_HIST[0][1], 1));
+  dataPanel('diaData', [T.c1, T.c2, T.c3], DIA.map(([c, v]) => [diaName(c), v, (100*v/DIA_TOT).toFixed(2)]), 'albania_diaspora_ONU_2024.csv',
+    DIA.map(([c, v]) => [diaName(c), num(v, 0, true), num(100*v/DIA_TOT, 2) + ' %']));
+}
+$('dlist').addEventListener('click', e => { const b = e.target.closest('button[data-c]'); if (b) diaFocus(b.dataset.c); });
+$('dlist').addEventListener('mouseover', e => { const b = e.target.closest('button[data-c]'); if (b && diaMap) diaHi(b.dataset.c); });
+$('dlist').addEventListener('mouseleave', () => { if (diaMap) diaHi(null); });
+$('dlist').addEventListener('focusin', e => { const b = e.target.closest('button[data-c]'); if (b && diaMap) diaHi(b.dataset.c); });
+$('dview').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) { diaHi(null); diaSetView(b.dataset.v, true); } });
+function diaCountUp(){ if (reduce) return; diaCount = true; const el = $('diaN'), t0 = performance.now(), D = 1600;
+  const st = now => { const k = Math.min(1, (now - t0)/D), e = 1 - Math.pow(1 - k, 3); el.textContent = num(Math.round(DIA_TOT*e), 0, true); if (k < 1) requestAnimationFrame(st); else diaCount = false; };
+  requestAnimationFrame(st); }
+new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { diaCountUp(); o.disconnect(); } }), {threshold:.4}).observe($('diaN'));
 
 /* static texts and language */
 function render(){
@@ -2479,7 +2766,7 @@ function render(){
   document.querySelectorAll('#langs button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
   const sk = $('iSkip'); if (sk) sk.textContent = t.skip;
   const im = $('iMute'); if (im) im.setAttribute('aria-label', {es:'Sonido',en:'Sound',fr:'Son',ro:'Sunet',it:'Suono'}[L] || 'Sonido');
-  renderTerr(); renderLands(); renderWX(); renderFigs(); renderCmp(); renderConv(); renderBoard(); tickClock(); renderAdh(); renderCop(); renderConcl(); renderMas(); renderGal(); observeGal(); renderObra(); renderRoute(); paint(); setTimeout(() => { applyGloss(); addSecShare(); }, 60);
+  renderTerr(); renderLands(); renderWX(); renderFigs(); renderCmp(); renderConv(); renderDia(); renderRace(); renderBoard(); tickClock(); renderAdh(); renderCop(); renderConcl(); renderMas(); renderGal(); observeGal(); renderObra(); renderRoute(); paint(); setTimeout(() => { applyGloss(); addSecShare(); }, 60);
 }
 function setLang(l){
   L = I[l] ? l : 'es'; document.documentElement.lang = L;
