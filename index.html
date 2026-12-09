@@ -554,6 +554,8 @@ footer b{color:#fff}
 @media(max-width:860px){.cvgrid{grid-template-columns:minmax(0,1fr)}.cvchart{order:-1}}
 .cmpchips button{display:inline-flex;align-items:center;gap:8px}
 .cmpchips button i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.cmpsep{display:inline-block;}@media(max-width:600px){.cmpsep{display:none!important}}
+.cmpsep{width:1px;height:22px;background:currentColor;opacity:.25;margin:0 4px;vertical-align:middle;align-self:center}
 .cmpkey{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:13px;color:var(--mute)}
 .cmpkey span{display:inline-flex;align-items:center;gap:6px}
 .cmpkey i{width:14px;height:10px;border-radius:3px;display:inline-block}
@@ -1749,16 +1751,16 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closeLB(); });
 $('gcards').addEventListener('click', e => { const b = e.target.closest('.gcard'); if (b && !b.disabled) openLB(b.dataset.g); });
 
 /* ---------- comparator: Albania vs a Western Balkan country vs EU-27 (values from our own charts) ---------- */
-const CC = {al:'#E41E20',me:'#2A7AB0',rs:'#E0A040',mk:'#5F9A4A',ba:'#8456C8',xk:'#7a7f88',eu:'#003399'};
+const CC = {al:'#E41E20',me:'#2A7AB0',rs:'#E0A040',mk:'#5F9A4A',ba:'#8456C8',xk:'#7a7f88',sp:'#C99700',eu:'#003399'};
 const CI = [
- {k:'pps',d:0,v:{al:43,me:54,rs:52,mk:43,ba:36,eu:100},src:'Eurostat, tec00114 · 2025'},
- {k:'gdp',d:0,v:{al:142,me:139,rs:136,mk:133,ba:137,xk:156,eu:120},src:'Eurostat, tec00115 · 2013 = 100 → 2024'},
- {k:'hdi',d:3,v:{al:.864,me:.872,rs:.842,mk:.826,ba:.822,eu:.920},src:'PNUD, IDH 2026 · 2025'},
- {k:'une',d:1,v:{al:10.7,me:13.2,rs:7.2,mk:12.3,ba:10.7,eu:5.9},src:'Banco Mundial (OIT) · 2024'},
- {k:'yun',d:1,v:{al:25.6,me:23.9,rs:21.4,mk:28.7,ba:27.3,eu:16.2},src:'Banco Mundial (OIT) · 2024'},
- {k:'rem',d:1,v:{al:8.4,me:9.7,rs:6.6,mk:2.4,ba:10.7,xk:17.3,eu:0.8},src:'Banco Mundial (WDI) · último dato disponible (AL: 2024)'},
- {k:'ren',d:1,v:{al:43.1,me:40.8,rs:25.9,mk:21.8,ba:40.0,xk:18.0,eu:25.2},src:'Eurostat, nrg_ind_ren · 2024 (BA: 2023)'},
- {k:'ghg',d:1,v:{al:3.0,mk:5.4,ba:8.7,eu:7.0},src:'Banco Mundial (EDGAR) · 2024'}
+ {k:'pps',d:0,v:{sp:92,al:43,me:54,rs:52,mk:43,ba:36,eu:100},src:'Eurostat, tec00114 · 2025'},
+ {k:'gdp',d:0,v:{sp:125,al:142,me:139,rs:136,mk:133,ba:137,xk:156,eu:120},src:'Eurostat, tec00115 · 2013 = 100 → 2024'},
+ {k:'hdi',d:3,v:{sp:.926,al:.864,me:.872,rs:.842,mk:.826,ba:.822,eu:.920},src:'PNUD, IDH 2026 · 2025'},
+ {k:'une',d:1,v:{sp:11.4,al:10.7,me:13.2,rs:7.2,mk:12.3,ba:10.7,eu:5.9},src:'Banco Mundial (OIT) · 2024'},
+ {k:'yun',d:1,v:{sp:26.6,al:25.6,me:23.9,rs:21.4,mk:28.7,ba:27.3,eu:16.2},src:'Banco Mundial (OIT) · 2024'},
+ {k:'rem',d:1,v:{sp:0.4,al:8.4,me:9.7,rs:6.6,mk:2.4,ba:10.7,xk:17.3,eu:0.8},src:'Banco Mundial (WDI) · último dato disponible (AL: 2024)'},
+ {k:'ren',d:1,v:{sp:25.4,al:43.1,me:40.8,rs:25.9,mk:21.8,ba:40.0,xk:18.0,eu:25.2},src:'Eurostat, nrg_ind_ren · 2024 (BA: 2023)'},
+ {k:'ghg',d:1,v:{sp:5.9,al:3.0,mk:5.4,ba:8.7,eu:7.0},src:'Banco Mundial (EDGAR) · 2024'}
 ];
 const SRCL = {en:[['Banco Mundial','World Bank'],['PNUD','UNDP'],['OIT','ILO'],['IDH','HDI'],['ME y UE','ME and EU'],['último dato disponible','latest available']],
  fr:[['Banco Mundial','Banque mondiale'],['ME y UE','ME et UE'],['último dato disponible','dernière donnée disponible']],
@@ -1766,24 +1768,24 @@ const SRCL = {en:[['Banco Mundial','World Bank'],['PNUD','UNDP'],['OIT','ILO'],[
  it:[['Banco Mundial','Banca mondiale'],['PNUD','UNDP'],['OIT','OIL'],['IDH','ISU'],['ME y UE','ME e UE'],['último dato disponible','ultimo dato disponibile']]};
 const srcL = t => (SRCL[L] || []).reduce((a, [x, y]) => a.split(x).join(y), t);
 const CX = {
- es:{cmpH:'Albania frente a sus vecinos',cmpLede:'Elige un país de los Balcanes Occidentales y compáralo con Albania y la media de la UE-27.',cmpNote:'Datos de nuestros gráficos (véase la Galería); cada indicador indica su fuente y año. «Sin dato»: la fuente no publica ese país.',na:'Sin dato',eu:'UE-27',
-  c:{al:'Albania',me:'Montenegro',rs:'Serbia',mk:'Macedonia del Norte',ba:'Bosnia y Herzegovina',xk:'Kosovo'},
+ es:{cmpH:'Albania frente a sus vecinos',cmpLede:'Elige un país de los Balcanes Occidentales, o España como referencia de un Estado miembro, y compáralo con Albania y la media de la UE-27.',cmpNote:'Datos de nuestros gráficos (véase la Galería); España se añade como referencia con las mismas fuentes. Cada indicador indica su fuente y año. «Sin dato»: la fuente no publica ese país.',na:'Sin dato',eu:'UE-27',
+  c:{al:'Albania',me:'Montenegro',rs:'Serbia',mk:'Macedonia del Norte',ba:'Bosnia y Herzegovina',xk:'Kosovo',sp:'España'},
   i:{pps:['PIB per cápita en PPA','Índice, UE-27 = 100'],gdp:['Crecimiento acumulado del PIB real','Índice, 2013 = 100'],hdi:['Índice de Desarrollo Humano','De 0 a 1'],une:['Tasa de desempleo','% de la población activa'],yun:['Desempleo juvenil (15-24)','% de la población activa'],rem:['Remesas recibidas','% del PIB'],ren:['Energía renovable','% del consumo final bruto'],ghg:['Emisiones de GEI per cápita','t CO₂e por habitante']},
   hi:'más es mejor',lo:'menos es mejor',neu:'estructura'},
- en:{cmpH:'Albania and its neighbours',cmpLede:'Pick a Western Balkan country and compare it with Albania and the EU-27 average.',cmpNote:'Data from our charts (see the Gallery); each indicator shows its source and year. “No data”: the source does not publish that country.',na:'No data',eu:'EU-27',
-  c:{al:'Albania',me:'Montenegro',rs:'Serbia',mk:'North Macedonia',ba:'Bosnia and Herzegovina',xk:'Kosovo'},
+ en:{cmpH:'Albania and its neighbours',cmpLede:'Pick a Western Balkan country, or Spain as a member-state benchmark, and compare it with Albania and the EU-27 average.',cmpNote:'Data from our charts (see the Gallery); Spain is added as a benchmark using the same sources. Each indicator shows its source and year. “No data”: the source does not publish that country.',na:'No data',eu:'EU-27',
+  c:{al:'Albania',me:'Montenegro',rs:'Serbia',mk:'North Macedonia',ba:'Bosnia and Herzegovina',xk:'Kosovo',sp:'Spain'},
   i:{pps:['GDP per capita in PPS','Index, EU-27 = 100'],gdp:['Cumulative real GDP growth','Index, 2013 = 100'],hdi:['Human Development Index','0 to 1'],une:['Unemployment rate','% of labour force'],yun:['Youth unemployment (15-24)','% of labour force'],rem:['Remittances received','% of GDP'],ren:['Renewable energy','% of gross final consumption'],ghg:['GHG emissions per capita','t CO₂e per person']},
   hi:'higher is better',lo:'lower is better',neu:'structure'},
- fr:{cmpH:'L’Albanie face à ses voisins',cmpLede:'Choisissez un pays des Balkans occidentaux et comparez-le à l’Albanie et à la moyenne de l’UE-27.',cmpNote:'Données de nos graphiques (voir la Galerie) ; chaque indicateur précise sa source et son année. « Pas de donnée » : la source ne publie pas ce pays.',na:'Pas de donnée',eu:'UE-27',
-  c:{al:'Albanie',me:'Monténégro',rs:'Serbie',mk:'Macédoine du Nord',ba:'Bosnie-Herzégovine',xk:'Kosovo'},
+ fr:{cmpH:'L’Albanie face à ses voisins',cmpLede:'Choisissez un pays des Balkans occidentaux, ou l’Espagne comme référence d’un État membre, et comparez-le à l’Albanie et à la moyenne de l’UE-27.',cmpNote:'Données de nos graphiques (voir la Galerie) ; l’Espagne est ajoutée comme référence avec les mêmes sources. Chaque indicateur précise sa source et son année. « Pas de donnée » : la source ne publie pas ce pays.',na:'Pas de donnée',eu:'UE-27',
+  c:{al:'Albanie',me:'Monténégro',rs:'Serbie',mk:'Macédoine du Nord',ba:'Bosnie-Herzégovine',xk:'Kosovo',sp:'Espagne'},
   i:{pps:['PIB par habitant en SPA','Indice, UE-27 = 100'],gdp:['Croissance cumulée du PIB réel','Indice, 2013 = 100'],hdi:['Indice de développement humain','De 0 à 1'],une:['Taux de chômage','% de la population active'],yun:['Chômage des jeunes (15-24)','% de la population active'],rem:['Envois de fonds reçus','% du PIB'],ren:['Énergie renouvelable','% de la consommation finale brute'],ghg:['Émissions de GES par habitant','t CO₂e par habitant']},
   hi:'plus haut = mieux',lo:'plus bas = mieux',neu:'structure'},
- ro:{cmpH:'Albania față de vecinii săi',cmpLede:'Alege o țară din Balcanii de Vest și compar-o cu Albania și media UE-27.',cmpNote:'Date din graficele noastre (vezi Galeria); fiecare indicator își arată sursa și anul. „Fără date”: sursa nu publică țara respectivă.',na:'Fără date',eu:'UE-27',
-  c:{al:'Albania',me:'Muntenegru',rs:'Serbia',mk:'Macedonia de Nord',ba:'Bosnia și Herțegovina',xk:'Kosovo'},
+ ro:{cmpH:'Albania față de vecinii săi',cmpLede:'Alege o țară din Balcanii de Vest sau Spania, ca reper al unui stat membru, și compar-o cu Albania și media UE-27.',cmpNote:'Date din graficele noastre (vezi Galeria); Spania este adăugată ca reper, cu aceleași surse. Fiecare indicator își arată sursa și anul. „Fără date”: sursa nu publică țara respectivă.',na:'Fără date',eu:'UE-27',
+  c:{al:'Albania',me:'Muntenegru',rs:'Serbia',mk:'Macedonia de Nord',ba:'Bosnia și Herțegovina',xk:'Kosovo',sp:'Spania'},
   i:{pps:['PIB pe locuitor în SPC','Indice, UE-27 = 100'],gdp:['Creșterea cumulată a PIB real','Indice, 2013 = 100'],hdi:['Indicele dezvoltării umane','De la 0 la 1'],une:['Rata șomajului','% din forța de muncă'],yun:['Șomajul tinerilor (15-24)','% din forța de muncă'],rem:['Remitențe primite','% din PIB'],ren:['Energie regenerabilă','% din consumul final brut'],ghg:['Emisii de GES pe locuitor','t CO₂e pe locuitor']},
   hi:'mai mare = mai bine',lo:'mai mic = mai bine',neu:'structură'},
- it:{cmpH:'L’Albania a confronto con i vicini',cmpLede:'Scegli un paese dei Balcani occidentali e confrontalo con l’Albania e la media dell’UE-27.',cmpNote:'Dati dai nostri grafici (vedi la Galleria); ogni indicatore riporta fonte e anno. «Nessun dato»: la fonte non pubblica quel paese.',na:'Nessun dato',eu:'UE-27',
-  c:{al:'Albania',me:'Montenegro',rs:'Serbia',mk:'Macedonia del Nord',ba:'Bosnia ed Erzegovina',xk:'Kosovo'},
+ it:{cmpH:'L’Albania a confronto con i vicini',cmpLede:'Scegli un paese dei Balcani occidentali, o la Spagna come riferimento di uno Stato membro, e confrontalo con l’Albania e la media dell’UE-27.',cmpNote:'Dati dai nostri grafici (vedi la Galleria); la Spagna è aggiunta come riferimento con le stesse fonti. Ogni indicatore riporta fonte e anno. «Nessun dato»: la fonte non pubblica quel paese.',na:'Nessun dato',eu:'UE-27',
+  c:{al:'Albania',me:'Montenegro',rs:'Serbia',mk:'Macedonia del Nord',ba:'Bosnia ed Erzegovina',xk:'Kosovo',sp:'Spagna'},
   i:{pps:['PIL pro capite in SPA','Indice, UE-27 = 100'],gdp:['Crescita cumulata del PIL reale','Indice, 2013 = 100'],hdi:['Indice di sviluppo umano','Da 0 a 1'],une:['Tasso di disoccupazione','% della forza lavoro'],yun:['Disoccupazione giovanile (15-24)','% della forza lavoro'],rem:['Rimesse ricevute','% del PIL'],ren:['Energia rinnovabile','% dei consumi finali lordi'],ghg:['Emissioni di gas serra pro capite','t CO₂e per abitante']},
   hi:'più alto = meglio',lo:'più basso = meglio',neu:'struttura'}
 };
@@ -1793,15 +1795,15 @@ let CSEL = 'me';
 function renderCmp(){
   const T = I[L];
   $('cmpH').textContent = T.cmpH; $('cmpLede').textContent = T.cmpLede; $('cmpNote').textContent = T.cmpNote;
-  $('cmpchips').innerHTML = ['me','rs','mk','ba','xk'].map(c => `<button type="button" data-c="${c}" class="${c===CSEL?'on':''}"><i style="background:${CC[c]}"></i>${T.c[c]}</button>`).join('');
+  $('cmpchips').innerHTML = ['me','rs','mk','ba','xk','sp'].map(c => `${c==='sp'?'<span class="cmpsep" aria-hidden="true"></span>':''}<button type="button" data-c="${c}" class="${c===CSEL?'on':''}"><i style="background:${CC[c]}"></i>${T.c[c]}</button>`).join('');
   $('cmpkey').innerHTML = [['al',T.c.al],[CSEL,T.c[CSEL]],['eu',T.eu]].map(([c,n]) => `<span><i style="background:${CC[c]}"></i>${n}</span>`).join('');
   $('cmpgrid').innerHTML = CI.map(ix => { const [h,u] = T.i[ix.k], max = Math.max(...Object.values(ix.v));
     const row = (c,n) => { const v = ix.v[c]; return v==null ? `<div class="cmpr na"><span>${n}</span><div class="bar"></div><b>—</b></div>`
       : `<div class="cmpr"><span>${n}</span><div class="bar"><i data-w="${(v/max*100).toFixed(1)}" style="background:${CC[c]}"></i></div><b>${num(v,ix.d)}</b></div>`; };
-    return `<div class="cmpc"><h3>${h}</h3><div class="u">${u} · ${T[CDIR[ix.k]]}</div>${row('al',T.c.al)}${row(CSEL,T.c[CSEL])}${row('eu',T.eu)}<div class="rd">${srcL(ix.src)}${ix.v[CSEL]==null?' · '+T.c[CSEL]+': '+T.na.toLowerCase():''}</div></div>`; }).join('');
+    return `<div class="cmpc"><h3>${h}</h3><div class="u">${u} · ${T[CDIR[ix.k]]}</div>${row('al',T.c.al)}${row(CSEL,T.c[CSEL])}${row('eu',T.eu)}<div class="rd">${srcL(ix.src)}${ix.v[CSEL]==null?' · '+T.c[CSEL]+': '+T.na.toLowerCase():''}${CSEL==='sp'&&ix.k==='gdp'?' · '+T.c.sp+': INE':''}</div></div>`; }).join('');
   requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('#cmpgrid .bar i').forEach(i => i.style.width = i.dataset.w+'%')));
-  const V = VD[L] || VD.es, CO = ['al','me','rs','mk','ba','xk','eu'];
-  dataPanel('cmpData', [V.ind, V.u, ...CO.map(c => c === 'eu' ? T.eu : T.c[c]), V.src], CI.map(ix => [T.i[ix.k][0], T.i[ix.k][1], ...CO.map(c => ix.v[c] == null ? null : ix.v[c]), srcL(ix.src)]), 'albania_comparacion_balcanes_UE.csv', CI.map(ix => [T.i[ix.k][0], T.i[ix.k][1], ...CO.map(c => ix.v[c] == null ? null : num(ix.v[c], ix.d)), srcL(ix.src)]));
+  const V = VD[L] || VD.es, CO = ['al','me','rs','mk','ba','xk','sp','eu'];
+  dataPanel('cmpData', [V.ind, V.u, ...CO.map(c => c === 'eu' ? T.eu : T.c[c]), V.src], CI.map(ix => [T.i[ix.k][0], T.i[ix.k][1], ...CO.map(c => ix.v[c] == null ? null : ix.v[c]), srcL(ix.src)]), 'albania_comparacion_balcanes_espana_UE.csv', CI.map(ix => [T.i[ix.k][0], T.i[ix.k][1], ...CO.map(c => ix.v[c] == null ? null : num(ix.v[c], ix.d)), srcL(ix.src)]));
 }
 $('cmpchips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { CSEL = b.dataset.c; renderCmp(); } });
 
