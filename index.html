@@ -244,12 +244,21 @@ button:active{transform:scale(.95)}
 .xtoast.on{opacity:1;transform:translate(-50%,0)}
 .xsign{position:fixed;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9990;width:min(300px,calc(100vw - 32px));background:#b3141a;color:#fff;border-radius:16px;padding:14px 16px 12px;box-shadow:0 12px 32px rgba(0,0,0,.35);font:14px/1.35 Inter,sans-serif;transform:translateY(140%) rotate(-3deg);transition:transform .55s cubic-bezier(.2,1.3,.4,1)}
 .xsign.on{transform:none}
-.xsign::before{content:'';position:absolute;inset:4px;border:1.5px dashed rgba(255,255,255,.45);border-radius:12px;pointer-events:none}
+.xsign.on{animation:xbob 3.4s ease-in-out .6s infinite}
+@keyframes xbob{0%,100%{transform:rotate(-1.2deg) translateY(0)}50%{transform:rotate(1deg) translateY(-4px)}}
+.xsign:not(.min){padding:20px 22px 16px}
+.xs-g{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.xs-g rect{fill:none}.xs-g .g1{stroke:#145a2a;stroke-width:11}.xs-g .g2{stroke:#2e9b4c;stroke-width:8;stroke-dasharray:2 5;stroke-linecap:round}.xs-g .g3{stroke:#5fd17a;stroke-width:3;stroke-dasharray:1 9;stroke-linecap:round}
+.xs-g circle{stroke:rgba(0,0,0,.25);stroke-width:.8;animation:xtw 1.8s ease-in-out infinite}
+@keyframes xtw{0%,100%{opacity:1}50%{opacity:.35}}
+.xsign .xs-h i:not(.got){animation:none}.xsign .xs-h i.got{animation:xhw 2.4s ease-in-out infinite}
+@keyframes xhw{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(-4deg)}}
+.xsign.min{box-shadow:0 0 0 4px #2e9b4c,0 8px 20px rgba(0,0,0,.35)}
 .xsign b{display:block;font:800 18px/1.15 Archivo,sans-serif;font-stretch:90%;padding-right:22px}
 .xsign p{margin:6px 0 8px;color:#ffe3e1}
 .xsign .xs-ev{display:inline-block;margin:0 26px 6px 0;padding:2px 8px;border-radius:999px;background:#fff;color:#b3141a;font:700 11px/1.5 Inter,sans-serif;letter-spacing:.03em;text-transform:uppercase}
 .xsign.done .xs-ev{color:#1f7a3a}
-.xsign .xs-x{position:absolute;top:6px;right:8px;width:28px;height:28px;border:0;background:none;color:#fff;font-size:22px;line-height:1;cursor:pointer;border-radius:8px}
+.xsign .xs-x{position:absolute;top:12px;right:12px;z-index:1;width:28px;height:28px;border:0;background:none;color:#fff;font-size:22px;line-height:1;cursor:pointer;border-radius:8px}
 .xsign .xs-x:focus-visible,.xsign .xs-open:focus-visible{outline:2px solid #FFCC00;outline-offset:2px}
 .xs-h{display:flex;gap:4px;margin-top:6px}
 .xs-h i{width:30px;height:23px;filter:grayscale(1) brightness(1.6) opacity(.45);transition:filter .4s,transform .4s}
@@ -258,7 +267,7 @@ button:active{transform:scale(.95)}
 .xsign.min{width:auto;padding:6px 8px}.xsign.min::before{display:none}
 .xsign .xs-open{border:0;background:none;padding:0;cursor:pointer;display:block}.xsign.min .xs-h{margin:0}
 .xsign.done{background:#1f7a3a}
-@media(prefers-reduced-motion:reduce){.xsign{transition:none}}
+@media(prefers-reduced-motion:reduce){.xsign{transition:none}.xsign.on,.xs-g circle,.xsign .xs-h i.got{animation:none}}
 @media(max-width:600px){.xtoast{bottom:auto;top:calc(76px + env(safe-area-inset-top,0px));transform:translate(-50%,-24px)}}
 @media(prefers-reduced-motion:reduce){.xhat,.xhat:hover{animation:none;transform:rotate(-16deg)}.xhat.pop{animation:none;opacity:0}.xtoast{transition:none}}
 @media(max-width:600px){.ty .hd{flex-wrap:wrap}}
@@ -2812,10 +2821,20 @@ new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { di
     const hats = `<span class="xs-h" aria-label="${S.o.replace('{n}', Math.min(k, 5))}">${[0,1,2,3,4].map(i => `<i class="${i < k ? 'got' : ''}">${mini}</i>`).join('')}</span>`;
     sign.innerHTML = signOpen
       ? `<button type="button" class="xs-x" aria-label="${S.c}">×</button><span class="xs-ev">${S.ev}</span><b>${done ? S.d : S.t}</b>${done ? '' : `<p>${S.p}</p>`}${hats}`
-      : `<button type="button" class="xs-open" aria-label="${S.t}">${hats}</button>`; }
+      : `<button type="button" class="xs-open" aria-label="${S.t}">${hats}</button>`;
+    if (signOpen) requestAnimationFrame(garland); }
+  function garland(){ const w = sign.offsetWidth, h = sign.offsetHeight; if (!w || !signOpen) return;
+    const i = 4, r = 14, x0 = i, y0 = i, x1 = w - i, y1 = h - i, per = 2*(x1 - x0 + y1 - y0), n = Math.round(per / 30), C = ['#FFCC00', '#ffffff', '#8fd3ff', '#ffb347', '#b6ff8a'];
+    const at = d => { d = ((d % per) + per) % per; const W = x1 - x0, H = y1 - y0;
+      return d < W ? [x0 + d, y0] : d < W + H ? [x1, y0 + d - W] : d < 2*W + H ? [x1 - (d - W - H), y1] : [x0, y1 - (d - 2*W - H)]; };
+    let b = ''; for (let j = 0; j < n; j++) { const [x, y] = at(j * per / n + 15); b += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="${C[j % C.length]}" style="animation-delay:${(j % 4) * .45}s"/>`; }
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); g.setAttribute('class', 'xs-g'); g.setAttribute('aria-hidden', 'true'); g.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    g.innerHTML = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" rx="${r}" class="g1"/><rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" rx="${r}" class="g2"/><rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" rx="${r}" class="g3"/>${b}`;
+    sign.querySelector('.xs-g')?.remove(); sign.prepend(g); }
   sign.addEventListener('click', e => { if (e.target.closest('.xs-x')) { signOpen = false; drawSign(); } else if (e.target.closest('.xs-open')) { signOpen = true; drawSign(); } });
   const waitIntro = setInterval(() => { if (document.getElementById('intro')) return; clearInterval(waitIntro);
-    setTimeout(() => { signShown = true; drawSign(); sign.hidden = false; requestAnimationFrame(() => sign.classList.add('on')); }, reduce ? 0 : 1200); }, 400);
+    setTimeout(() => { signShown = true; drawSign(); sign.hidden = false; requestAnimationFrame(() => sign.classList.add('on'));
+      setTimeout(() => { if (signOpen && k < 5) { signOpen = false; drawSign(); } }, 9000); }, reduce ? 0 : 1200); }, 400);
   const hat = document.createElement('button'); hat.type = 'button'; hat.className = 'xhat';
   hat.innerHTML = `<svg viewBox="-40 -62 100 74" aria-hidden="true">${TY_HAT}</svg>`;
   const toast = document.createElement('div'); toast.className = 'xtoast'; toast.setAttribute('role', 'status'); document.body.appendChild(toast);
