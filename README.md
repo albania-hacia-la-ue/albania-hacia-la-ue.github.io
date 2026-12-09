@@ -46,4 +46,4 @@ Los textos están en objetos por idioma (`I.es`, `I.en`, `I.fr`, `I.ro`, `I.it` 
 
 ## Decoración de temporada
 
-Del 1 de diciembre al 6 de enero se activa la decoración navideña (`window.XMAS`). Se puede forzar con `?navidad=1` o desactivar con `?navidad=0`.
+Del 1 de diciembre al 7 de enero se activa la decoración navideña (`window.XMAS`). Se puede forzar con `?navidad=1` o desactivar con `?navidad=0`.
